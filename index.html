@@ -177,6 +177,9 @@
     .label-pill-planned {
       border-color: var(--udemy-hl-border); color: var(--pill-planned-fg); background: var(--udemy-hl-bg);
     }
+    .label-pill-offer {
+      border-color: rgba(63, 185, 80, 0.5); color: var(--path-dir-fg); background: rgba(46, 160, 67, 0.14); font-weight: 600;
+    }
     .gh-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .seg-control {
       display: inline-flex; border: 1px solid var(--border-default); border-radius: 6px; overflow: hidden; height: 32px; background: var(--btn-bg);
@@ -402,6 +405,12 @@
     .learn-foot { margin-top: auto; padding-top: 4px; }
     .udemy-list { display: grid; gap: 8px; }
     .udemy-list .btn { display: flex; justify-content: space-between; align-items: center; gap: 10px; height: auto; padding: 8px 12px; white-space: normal; text-align: left; border-left: 3px solid var(--udemy-hl-border); }
+    .ud-btn-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .offer-tag {
+      font-size: 11px; font-weight: 600; line-height: 16px; padding: 1px 7px; border-radius: 999px;
+      border: 1px solid rgba(63, 185, 80, 0.5); color: var(--path-dir-fg); background: rgba(46, 160, 67, 0.14);
+      white-space: nowrap;
+    }
 
     /* 5. Official Channels (4x2 desktop) */
     .ch-card {
@@ -482,6 +491,11 @@
         <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
         <span id="tab-di-lbl">Dev Insider ↗</span>
       </a>
+      <a class="gh-tab" id="tab-udemy" href="#udemy">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
+        <span id="tab-udemy-lbl">Udemy Courses</span>
+        <span class="counter">3</span>
+      </a>
     </div>
   </nav>
 
@@ -528,20 +542,20 @@
           <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill label-pill-accent">Patreon</span></h3>
           <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
           <div class="learn-pills">
-            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
-            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
-            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Database Optimization ↗</a>
-            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
-            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Data Architecture ↗</a>
-            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Event Sourcing &amp; CQRS ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2114789" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2115129" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2555584" target="_blank" rel="noopener noreferrer">Database Optimization ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2489303" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2451327" target="_blank" rel="noopener noreferrer">Data Architecture ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2388709" target="_blank" rel="noopener noreferrer">Event Sourcing &amp; CQRS ↗</a>
           </div>
           <div class="learn-foot">
             <a class="btn btn-insider-solid" id="di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Explore Dev Insider (Free P01–P05) ↗</a>
           </div>
         </article>
         <article class="learn-card learn-ud" id="udemy">
-          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span></h3>
-          <p id="ud-d">Complete end-to-end video tracks moving cleanly from foundational internals to production decisions — with free preview lessons at the start of each course.</p>
+          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">Special Offer</span></h3>
+          <p id="ud-d">Complete end-to-end video tracks from foundational internals to production decisions — all 3 courses currently have a special offer plus free preview lessons.</p>
           <div class="udemy-list" id="udemy-list"></div>
         </article>
       </div>
@@ -602,6 +616,7 @@
       <a href="https://www.youtube.com/@TechCraftOfficial?source=github" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://www.facebook.com/techcraft.official?source=github" target="_blank" rel="noopener noreferrer">Facebook</a>
       <a href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Dev Insider</a>
+      <a href="#udemy" id="ft-udemy">Udemy Courses</a>
     </div>
   </footer>
 
@@ -644,7 +659,7 @@
           links: [
             { kind: "gh", url: "https://github.com/techcraft-official/backend-engineering-roadmap", en: "Roadmap (GitHub) ↗", vi: "Lộ trình (GitHub) ↗" },
             { kind: "dir", cat: "backend-api-security", en: "15 Backend Repos →", vi: "15 Repo Backend →" },
-            { kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: Backend ↗", vi: "Dev Insider: Backend ↗" },
+            { kind: "di", url: "https://www.patreon.com/collection/2114789", en: "Dev Insider: Backend ↗", vi: "Dev Insider: Backend ↗" },
             { kind: "ud", url: "https://dub.sh/backend-udemy", en: "Udemy: Backend ↗", vi: "Udemy: Backend ↗" },
           ],
         },
@@ -657,7 +672,7 @@
           links: [
             { kind: "gh", url: "https://github.com/techcraft-official/database-internals", en: "Database Internals (GitHub) ↗", vi: "Database Internals (GitHub) ↗" },
             { kind: "dir", cat: "database-caching", en: "7 Database Repos →", vi: "7 Repo Database →" },
-            { kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: DB Internals ↗", vi: "Dev Insider: DB Internals ↗" },
+            { kind: "di", url: "https://www.patreon.com/collection/2115129", en: "Dev Insider: DB Internals ↗", vi: "Dev Insider: DB Internals ↗" },
             { kind: "ud", url: "https://dub.sh/database-udemy", en: "Udemy: DB Internals ↗", vi: "Udemy: DB Internals ↗" },
             { kind: "ud", url: "https://dub.sh/db-design-udemy", en: "Udemy: Prod DB Design ↗", vi: "Udemy: Prod DB Design ↗" },
           ],
@@ -672,7 +687,7 @@
             { kind: "gh", url: "https://github.com/techcraft-official/system-design-visualized", en: "System Design Visualized ↗", vi: "System Design Visualized ↗" },
             { kind: "gh", url: "https://github.com/techcraft-official/distributed-systems-patterns", en: "Distributed Patterns ↗", vi: "Distributed Patterns ↗" },
             { kind: "dir", cat: "system-design", en: "12 System Design Repos →", vi: "12 Repo System Design →" },
-            { kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: Data Arch ↗", vi: "Dev Insider: Data Arch ↗" },
+            { kind: "di", url: "https://www.patreon.com/collection/2451327", en: "Dev Insider: Data Arch ↗", vi: "Dev Insider: Data Arch ↗" },
           ],
         },
         {
@@ -685,7 +700,7 @@
             { kind: "gh", url: "https://github.com/techcraft-official/production-incident-handbook", en: "Incident Handbook ↗", vi: "Incident Handbook ↗" },
             { kind: "gh", url: "https://github.com/techcraft-official/engineering-cheatsheets", en: "Cheatsheets ↗", vi: "Cheatsheets ↗" },
             { kind: "dir", cat: "reliability-sre-testing", en: "6 SRE & Testing Repos →", vi: "6 Repo SRE & Testing →" },
-            { kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: Prod DB Design ↗", vi: "Dev Insider: Prod DB Design ↗" },
+            { kind: "di", url: "https://www.patreon.com/collection/2489303", en: "Dev Insider: Prod DB Design ↗", vi: "Dev Insider: Prod DB Design ↗" },
           ],
         },
       ];
@@ -739,12 +754,13 @@
           tabPil: "Pillars",
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
+          tabUdemy: "Udemy Courses",
           heroEyebrow: "TechCraft Official Ecosystem",
           heroH: "TechCraft — Engineering Education Hub",
           heroP: "Helping software engineers move past surface-level tutorials to understand underlying internals, real-world trade-offs, and calm production decision making.",
           heroCtaAw: "Explore 101 Curated Repos →",
           heroCtaDi: "Preview Dev Insider (Free P01–P05) ↗",
-          heroCtaUd: "Udemy Video Courses (VI) ↓",
+          heroCtaUd: "Udemy Courses · Special Offer ↓",
           st1: "Curated GitHub Repos",
           st2: "Engineering Pillars",
           st3: "Core Open-Source Repos",
@@ -764,11 +780,14 @@
           diCta: "Explore Dev Insider (Free P01–P05) ↗",
           udH: "Structured Video Courses",
           udBadge: "Udemy · Vietnamese",
-          udD: "Complete end-to-end video tracks moving cleanly from foundational internals to production decisions — with free preview lessons at the start of each course.",
+          udOfferBadge: "Special Offer",
+          udOfferTag: "Offer",
+          udD: "Complete end-to-end video tracks from foundational internals to production decisions — all 3 courses currently have a special offer plus free preview lessons.",
           chH: "Official Channels — Follow TechCraft Everywhere",
           ftOverview: "Overview",
           ftDir: "Directory",
           ftPillars: "Pillars",
+          ftUdemy: "Udemy Courses",
         },
         vi: {
           docTitle: "TechCraft — Hệ sinh thái Giáo dục Kỹ thuật",
@@ -779,12 +798,13 @@
           tabPil: "Trụ cột",
           tabOrg: "GitHub Org ↗",
           tabDi: "Dev Insider ↗",
+          tabUdemy: "Khóa học Udemy",
           heroEyebrow: "Hệ sinh thái chính thức của TechCraft",
           heroH: "TechCraft — Hệ sinh thái Giáo dục Kỹ thuật",
           heroP: "Nền tảng giáo dục kỹ thuật phần mềm giúp Developer hiểu bản chất bên dưới, nhìn rõ đánh đổi (trade-off) và xử lý bài toán Production một cách có căn cứ.",
           heroCtaAw: "Khám phá danh bạ 101 Repo →",
           heroCtaDi: "Đọc thử Dev Insider (Miễn phí P01–P05) ↗",
-          heroCtaUd: "Khóa học Video Udemy (VI) ↓",
+          heroCtaUd: "Khóa học Udemy · Đang có ưu đãi ↓",
           st1: "Repo GitHub tuyển chọn",
           st2: "Trụ cột kỹ thuật",
           st3: "Kho mã nguồn mở gốc",
@@ -804,11 +824,14 @@
           diCta: "Khám phá Dev Insider (Miễn phí P01–P05) ↗",
           udH: "Khóa học Video trọn bộ",
           udBadge: "Udemy · Tiếng Việt",
-          udD: "Lộ trình video đóng gói từ cơ chế nền tảng tới quyết định kiến trúc & vận hành Production — có sẵn bài xem trước miễn phí ở đầu mỗi khóa.",
+          udOfferBadge: "Đang có ưu đãi",
+          udOfferTag: "Ưu đãi",
+          udD: "Lộ trình video đóng gói từ cơ chế nền tảng tới quyết định kiến trúc & vận hành Production — cả 3 khóa hiện đang có ưu đãi và mở sẵn bài xem trước miễn phí.",
           chH: "Hệ sinh thái 8 kênh chính thức của TechCraft",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
           ftPillars: "Trụ cột",
+          ftUdemy: "Khóa học Udemy",
         },
       };
 
@@ -858,6 +881,7 @@
         el("tab-pillars").href = awUrl("tab=pillars");
         el("tab-org-lbl").textContent = t.tabOrg;
         el("tab-di-lbl").textContent = t.tabDi;
+        el("tab-udemy-lbl").textContent = t.tabUdemy;
 
         el("hero-eyebrow").textContent = t.heroEyebrow;
         el("hero-h").textContent = t.heroH;
@@ -910,9 +934,10 @@
         el("di-cta").textContent = t.diCta;
         el("ud-h").textContent = t.udH;
         el("ud-badge").textContent = t.udBadge;
+        el("ud-offer-badge").textContent = t.udOfferBadge;
         el("ud-d").textContent = t.udD;
         el("udemy-list").innerHTML = UDEMY.map(u =>
-          `<a class="btn btn-sm" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(lang === "vi" ? u.vi : u.en)}</span><span style="flex-shrink:0;">↗</span></a>`
+          `<a class="btn btn-sm" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(lang === "vi" ? u.vi : u.en)}</span><span class="ud-btn-right"><span class="offer-tag">${esc(t.udOfferTag)}</span><span>↗</span></span></a>`
         ).join("");
 
         el("ch-h").textContent = t.chH;
@@ -933,6 +958,7 @@
         el("ft-dir").href = awUrl();
         el("ft-pillars").textContent = t.ftPillars;
         el("ft-pillars").href = awUrl("tab=pillars");
+        el("ft-udemy").textContent = t.ftUdemy;
         applyTheme();
       }
 
