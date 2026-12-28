@@ -230,14 +230,6 @@
       display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 500; line-height: 18px;
       border-radius: 999px; background: var(--counter-bg); color: var(--fg-default);
     }
-    @media (max-width: 760px) {
-      .gh-tabs::after {
-        content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px;
-        pointer-events: none;
-        background: linear-gradient(90deg, transparent, var(--canvas-inset));
-      }
-      .gh-tabs-inner { padding-right: 36px; }
-    }
 
     .gh-footer {
       max-width: 1280px; margin: 0 auto; padding: 24px 24px 40px; border-top: 1px solid var(--border-muted);
@@ -252,6 +244,38 @@
 
     @media (max-width: 960px) {
       .gh-header-inner, .gh-tabs-inner { padding-left: 16px; padding-right: 16px; }
+    }
+    @media (max-width: 760px) {
+      .gh-tabs::after { display: none; }
+      .gh-tabs-inner {
+        height: auto; flex-wrap: wrap; overflow-x: visible;
+        padding: 6px 10px; gap: 5px;
+      }
+      .gh-tab {
+        height: 31px; padding: 0 7px; font-size: 11.5px; gap: 4px;
+        border: 1px solid var(--border-default); border-radius: 6px;
+        background: var(--canvas-default);
+      }
+      .gh-tab .ico { width: 13px; height: 13px; }
+      .gh-tab .counter { font-size: 10px; line-height: 14px; padding: 0 4px; }
+      .gh-tab.active {
+        border-color: var(--done-underline); background: var(--canvas-subtle);
+        border-bottom-width: 2px; border-radius: 6px;
+      }
+      .gh-tab-di {
+        order: 4; border-color: var(--insider-border); background: var(--insider-bg);
+        color: var(--insider-fg); font-weight: 600;
+      }
+      .gh-tab-di .ico { color: var(--insider-fg); }
+      .gh-tab-ud {
+        order: 5; border-color: var(--udemy-hl-border); background: var(--udemy-hl-bg);
+        color: var(--udemy-hl-fg); font-weight: 600;
+      }
+      .gh-tab-ud .ico { color: var(--udemy-hl-fg); }
+      .gh-tab-org { order: 6; }
+      #tab-overview { order: 1; }
+      #tab-dir { order: 2; }
+      #tab-pillars { order: 3; }
     }
     @media (max-width: 640px) {
       .gh-header-inner { padding: 8px 12px; min-height: 0; gap: 6px; flex-wrap: nowrap; }
@@ -493,6 +517,9 @@
       .gh-theme-btn, .gh-star-btn { width: 32px; height: 32px; min-width: 32px; padding: 0 7px; }
       .seg-control { height: 32px; }
       .seg-control button { padding: 0 7px; font-size: 11.5px; }
+      .gh-tabs-inner { padding: 6px 8px; gap: 4px; }
+      .gh-tab { height: 30px; padding: 0 6px; font-size: 11px; gap: 3px; }
+      .gh-tab .counter { font-size: 9.5px; line-height: 14px; padding: 0 4px; }
       .hero-info h1 { font-size: 17.5px; }
       .hero-actions .btn, .learn-foot .btn { font-size: 12.5px; padding: 8px 10px; }
     }
@@ -538,15 +565,15 @@
         <span id="tab-pil-lbl">Pillars</span>
         <span class="counter">8</span>
       </a>
-      <a class="gh-tab" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
+      <a class="gh-tab gh-tab-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
         <span id="tab-org-lbl">GitHub Org ↗</span>
       </a>
-      <a class="gh-tab" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">
+      <a class="gh-tab gh-tab-di" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">
         <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
         <span id="tab-di-lbl">Dev Insider ↗</span>
       </a>
-      <a class="gh-tab" id="tab-udemy" href="#udemy">
+      <a class="gh-tab gh-tab-ud" id="tab-udemy" href="#udemy">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
         <span id="tab-udemy-lbl">Udemy Courses</span>
         <span class="counter">3</span>
