@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found — TechCraft Engineering Hub</title>
   <link rel="icon" type="image/png" href="https://techcraft-official.github.io/assets/techcraft-logo.png" />
+  <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
   <style>
     :root {
       --canvas-inset: #010409;
@@ -18,6 +19,20 @@
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
     }
+    html[data-theme="light"] {
+      --canvas-inset: #f6f8fa;
+      --canvas-default: #ffffff;
+      --canvas-subtle: #f6f8fa;
+      --border-default: #d0d7de;
+      --fg-default: #1f2328;
+      --fg-muted: #656d76;
+      --success-emphasis: #1f883d;
+      --success-emphasis-hover: #1a7f37;
+    }
+    html[data-theme="light"] .btn { background: #f6f8fa; color: #1f2328; border-color: #d0d7de; }
+    html[data-theme="light"] .btn:hover { background: #eaeef2; border-color: #8c959f; }
+    html[data-theme="light"] .btn-primary { background: #1f883d; color: #fff; border-color: rgba(31,35,40,0.15); }
+    html[data-theme="light"] .btn-primary:hover { background: #1a7f37; }
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
