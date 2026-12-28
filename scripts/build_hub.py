@@ -427,7 +427,7 @@ def build_index_html() -> str:
     .learn-pills {{ display: flex; flex-wrap: wrap; gap: 6px; }}
     .learn-foot {{ margin-top: auto; padding-top: 4px; }}
     .udemy-list {{ display: grid; gap: 8px; }}
-    .udemy-list .btn {{ justify-content: flex-start; height: auto; padding: 8px 12px; white-space: normal; text-align: left; border-left: 3px solid var(--udemy-hl-border); }}
+    .udemy-list .btn {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; height: auto; padding: 8px 12px; white-space: normal; text-align: left; border-left: 3px solid var(--udemy-hl-border); }}
 
     /* 5. Official Channels (4x2 desktop) */
     .ch-card {{
@@ -555,11 +555,11 @@ def build_index_html() -> str:
           <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
           <div class="learn-pills">
             <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2115129?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2555584?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Database Optimization ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2489303?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2451327?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Data Architecture ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2388709?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Event Sourcing &amp; CQRS ↗</a>
+            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
+            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Database Optimization ↗</a>
+            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
+            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Data Architecture ↗</a>
+            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Event Sourcing &amp; CQRS ↗</a>
           </div>
           <div class="learn-foot">
             <a class="btn btn-insider-solid" id="di-cta" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">Explore Dev Insider (Free P01–P05) ↗</a>
@@ -683,7 +683,7 @@ def build_index_html() -> str:
           links: [
             {{ kind: "gh", url: "{GH_ORG_URL}/database-internals", en: "Database Internals (GitHub) ↗", vi: "Database Internals (GitHub) ↗" }},
             {{ kind: "dir", cat: "database-caching", en: "7 Database Repos →", vi: "7 Repo Database →" }},
-            {{ kind: "di", url: "https://www.patreon.com/collection/2115129?view=expanded&source=github", en: "Dev Insider: DB Internals ↗", vi: "Dev Insider: DB Internals ↗" }},
+            {{ kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: DB Internals ↗", vi: "Dev Insider: DB Internals ↗" }},
             {{ kind: "ud", url: "https://dub.sh/database-udemy", en: "Udemy: DB Internals ↗", vi: "Udemy: DB Internals ↗" }},
             {{ kind: "ud", url: "https://dub.sh/db-design-udemy", en: "Udemy: Prod DB Design ↗", vi: "Udemy: Prod DB Design ↗" }},
           ],
@@ -698,7 +698,7 @@ def build_index_html() -> str:
             {{ kind: "gh", url: "{GH_ORG_URL}/system-design-visualized", en: "System Design Visualized ↗", vi: "System Design Visualized ↗" }},
             {{ kind: "gh", url: "{GH_ORG_URL}/distributed-systems-patterns", en: "Distributed Patterns ↗", vi: "Distributed Patterns ↗" }},
             {{ kind: "dir", cat: "system-design", en: "12 System Design Repos →", vi: "12 Repo System Design →" }},
-            {{ kind: "di", url: "https://www.patreon.com/collection/2451327?view=expanded&source=github", en: "Dev Insider: Data Arch ↗", vi: "Dev Insider: Data Arch ↗" }},
+            {{ kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: Data Arch ↗", vi: "Dev Insider: Data Arch ↗" }},
           ],
         }},
         {{
@@ -710,8 +710,8 @@ def build_index_html() -> str:
           links: [
             {{ kind: "gh", url: "{GH_ORG_URL}/production-incident-handbook", en: "Incident Handbook ↗", vi: "Incident Handbook ↗" }},
             {{ kind: "gh", url: "{GH_ORG_URL}/engineering-cheatsheets", en: "Cheatsheets ↗", vi: "Cheatsheets ↗" }},
-            {{ kind: "dir", cat: "reliability-sre-testing", en: "6 SRE & 16 DevOps Repos →", vi: "6 Repo SRE & Testing →" }},
-            {{ kind: "di", url: "https://www.patreon.com/collection/2489303?view=expanded&source=github", en: "Dev Insider: Prod DB Design ↗", vi: "Dev Insider: Prod DB Design ↗" }},
+            {{ kind: "dir", cat: "reliability-sre-testing", en: "6 SRE & Testing Repos →", vi: "6 Repo SRE & Testing →" }},
+            {{ kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: Prod DB Design ↗", vi: "Dev Insider: Prod DB Design ↗" }},
           ],
         }},
       ];
@@ -889,14 +889,14 @@ def build_index_html() -> str:
         el("hero-h").textContent = t.heroH;
         el("hero-p").textContent = t.heroP;
         el("hero-cta-aw").textContent = t.heroCtaAw;
-        el("hero-cta-aw").href = awUrl();
+        el("hero-cta-aw").href = `${{awUrl()}}#directory-section`;
         el("hero-cta-di").textContent = t.heroCtaDi;
         el("hero-cta-ud").textContent = t.heroCtaUd;
         el("st-1").textContent = t.st1;
         el("st-2").textContent = t.st2;
         el("st-3").textContent = t.st3;
         el("st-4").textContent = t.st4;
-        el("st-lnk-1").href = awUrl();
+        el("st-lnk-1").href = `${{awUrl()}}#directory-section`;
         el("st-lnk-2").href = awUrl("tab=pillars");
 
         el("paths-h").textContent = t.pathsH;
@@ -920,7 +920,7 @@ def build_index_html() -> str:
         el("feat-h").textContent = t.featH;
         el("feat-p").textContent = t.featP;
         el("feat-open-btn").textContent = t.featOpen;
-        el("feat-open-btn").href = awUrl();
+        el("feat-open-btn").href = `${{awUrl()}}#directory-section`;
         el("rm-label").textContent = t.rmLabel;
         el("rm-1").textContent = t.rm1;
         el("rm-2").textContent = t.rm2;
@@ -938,7 +938,7 @@ def build_index_html() -> str:
         el("ud-badge").textContent = t.udBadge;
         el("ud-d").textContent = t.udD;
         el("udemy-list").innerHTML = UDEMY.map(u =>
-          `<a class="btn btn-sm" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer">${{esc(lang === "vi" ? u.vi : u.en)}} ↗</a>`
+          `<a class="btn btn-sm" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span>${{esc(lang === "vi" ? u.vi : u.en)}}</span><span style="flex-shrink:0;">↗</span></a>`
         ).join("");
 
         el("ch-h").textContent = t.chH;
@@ -990,16 +990,19 @@ def build_index_html() -> str:
           if (target) flashTarget(target);
         }}
       }});
-      render();
-      if (window.location.hash.length > 1) {{
-        const target = document.getElementById(window.location.hash.slice(1));
-        if (target) {{
-          requestAnimationFrame(() => {{
+      function jumpToHash() {{
+        if (window.location.hash.length > 1) {{
+          const target = document.getElementById(window.location.hash.slice(1));
+          if (target) {{
             target.scrollIntoView({{ behavior: "auto", block: "start" }});
             flashTarget(target);
-          }});
+          }}
         }}
       }}
+
+      render();
+      requestAnimationFrame(jumpToHash);
+      window.addEventListener("load", () => requestAnimationFrame(jumpToHash));
     }})();
   </script>
 </body>
