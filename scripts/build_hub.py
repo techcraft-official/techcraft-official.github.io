@@ -167,8 +167,6 @@ def build_index_html() -> str:
 
     @media (max-width: 960px) {{
       .gh-header-inner, .gh-tabs-inner {{ padding-left: 16px; padding-right: 16px; }}
-      .hub-main {{ padding: 16px 16px 40px; }}
-      .grid-3, .grid-4 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
     }}
     @media (max-width: 640px) {{
       .gh-header-inner {{ padding: 8px 14px; min-height: 0; gap: 8px; }}
@@ -179,12 +177,6 @@ def build_index_html() -> str:
       .gh-crumb {{ font-size: 13px; gap: 6px; }}
       .gh-logo {{ width: 24px; height: 24px; }}
       .gh-footer {{ padding: 20px 16px 36px; }}
-      .hero-body {{ padding: 16px; gap: 14px; }}
-      .hero-avatar {{ width: 56px; height: 56px; }}
-      .hero-info h1 {{ font-size: 20px; }}
-      .grid-2, .grid-3, .grid-4 {{ grid-template-columns: 1fr; }}
-      .featured-box {{ padding: 16px; }}
-      .hero-actions .btn, .learn-foot .btn {{ width: 100%; }}
     }}
     /* ===== END SHARED GLOBAL SHELL ===== */
 
@@ -291,6 +283,19 @@ def build_index_html() -> str:
     .ch-name {{ font-size: 14px; font-weight: 600; color: var(--fg-default); display: inline-flex; align-items: center; gap: 6px; }}
     .ch-handle {{ font-family: var(--mono); font-size: 11.5px; color: var(--accent-fg); word-break: break-word; }}
     .ch-desc {{ margin: 0; font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; }}
+
+    @media (max-width: 960px) {{
+      .hub-main {{ padding: 16px 16px 40px; }}
+      .grid-3, .grid-4 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    }}
+    @media (max-width: 640px) {{
+      .hero-body {{ padding: 16px; gap: 14px; }}
+      .hero-avatar {{ width: 56px; height: 56px; }}
+      .hero-info h1 {{ font-size: 20px; }}
+      .grid-2, .grid-3, .grid-4 {{ grid-template-columns: 1fr; }}
+      .featured-box {{ padding: 16px; }}
+      .hero-actions .btn, .learn-foot .btn {{ width: 100%; }}
+    }}
   </style>
 </head>
 <body id="top">
