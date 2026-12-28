@@ -457,9 +457,9 @@
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .hero-top { padding: 14px 14px; gap: 10px 12px; flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
-      .hero-avatar { width: 44px; height: 44px; border-radius: 9px; }
-      .hero-info { flex: 1 1 200px; min-width: 0; }
+      .hero-top { padding: 14px; gap: 12px; flex-direction: column; align-items: stretch; }
+      .hero-avatar { display: none; }
+      .hero-info { flex: 1 1 auto; width: 100%; min-width: 0; }
       .hero-eyebrow { margin-bottom: 5px; }
       .hero-info h1 { font-size: 18.5px; margin-bottom: 6px; line-height: 1.28; }
       .hero-info p { font-size: 13.5px; margin-bottom: 10px; line-height: 1.48; }
@@ -471,17 +471,30 @@
       }
       .hero-bullets::-webkit-scrollbar { display: none; }
       .hero-bullets li { flex-shrink: 0; }
-      .hero-visual { flex: 1 1 100%; width: 100%; max-width: 100%; padding: 10px 12px; }
+      .hero-visual { flex: 1 1 auto; width: 100%; max-width: 100%; padding: 10px 12px; }
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat-cell { padding: 11px 14px; flex-direction: column; gap: 1px; border-bottom: 1px solid var(--border-muted); }
       .stat-cell:nth-child(even) { border-right: 0; }
       .stat-cell:nth-last-child(-n+2) { border-bottom: 0; }
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
       .featured-box, .path-card, .learn-card { padding: 15px; }
-      .hero-actions .btn, .learn-foot .btn { width: 100%; height: 42px; font-size: 13.5px; }
+      .hero-actions .btn, .learn-foot .btn {
+        width: 100%; height: auto; min-height: 42px; padding: 9px 12px;
+        white-space: normal; text-align: center; line-height: 1.35; font-size: 13.5px;
+      }
       .ud-thumb { width: 72px; height: 42px; }
       .udemy-list .btn { padding: 8px 10px 8px 7px; font-size: 12.5px; }
       .topic-pill, .path-chip { min-height: 36px; padding: 4px 11px; }
+    }
+    @media (max-width: 380px) {
+      .hub-main { padding: 12px 10px 32px; }
+      .gh-header-inner { padding: 6px 10px; gap: 4px; }
+      .gh-crumb { font-size: 12px; gap: 5px; }
+      .gh-theme-btn, .gh-star-btn { width: 32px; height: 32px; min-width: 32px; padding: 0 7px; }
+      .seg-control { height: 32px; }
+      .seg-control button { padding: 0 7px; font-size: 11.5px; }
+      .hero-info h1 { font-size: 17.5px; }
+      .hero-actions .btn, .learn-foot .btn { font-size: 12.5px; padding: 8px 10px; }
     }
   </style>
 </head>
