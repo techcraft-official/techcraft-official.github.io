@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechCraft — Engineering Education Hub</title>
+  <meta name="description" content="Official TechCraft Engineering Hub: open-source Backend, Database Internals & System Design repos, the 101-repo Awesome Engineering directory, Dev Insider series, and official channels." />
+  <link rel="canonical" href="https://techcraft-official.github.io/" />
+  <meta property="og:title" content="TechCraft — Engineering Education Hub" />
+  <meta property="og:description" content="Truth > Virality. Production > Theory. Explore 6 core open-source repos, 101 curated engineering repositories, Dev Insider deep dives, and 8 official channels." />
+  <meta property="og:image" content="https://techcraft-official.github.io/assets/techcraft-logo.png" />
+  <meta property="og:url" content="https://techcraft-official.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="./assets/techcraft-logo.png" />
+  <style>
+    :root {
+      --canvas-inset: #010409;
+      --canvas-default: #0d1117;
+      --canvas-subtle: #161b22;
+      --border-default: #30363d;
+      --border-muted: #21262d;
+      --fg-default: #e6edf3;
+      --fg-muted: #8b949e;
+      --fg-subtle: #6e7681;
+      --accent-fg: #58a6ff;
+      --accent-emphasis: #1f6feb;
+      --success-emphasis: #238636;
+      --success-emphasis-hover: #2ea043;
+      --success-fg: #3fb950;
+      --done-underline: #f78166;
+      --btn-bg: #21262d;
+      --btn-hover-bg: #30363d;
+      --btn-border: rgba(240, 246, 252, 0.1);
+      --btn-hover-border: #8b949e;
+      --topic-bg: rgba(56, 139, 253, 0.1);
+      --topic-fg: #58a6ff;
+      --topic-hover-bg: #1f6feb;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--canvas-default);
+      color: var(--fg-default);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-fg); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 2px; border-radius: 4px; }
+    .ico { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; display: inline-block; vertical-align: text-bottom; }
+    .ico-sm { width: 14px; height: 14px; }
+
+    /* Header */
+    .gh-header { background: var(--canvas-inset); border-bottom: 1px solid var(--border-muted); }
+    .gh-header-inner {
+      max-width: 1280px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .gh-crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; flex-wrap: wrap; }
+    .gh-logo { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-default); flex-shrink: 0; }
+    .gh-crumb a { color: var(--fg-default); font-weight: 600; }
+    .label-pill {
+      display: inline-flex; align-items: center;
+      font-size: 12px; font-weight: 500; line-height: 18px;
+      padding: 0 7px; border-radius: 999px;
+      border: 1px solid var(--border-default); color: var(--fg-muted); white-space: nowrap;
+    }
+    .label-pill-planned {
+      border-color: rgba(210, 153, 34, 0.45); color: #e3b341; background: rgba(187, 128, 9, 0.1);
+    }
+    .gh-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .seg-control {
+      display: inline-flex; border: 1px solid var(--border-default); border-radius: 6px; overflow: hidden; height: 32px; background: var(--btn-bg);
+    }
+    .seg-control button {
+      border: 0; background: transparent; color: var(--fg-muted);
+      padding: 0 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .seg-control button + button { border-left: 1px solid var(--border-default); }
+    .seg-control button:hover { color: var(--fg-default); background: var(--btn-hover-bg); }
+    .seg-control button.active { background: var(--accent-emphasis); color: #ffffff; }
+
+    /* Nav Tabs */
+    .gh-tabs { position: relative; background: var(--canvas-inset); border-bottom: 1px solid var(--border-default); }
+    .gh-tabs-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .gh-tabs-inner::-webkit-scrollbar { display: none; }
+    .gh-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 12px; font-size: 14px; font-weight: 400; color: var(--fg-default);
+      border-bottom: 2px solid transparent; white-space: nowrap; flex-shrink: 0;
+    }
+    .gh-tab .ico { color: var(--fg-muted); }
+    .gh-tab:hover { text-decoration: none; background: rgba(177, 186, 196, 0.08); border-radius: 6px 6px 0 0; }
+    .gh-tab.active { font-weight: 600; border-bottom-color: var(--done-underline); }
+    .gh-tab.active .ico { color: var(--fg-default); }
+    .counter {
+      display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 500; line-height: 18px;
+      border-radius: 999px; background: rgba(110, 118, 129, 0.35); color: var(--fg-default);
+    }
+    @media (max-width: 760px) {
+      .gh-tabs::after {
+        content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, var(--canvas-inset));
+      }
+      .gh-tabs-inner { padding-right: 36px; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 32px; padding: 0 12px; border-radius: 6px;
+      font-size: 13px; font-weight: 500; line-height: 20px;
+      border: 1px solid var(--border-default); background: var(--btn-bg); color: var(--fg-default);
+      cursor: pointer; white-space: nowrap; transition: background 0.12s ease, border-color 0.12s ease;
+      max-width: 100%; font-family: var(--sans);
+    }
+    .btn:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); text-decoration: none; }
+    .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+    .btn-primary { background: var(--success-emphasis); border-color: var(--btn-border); color: #ffffff; font-weight: 600; }
+    .btn-primary:hover { background: var(--success-emphasis-hover); color: #ffffff; }
+    .btn-insider {
+      background: rgba(56, 139, 253, 0.12); border-color: rgba(56, 139, 253, 0.5); color: #79c0ff; font-weight: 600;
+    }
+    .btn-insider:hover { background: rgba(56, 139, 253, 0.22); border-color: #58a6ff; color: #a5d6ff; }
+
+    /* Main Container (1280px flush with header/nav/footer) */
+    .hub-main { max-width: 1280px; margin: 0 auto; padding: 24px 24px 56px; }
+    .hub-section { margin-bottom: 28px; scroll-margin-top: 20px; }
+    .section-h { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--fg-default); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Hero Card */
+    .hero-box {
+      border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default); overflow: hidden;
+    }
+    .box-head {
+      background: var(--canvas-subtle); border-bottom: 1px solid var(--border-default);
+      padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--fg-default);
+    }
+    .box-head span.meta { font-weight: 400; color: var(--fg-muted); }
+    .hero-body { padding: 24px; display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+    .hero-avatar { width: 76px; height: 76px; border-radius: 12px; border: 1px solid var(--border-default); flex-shrink: 0; }
+    .hero-info { flex: 1 1 280px; min-width: 0; }
+    .hero-info h1 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+    .hero-info p { margin: 0 0 14px; font-size: 14.5px; color: var(--fg-muted); max-width: 780px; line-height: 1.55; }
+    .hero-bullets { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-bullets li {
+      font-size: 12px; color: var(--fg-muted); background: var(--canvas-subtle); border: 1px solid var(--border-default);
+      padding: 2px 10px; border-radius: 999px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Featured Sub-App Banner */
+    .featured-box {
+      border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-subtle); padding: 20px;
+    }
+    .featured-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .featured-top h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .featured-top p { margin: 0; font-size: 13.5px; color: var(--fg-muted); max-width: 760px; }
+    .pillar-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .topic-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; height: 26px; border-radius: 999px;
+      background: var(--topic-bg); color: var(--topic-fg); font-size: 12px; font-weight: 500;
+      border: 1px solid rgba(56, 139, 253, 0.25); text-decoration: none;
+    }
+    .topic-pill:hover { background: var(--topic-hover-bg); border-color: var(--topic-hover-bg); color: #ffffff; text-decoration: none; }
+    .pdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .roadmap-strip {
+      border-top: 1px solid var(--border-default); padding-top: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--fg-muted);
+    }
+    .roadmap-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    /* Repo Cards */
+    .pin-card {
+      display: flex; flex-direction: column; gap: 8px; min-width: 0;
+      border: 1px solid var(--border-default); border-radius: 6px; padding: 16px; background: var(--canvas-default);
+      transition: border-color 0.12s ease;
+    }
+    .pin-card:hover { border-color: #8b949e; }
+    .pin-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .repo-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--accent-fg); word-break: break-word; }
+    .repo-link .ico { color: var(--fg-muted); }
+    .pin-desc { margin: 0; font-size: 12.5px; color: var(--fg-muted); line-height: 1.5; }
+    .pin-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--fg-muted); }
+    .meta-item { display: inline-flex; align-items: center; gap: 5px; }
+    .pdot-lg { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Learning Cards */
+    .learn-card {
+      border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default);
+      padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    }
+    .learn-card h3 { margin: 0; font-size: 15.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .learn-card p { margin: 0; font-size: 13.5px; color: var(--fg-muted); line-height: 1.5; }
+    .learn-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .learn-foot { margin-top: auto; padding-top: 4px; }
+    .udemy-list { display: grid; gap: 8px; }
+    .udemy-list .btn { justify-content: flex-start; height: auto; padding: 8px 12px; white-space: normal; text-align: left; }
+
+    /* Channel Cards (4x2 desktop) */
+    .ch-card {
+      border: 1px solid var(--border-default); border-radius: 6px; background: var(--canvas-default);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: border-color 0.12s ease;
+    }
+    .ch-card:hover { border-color: #8b949e; text-decoration: none; }
+    .ch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ch-name { font-size: 14px; font-weight: 600; color: var(--fg-default); display: inline-flex; align-items: center; gap: 6px; }
+    .ch-handle { font-family: var(--mono); font-size: 11.5px; color: var(--accent-fg); word-break: break-word; }
+    .ch-desc { margin: 0; font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; }
+
+    /* Footer */
+    .gh-footer {
+      max-width: 1280px; margin: 0 auto; padding: 24px 24px 40px; border-top: 1px solid var(--border-muted);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--fg-muted);
+    }
+    .gh-footer-left { display: flex; align-items: center; gap: 10px; }
+    .gh-footer-left img { width: 20px; height: 20px; border-radius: 4px; opacity: 0.85; }
+    .gh-footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .gh-footer-links a { color: var(--fg-muted); }
+    .gh-footer-links a:hover { color: var(--accent-fg); }
+
+    @media (max-width: 960px) {
+      .hub-main { padding: 16px 16px 40px; }
+      .gh-header-inner, .gh-tabs-inner { padding-left: 16px; padding-right: 16px; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .gh-header-inner { padding: 10px 14px; gap: 8px; }
+      .gh-header-right { width: 100%; justify-content: space-between; gap: 6px; }
+      .gh-header-right .btn-sm { font-size: 11.5px; padding: 0 9px; }
+      .seg-control { height: 28px; }
+      .seg-control button { padding: 0 8px; font-size: 11.5px; }
+      .hero-body { padding: 16px; gap: 14px; }
+      .hero-avatar { width: 56px; height: 56px; }
+      .hero-info h1 { font-size: 20px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .featured-box { padding: 16px; }
+      .hero-actions .btn, .learn-foot .btn { width: 100%; }
+      .gh-footer { padding: 20px 16px 36px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="gh-header">
+    <div class="gh-header-inner">
+      <div class="gh-crumb">
+        <a href="./" style="display:inline-flex;align-items:center;gap:8px;">
+          <img class="gh-logo" src="./assets/techcraft-logo.png" alt="TechCraft" />
+          <span>techcraft-official</span>
+        </a>
+        <span class="label-pill" id="hub-pill">Engineering Hub</span>
+      </div>
+      <div class="gh-header-right">
+        <div class="seg-control" role="group" aria-label="Language switch">
+          <button type="button" id="btn-en" class="active">EN</button>
+          <button type="button" id="btn-vi">VI</button>
+        </div>
+        <a class="btn btn-sm btn-primary" id="hdr-awesome-btn" href="https://techcraft-official.github.io/awesome-engineering/">Awesome Engineering (101) →</a>
+        <a class="btn btn-sm" id="hdr-org-btn" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">GitHub Org ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gh-tabs" aria-label="Hub navigation">
+    <div class="gh-tabs-inner">
+      <a class="gh-tab active" href="#top" id="nav-overview">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z"></path></svg>
+        <span id="nav-overview-lbl">Overview</span>
+      </a>
+      <a class="gh-tab" href="https://techcraft-official.github.io/awesome-engineering/" id="nav-awesome">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+        <span id="nav-awesome-lbl">Awesome Engineering</span>
+        <span class="counter">101</span>
+      </a>
+      <a class="gh-tab" href="#open-source">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        <span id="nav-os-lbl">Open Source</span>
+        <span class="counter">6</span>
+      </a>
+      <a class="gh-tab" href="#learning">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+        <span id="nav-learn-lbl">Deep-Dive Learning</span>
+      </a>
+      <a class="gh-tab" href="#channels">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M5.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a.75.75 0 1 0 0 1.5 1.5 1.5 0 0 1 .666 2.844.75.75 0 0 0-.416.672v.352a.75.75 0 0 0 .574.73c1.2.289 2.162 1.2 2.522 2.372a.75.75 0 1 0 1.434-.44 5.01 5.01 0 0 0-2.56-3.012A3 3 0 0 0 11 4Z"></path></svg>
+        <span id="nav-ch-lbl">Official Channels</span>
+        <span class="counter">8</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="hub-main">
+    <!-- 1. Org Hero Card -->
+    <section class="hub-section hero-box">
+      <div class="box-head">
+        <span>
+          <svg class="ico ico-sm" viewBox="0 0 16 16" style="margin-right:5px;color:var(--fg-muted);"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+          .github/profile/README.md
+        </span>
+        <span class="meta">techcraft-official.github.io</span>
+      </div>
+      <div class="hero-body">
+        <img class="hero-avatar" src="./assets/techcraft-logo.png" alt="TechCraft" />
+        <div class="hero-info">
+          <h1 id="hero-h">TechCraft — Engineering Education Hub</h1>
+          <p id="hero-p">Helping software engineers move past surface-level tutorials to understand underlying internals, real-world trade-offs, and calm production decision making.</p>
+          <ul class="hero-bullets">
+            <li>Truth &gt; Virality</li>
+            <li>Understanding &gt; Memorization</li>
+            <li>Decision Making &gt; Definitions</li>
+            <li>Production &gt; Theory</li>
+            <li>Long-term Thinking &gt; Short-term Trends</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-cta-aw" href="https://techcraft-official.github.io/awesome-engineering/">Explore 101 Curated Repos →</a>
+            <a class="btn btn-insider" id="hero-cta-di" href="https://www.patreon.com/cw/techcraft_official?source=github" target="_blank" rel="noopener noreferrer">Dev Insider (Free P01–P05) ↗</a>
+            <a class="btn" id="hero-cta-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">GitHub Organization ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Featured Sub-App Banner -->
+    <section class="hub-section featured-box" id="featured">
+      <div class="featured-top">
+        <div>
+          <h2>
+            <svg class="ico" viewBox="0 0 16 16" style="color:var(--accent-fg);"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+            <span id="feat-h">Awesome Engineering Directory</span>
+            <span class="label-pill">Live · 101 Repos</span>
+          </h2>
+          <p id="feat-p">A production-first directory of 101 vetted GitHub repositories across 8 engineering pillars — each paired with a concrete &ldquo;Start Here&rdquo; path and a real-world thought experiment. Jump straight into any pillar below:</p>
+        </div>
+        <a class="btn btn-primary" id="feat-open-btn" href="https://techcraft-official.github.io/awesome-engineering/">Open Directory →</a>
+      </div>
+      <div class="pillar-pills" id="pillar-links"></div>
+      <div class="roadmap-strip">
+        <span id="rm-label">Upcoming Hub modules:</span>
+        <div class="roadmap-items">
+          <span class="label-pill label-pill-planned" id="rm-tools">Developer Tools &amp; Visualizers · Planned</span>
+          <span class="label-pill label-pill-planned" id="rm-labs">Interactive Production Calculators · Planned</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 6 Core Open-Source Repos (3x2) -->
+    <section class="hub-section" id="open-source">
+      <h2 class="section-h">
+        <svg class="ico" viewBox="0 0 16 16" style="color:var(--fg-muted);"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+        <span id="core-h">6 Core Open-Source Repositories (Vietnamese)</span>
+      </h2>
+      <div class="grid-3" id="core-grid"></div>
+    </section>
+
+    <!-- 4. Deep-Dive Learning (2x1) -->
+    <section class="hub-section" id="learning">
+      <h2 class="section-h" id="learn-h">Deep-Dive Learning Ecosystem</h2>
+      <div class="grid-2">
+        <article class="learn-card">
+          <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill">Patreon</span></h3>
+          <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
+          <div class="learn-pills">
+            <a class="topic-pill" href="https://www.patreon.com/collection/2114789?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2115129?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2555584?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Database Optimization ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2489303?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2451327?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Data Architecture ↗</a>
+            <a class="topic-pill" href="https://www.patreon.com/collection/2388709?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Event Sourcing &amp; CQRS ↗</a>
+          </div>
+          <div class="learn-foot">
+            <a class="btn btn-primary" id="di-cta" href="https://www.patreon.com/cw/techcraft_official?source=github" target="_blank" rel="noopener noreferrer">Explore Dev Insider (Free P01–P05) ↗</a>
+          </div>
+        </article>
+        <article class="learn-card">
+          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill" id="ud-badge">Udemy · Vietnamese</span></h3>
+          <p id="ud-d">Complete end-to-end video tracks moving cleanly from foundational internals to production decisions — with free preview lessons at the start of each course.</p>
+          <div class="udemy-list" id="udemy-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 8 Official Channels (4x2) -->
+    <section class="hub-section" id="channels" style="margin-bottom:0;">
+      <h2 class="section-h" id="ch-h">Official Channels — Follow TechCraft Everywhere</h2>
+      <div class="grid-4" id="ch-grid"></div>
+    </section>
+  </main>
+
+  <footer class="gh-footer">
+    <div class="gh-footer-left">
+      <img src="./assets/techcraft-logo.png" alt="TechCraft" />
+      <span>© 2026 TechCraft · Engineering Education Platform · Truth &gt; Virality</span>
+    </div>
+    <div class="gh-footer-links">
+      <a href="https://techcraft-official.github.io/awesome-engineering/" id="ft-aw">Awesome Engineering</a>
+      <a href="https://github.com/techcraft-official/techcraft-official.github.io" target="_blank" rel="noopener noreferrer" id="ft-src">Source</a>
+      <a href="https://github.com/techcraft-official/techcraft-official.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" id="ft-lic">MIT License</a>
+      <a href="https://www.youtube.com/@TechCraftOfficial?source=github" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.facebook.com/techcraft.official?source=github" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.patreon.com/cw/techcraft_official?source=github" target="_blank" rel="noopener noreferrer">Dev Insider</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const AWESOME_URL = "https://techcraft-official.github.io/awesome-engineering/";
+      const ICO_REPO = `<svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>`;
+
+      const PILLARS = [
+        { id: "system-design", color: "#3178c6", en: "System Design (12)", vi: "System Design (12)" },
+        { id: "database-caching", color: "#336791", en: "Databases (7)", vi: "Database (7)" },
+        { id: "backend-api-security", color: "#3fb950", en: "Backend & API (15)", vi: "Backend & API (15)" },
+        { id: "reliability-sre-testing", color: "#f78166", en: "SRE & Testing (6)", vi: "SRE & Testing (6)" },
+        { id: "devops-cloud-linux", color: "#e3b341", en: "DevOps & Linux (16)", vi: "DevOps & Linux (16)" },
+        { id: "clean-code-internals", color: "#a371f7", en: "Clean Code (20)", vi: "Clean Code (20)" },
+        { id: "cs-roadmap-career", color: "#58a6ff", en: "CS & Career (12)", vi: "CS & Lộ trình (12)" },
+        { id: "ai-engineering", color: "#ec6cb9", en: "AI & LLMs (13)", vi: "AI & LLMs (13)" },
+      ];
+
+      const CORE_REPOS = [
+        { name: "backend-engineering-roadmap", url: "https://github.com/techcraft-official/backend-engineering-roadmap", color: "#3fb950",
+           en: "5-stage Backend & Internals learning roadmap grounded in real production behavior.",
+           vi: "Lộ trình 5 giai đoạn Backend & Internals từ nền tảng tới vận hành Production." },
+        { name: "database-internals", url: "https://github.com/techcraft-official/database-internals", color: "#336791",
+           en: "6 core modules: Storage Pages/B+Tree, MVCC, WAL, Isolation Levels, EXPLAIN & Zero-Downtime Migrations.",
+           vi: "6 chuyên đề lõi: Storage/B+Tree, MVCC, WAL, Isolation Levels, EXPLAIN & Migration không downtime." },
+        { name: "system-design-visualized", url: "https://github.com/techcraft-official/system-design-visualized", color: "#3178c6",
+           en: "8 Mermaid architecture diagrams paired with trade-off tables and production pitfalls.",
+           vi: "8 sơ đồ kiến trúc Mermaid kèm bảng đánh đổi (trade-off) và cạm bẫy Production." },
+        { name: "production-incident-handbook", url: "https://github.com/techcraft-official/production-incident-handbook", color: "#f78166",
+           en: "8 on-call incident playbooks and a 1-page blameless post-mortem template.",
+           vi: "8 playbook chẩn đoán sự cố Production & mẫu Blameless Post-mortem 1 trang." },
+        { name: "distributed-systems-patterns", url: "https://github.com/techcraft-official/distributed-systems-patterns", color: "#a371f7",
+           en: "6 production resilience patterns: Idempotency, Outbox/CDC, Retry Jitter, Circuit Breaker, Saga & Fencing Tokens.",
+           vi: "6 pattern chịu lỗi hệ thống phân tán: Idempotency, Outbox/CDC, Retry Jitter, Circuit Breaker, Saga & Fencing." },
+        { name: "engineering-cheatsheets", url: "https://github.com/techcraft-official/engineering-cheatsheets", color: "#e3b341",
+           en: "6 read-only checklists covering PostgreSQL diagnostics, HTTP timeouts, Redis, K8s shutdown, PR review & SQL.",
+           vi: "6 cheat sheet tra cứu nhanh: PostgreSQL, HTTP/Timeouts, Redis, K8s Shutdown, Code Review & SQL." },
+      ];
+
+      const UDEMY = [
+        { url: "https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13",
+           en: "Udemy Course: Backend Engineering (VI)",
+           vi: "Khóa Udemy: Backend Engineering chuẩn Production" },
+        { url: "https://dub.sh/database-udemy",
+           en: "Udemy Course: Database Internals (VI · Free P01–P02)",
+           vi: "Khóa Udemy: Database Internals (Xem trước P01–P02)" },
+        { url: "https://dub.sh/db-design-udemy",
+           en: "Udemy Course: Production DB Design (VI · Free P01–P02)",
+           vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02)" },
+      ];
+
+      const CHANNELS = [
+        { name: "GitHub", handle: "techcraft-official", url: "https://github.com/techcraft-official", color: "#e6edf3",
+           en: "Open-source roadmaps, Mermaid diagrams, incident playbooks & curated directory.",
+           vi: "Kho mã nguồn mở: lộ trình học, sơ đồ kiến trúc, playbook sự cố & danh bạ 101 repo." },
+        { name: "Patreon · Dev Insider", handle: "techcraft_official", url: "https://www.patreon.com/cw/techcraft_official?source=github", color: "#f78166",
+           en: "20–41 part deep-dive series with diagrams, audio/video & worked production labs (free P01–P05).",
+           vi: "Chuỗi bài chuyên sâu 20–41 phần kèm sơ đồ, Audio/Video & bài thực hành Production (miễn phí P01–P05)." },
+        { name: "YouTube", handle: "@TechCraftOfficial", url: "https://www.youtube.com/@TechCraftOfficial?source=github", color: "#ff4e45",
+           en: "Long-form visual explanations and concise Shorts on backend, databases & system design.",
+           vi: "Video giải thích trực quan chuyên sâu & Shorts ngắn về Backend, Database và System Design." },
+        { name: "Facebook Page", handle: "techcraft.official", url: "https://www.facebook.com/techcraft.official?source=github", color: "#58a6ff",
+           en: "Production case studies, mental models, GitHub spotlights & approachable dev discussions.",
+           vi: "Case study Production, tư duy hệ thống, chia sẻ repo GitHub & nội dung dễ tiếp cận mọi level." },
+        { name: "TikTok", handle: "@techcraft.official", url: "https://www.tiktok.com/@techcraft.official", color: "#ec6cb9",
+           en: "60-second engineering breakdowns, real bug stories & crisp backend trade-offs.",
+           vi: "Video 60 giây cô đọng về bản chất backend, lỗi Production thực tế và trade-off thiết kế." },
+        { name: "Instagram", handle: "@techcraft7.official", url: "https://www.instagram.com/techcraft7.official/", color: "#d2a8ff",
+           en: "Visualized architecture carousels, quick checklists & Reels for rapid daily revision.",
+           vi: "Carousel kiến trúc trực quan, checklist tra cứu nhanh và Reels ôn lại kiến thức mỗi ngày." },
+        { name: "Threads", handle: "@techcraft7.official", url: "https://www.threads.com/@techcraft7.official", color: "#8b949e",
+           en: "Daily production questions, architectural debates & sharp senior-engineer reflections.",
+           vi: "Câu hỏi tình huống Production, tranh luận kiến trúc và góc nhìn ngắn gọn hằng ngày." },
+        { name: "LinkedIn", handle: "techcraft-vn", url: "https://www.linkedin.com/in/techcraft-vn/", color: "#3178c6",
+           en: "System design decisions, engineering leadership & sustainable software career growth.",
+           vi: "Phân tích quyết định kiến trúc, tư duy Senior/Lead và phát triển sự nghiệp kỹ thuật bền vững." },
+      ];
+
+      const UI = {
+        en: {
+          docTitle: "TechCraft — Engineering Education Hub",
+          hubPill: "Engineering Hub",
+          hdrAwesome: "Awesome Engineering (101) →",
+          navOverview: "Overview",
+          navAwesome: "Awesome Engineering",
+          navOs: "Open Source",
+          navLearn: "Deep-Dive Learning",
+          navCh: "Official Channels",
+          heroH: "TechCraft — Engineering Education Hub",
+          heroP: "Helping software engineers move past surface-level tutorials to understand underlying internals, real-world trade-offs, and calm production decision making.",
+          heroCtaAw: "Explore 101 Curated Repos →",
+          heroCtaDi: "Dev Insider (Free P01–P05) ↗",
+          heroCtaOrg: "GitHub Organization ↗",
+          featH: "Awesome Engineering Directory",
+          featP: 'A production-first directory of 101 vetted GitHub repositories across 8 engineering pillars — each paired with a concrete "Start Here" path and a real-world thought experiment. Jump straight into any pillar below:',
+          featOpen: "Open Directory →",
+          rmLabel: "Upcoming Hub modules:",
+          rmTools: "Developer Tools & Visualizers · Planned",
+          rmLabs: "Interactive Production Calculators · Planned",
+          coreH: "6 Core Open-Source Repositories (Vietnamese)",
+          repoLang: "Vietnamese",
+          learnH: "Deep-Dive Learning Ecosystem",
+          diH: "TechCraft Dev Insider",
+          diD: "Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.",
+          diCta: "Explore Dev Insider (Free P01–P05) ↗",
+          udH: "Structured Video Courses",
+          udBadge: "Udemy · Vietnamese",
+          udD: "Complete end-to-end video tracks moving cleanly from foundational internals to production decisions — with free preview lessons at the start of each course.",
+          chH: "Official Channels — Follow TechCraft Everywhere",
+          ftAw: "Awesome Engineering",
+          ftSrc: "Source",
+          ftLic: "MIT License",
+        },
+        vi: {
+          docTitle: "TechCraft — Trung tâm Kỹ thuật & Mã nguồn mở",
+          hubPill: "Engineering Hub",
+          hdrAwesome: "Awesome Engineering (101) →",
+          navOverview: "Tổng quan",
+          navAwesome: "Awesome Engineering",
+          navOs: "Mã nguồn mở",
+          navLearn: "Học chuyên sâu",
+          navCh: "Kênh chính thức",
+          heroH: "TechCraft — Engineering Education Hub",
+          heroP: "Nền tảng giáo dục kỹ thuật phần mềm giúp Developer hiểu bản chất bên dưới, nhìn rõ đánh đổi (trade-off) và xử lý bài toán Production một cách có căn cứ.",
+          heroCtaAw: "Khám phá danh bạ 101 Repo →",
+          heroCtaDi: "Dev Insider (Miễn phí P01–P05) ↗",
+          heroCtaOrg: "GitHub Organization ↗",
+          featH: "Danh bạ Awesome Engineering",
+          featP: "Thư viện 101 GitHub repo tuyển chọn theo 8 trụ cột kỹ thuật — mỗi mục đều chỉ rõ phần nên đọc trước và tình huống Production thực chiến. Chọn nhanh một trụ cột bên dưới:",
+          featOpen: "Mở danh bạ →",
+          rmLabel: "Module sắp triển khai trên Hub:",
+          rmTools: "Developer Tools & Visualizers · Dự kiến",
+          rmLabs: "Interactive Production Calculators · Dự kiến",
+          coreH: "6 Repository Mã Nguồn Mở của TechCraft",
+          repoLang: "Tiếng Việt",
+          learnH: "Hệ sinh thái học chuyên sâu",
+          diH: "TechCraft Dev Insider",
+          diD: "Chuỗi bài chuyên sâu 20–41 phần/series kết hợp bài phân tích dài, sơ đồ minh họa, Audio/Video và bài thực hành Production có lời giải đối chiếu. Các series cốt lõi mở đọc thử miễn phí P01–P05.",
+          diCta: "Khám phá Dev Insider (Miễn phí P01–P05) ↗",
+          udH: "Khóa học Video trọn bộ",
+          udBadge: "Udemy · Tiếng Việt",
+          udD: "Lộ trình video đóng gói từ cơ chế nền tảng tới quyết định kiến trúc & vận hành Production — có sẵn bài xem trước miễn phí ở đầu mỗi khóa.",
+          chH: "Hệ sinh thái 8 kênh chính thức của TechCraft",
+          ftAw: "Awesome Engineering",
+          ftSrc: "Mã nguồn",
+          ftLic: "Giấy phép MIT",
+        },
+      };
+
+      const el = (id) => document.getElementById(id);
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+      let lang = (new URLSearchParams(window.location.search).get("lang") || "en").toLowerCase() === "vi" ? "vi" : "en";
+
+      function awUrl(extra = "") {
+        const parts = [];
+        if (extra) parts.push(extra);
+        if (lang === "vi") parts.push("lang=vi");
+        return parts.length ? `${AWESOME_URL}?${parts.join("&")}` : AWESOME_URL;
+      }
+
+      function render() {
+        const t = UI[lang];
+        document.documentElement.lang = lang;
+        document.title = t.docTitle;
+        el("btn-en").classList.toggle("active", lang === "en");
+        el("btn-vi").classList.toggle("active", lang === "vi");
+
+        el("hub-pill").textContent = t.hubPill;
+        el("hdr-awesome-btn").textContent = t.hdrAwesome;
+        el("hdr-awesome-btn").href = awUrl();
+        el("nav-overview-lbl").textContent = t.navOverview;
+        el("nav-awesome-lbl").textContent = t.navAwesome;
+        el("nav-awesome").href = awUrl();
+        el("nav-os-lbl").textContent = t.navOs;
+        el("nav-learn-lbl").textContent = t.navLearn;
+        el("nav-ch-lbl").textContent = t.navCh;
+
+        el("hero-h").textContent = t.heroH;
+        el("hero-p").textContent = t.heroP;
+        el("hero-cta-aw").textContent = t.heroCtaAw;
+        el("hero-cta-aw").href = awUrl();
+        el("hero-cta-di").textContent = t.heroCtaDi;
+        el("hero-cta-org").textContent = t.heroCtaOrg;
+
+        el("feat-h").textContent = t.featH;
+        el("feat-p").textContent = t.featP;
+        el("feat-open-btn").textContent = t.featOpen;
+        el("feat-open-btn").href = awUrl();
+        el("rm-label").textContent = t.rmLabel;
+        el("rm-tools").textContent = t.rmTools;
+        el("rm-labs").textContent = t.rmLabs;
+
+        el("pillar-links").innerHTML = PILLARS.map(p =>
+          `<a class="topic-pill" href="${esc(awUrl("cat=" + p.id))}"><span class="pdot" style="background:${p.color}"></span>${esc(lang === "vi" ? p.vi : p.en)}</a>`
+        ).join("");
+
+        el("core-h").textContent = t.coreH;
+        el("core-grid").innerHTML = CORE_REPOS.map(cr => `
+          <article class="pin-card">
+            <div class="pin-card-head">
+              <a class="repo-link" href="${esc(cr.url)}" target="_blank" rel="noopener noreferrer">${ICO_REPO}<span>${esc(cr.name)}</span></a>
+              <span class="label-pill">Public</span>
+            </div>
+            <p class="pin-desc">${esc(lang === "vi" ? cr.vi : cr.en)}</p>
+            <div class="pin-foot">
+              <span class="meta-item"><span class="pdot-lg" style="background:${cr.color}"></span>MIT</span>
+              <span class="meta-item">${esc(t.repoLang)}</span>
+            </div>
+          </article>
+        `).join("");
+
+        el("learn-h").textContent = t.learnH;
+        el("di-h").textContent = t.diH;
+        el("di-d").textContent = t.diD;
+        el("di-cta").textContent = t.diCta;
+        el("ud-h").textContent = t.udH;
+        el("ud-badge").textContent = t.udBadge;
+        el("ud-d").textContent = t.udD;
+        el("udemy-list").innerHTML = UDEMY.map(u =>
+          `<a class="btn btn-sm" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "vi" ? u.vi : u.en)} ↗</a>`
+        ).join("");
+
+        el("ch-h").textContent = t.chH;
+        el("ch-grid").innerHTML = CHANNELS.map(ch => `
+          <a class="ch-card" href="${esc(ch.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="ch-head">
+              <span class="ch-name"><span class="pdot-lg" style="background:${ch.color}"></span>${esc(ch.name)}</span>
+              <span style="color:var(--fg-muted);font-size:12px;">↗</span>
+            </div>
+            <span class="ch-handle">${esc(ch.handle)}</span>
+            <p class="ch-desc">${esc(lang === "vi" ? ch.vi : ch.en)}</p>
+          </a>
+        `).join("");
+
+        el("ft-aw").textContent = t.ftAw;
+        el("ft-aw").href = awUrl();
+        el("ft-src").textContent = t.ftSrc;
+        el("ft-lic").textContent = t.ftLic;
+      }
+
+      function setLang(next) {
+        lang = next;
+        const p = new URLSearchParams(window.location.search);
+        if (lang === "vi") p.set("lang", "vi"); else p.delete("lang");
+        const qs = p.toString();
+        history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+        render();
+      }
+
+      el("btn-en").addEventListener("click", () => setLang("en"));
+      el("btn-vi").addEventListener("click", () => setLang("vi"));
+      render();
+    })();
+  </script>
+</body>
+</html>

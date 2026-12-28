@@ -1,0 +1,28 @@
+# TechCraft Official Engineering Hub
+
+This repository powers the root GitHub Pages site for **TechCraft** at **[https://techcraft-official.github.io/](https://techcraft-official.github.io/)**.
+
+## What lives here
+
+- **Curated Directory Sub-App:** [`awesome-engineering`](https://techcraft-official.github.io/awesome-engineering/) — 101 high-signal GitHub repositories organized across 8 engineering pillars with "Start Here" paths and production thought experiments.
+- **6 Core Open-Source Repositories (Vietnamese):**
+  - [`backend-engineering-roadmap`](https://github.com/techcraft-official/backend-engineering-roadmap)
+  - [`database-internals`](https://github.com/techcraft-official/database-internals)
+  - [`system-design-visualized`](https://github.com/techcraft-official/system-design-visualized)
+  - [`production-incident-handbook`](https://github.com/techcraft-official/production-incident-handbook)
+  - [`distributed-systems-patterns`](https://github.com/techcraft-official/distributed-systems-patterns)
+  - [`engineering-cheatsheets`](https://github.com/techcraft-official/engineering-cheatsheets)
+- **Deep-Dive Learning:** [TechCraft Dev Insider (Patreon)](https://www.patreon.com/cw/techcraft_official?source=github) and structured Vietnamese video courses on Udemy.
+- **Official Channels:** GitHub, Patreon, YouTube, Facebook Page, TikTok, Instagram, Threads, and LinkedIn.
+
+## Rebuild
+
+```bash
+python scripts/build_hub.py
+```
+
+Generates `index.html` and `404.html` at the repository root with zero external runtime dependencies.
+
+## License
+
+[MIT](./LICENSE) © 2026–2027 TechCraft
