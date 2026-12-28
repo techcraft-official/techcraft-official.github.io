@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="100" viewBox="0 0 176 100" fill="none">
+  <defs>
+    <linearGradient id="ud2" x1="0" y1="0" x2="176" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2b2109"/>
+      <stop offset="100%" stop-color="#3f2f0d"/>
+    </linearGradient>
+  </defs>
+  <rect width="176" height="100" rx="8" fill="url(#ud2)" stroke="#e3b341" stroke-opacity="0.55"/>
+  <!-- Mini Schema / Tables -->
+  <rect x="20" y="18" width="54" height="38" rx="4" fill="#161b22" stroke="#e3b341"/>
+  <rect x="20" y="18" width="54" height="12" rx="4" fill="#d29922" fill-opacity="0.35"/>
+  <text x="47" y="27" text-anchor="middle" fill="#fae17d" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700">orders</text>
+  <line x1="26" y1="38" x2="66" y2="38" stroke="#8b949e" stroke-width="1.5"/>
+  <line x1="26" y1="47" x2="58" y2="47" stroke="#8b949e" stroke-width="1.5"/>
+
+  <path d="M74 37h28" stroke="#e3b341" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+  <rect x="102" y="18" width="54" height="38" rx="4" fill="#161b22" stroke="#3fb950"/>
+  <rect x="102" y="18" width="54" height="12" rx="4" fill="#238636" fill-opacity="0.4"/>
+  <text x="129" y="27" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700">ledger</text>
+  <line x1="108" y1="38" x2="148" y2="38" stroke="#8b949e" stroke-width="1.5"/>
+  <line x1="108" y1="47" x2="140" y2="47" stroke="#8b949e" stroke-width="1.5"/>
+
+  <!-- label -->
+  <rect x="18" y="66" width="140" height="20" rx="4" fill="#0d1117" fill-opacity="0.6"/>
+  <text x="88" y="80" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">PROD DB DESIGN</text>
+</svg>

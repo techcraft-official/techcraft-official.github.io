@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="100" viewBox="0 0 176 100" fill="none">
+  <defs>
+    <linearGradient id="ud1" x1="0" y1="0" x2="176" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#112238"/>
+      <stop offset="100%" stop-color="#1a3454"/>
+    </linearGradient>
+  </defs>
+  <rect width="176" height="100" rx="8" fill="url(#ud1)" stroke="#58a6ff" stroke-opacity="0.5"/>
+  <!-- Mini B+Tree diagram -->
+  <rect x="64" y="16" width="48" height="16" rx="4" fill="#161b22" stroke="#58a6ff"/>
+  <text x="88" y="28" text-anchor="middle" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">ROOT</text>
+  <path d="M76 32L44 43M100 32l32 11" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="20" y="43" width="48" height="14" rx="3" fill="#161b22" stroke="#3fb950"/>
+  <text x="44" y="53" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="8">1..40</text>
+  <rect x="108" y="43" width="48" height="14" rx="3" fill="#161b22" stroke="#e3b341"/>
+  <text x="132" y="53" text-anchor="middle" fill="#f2cc60" font-family="ui-monospace, monospace" font-size="8">41..99</text>
+  <path d="M68 50h40" stroke="#8b949e" stroke-dasharray="3 2" stroke-width="1.2"/>
+  <!-- label -->
+  <rect x="18" y="66" width="140" height="20" rx="4" fill="#0d1117" fill-opacity="0.6"/>
+  <text x="88" y="80" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700">DB INTERNALS</text>
+</svg>
