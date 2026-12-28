@@ -20,7 +20,7 @@ HUB_URL = "https://techcraft-official.github.io/"
 AWESOME_URL = "https://techcraft-official.github.io/awesome-engineering/"
 GH_ORG_URL = "https://github.com/techcraft-official"
 GH_AWESOME_REPO_URL = "https://github.com/techcraft-official/awesome-engineering"
-DI_HOME_URL = "https://www.patreon.com/cw/techcraft_official?source=github"
+DI_HOME_URL = "https://dub.sh/cta-insider"
 
 
 def build_index_html() -> str:
@@ -278,13 +278,14 @@ def build_index_html() -> str:
     @media (max-width: 640px) {{
       .gh-header-inner {{ padding: 8px 14px; min-height: 0; gap: 8px; }}
       .gh-header-right {{ width: 100%; justify-content: space-between; gap: 6px; }}
-      .gh-theme-btn {{ width: 28px; height: 28px; }}
-      .gh-star-btn {{ padding: 0 9px; font-size: 11.5px; height: 28px; }}
-      .seg-control {{ height: 28px; }}
+      .gh-theme-btn {{ width: 30px; height: 30px; }}
+      .gh-star-btn {{ padding: 0 9px; font-size: 11.5px; height: 30px; }}
+      .seg-control {{ height: 30px; }}
       .seg-control button {{ padding: 0 8px; font-size: 11.5px; }}
       .gh-crumb {{ font-size: 13px; gap: 6px; }}
       .gh-logo {{ width: 24px; height: 24px; }}
       .gh-footer {{ padding: 20px 16px 36px; }}
+      .gh-footer-links a {{ padding: 4px 0; }}
     }}
     /* ===== END SHARED GLOBAL SHELL ===== */
 
@@ -318,6 +319,7 @@ def build_index_html() -> str:
     /* Hub Main Canvas (1280px flush with shared header/nav/footer) */
     .hub-main {{ max-width: 1280px; margin: 0 auto; padding: 24px 24px 56px; }}
     .hub-section {{ margin-bottom: 28px; scroll-margin-top: 20px; }}
+    .jump-highlight {{ box-shadow: 0 0 0 2px var(--accent-fg) !important; border-radius: 8px; transition: box-shadow 0.25s ease; }}
     .section-head {{
       display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       margin-bottom: 12px;
@@ -348,7 +350,13 @@ def build_index_html() -> str:
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
       border-top: 1px solid var(--border-muted); background: var(--hero-stats-bg);
     }}
-    .stat-cell {{ padding: 11px 18px; display: flex; align-items: baseline; gap: 8px; border-right: 1px solid var(--border-muted); }}
+    .stat-cell {{
+      padding: 11px 18px; display: flex; align-items: baseline; gap: 8px;
+      border-right: 1px solid var(--border-muted);
+      color: inherit; text-decoration: none; transition: background 0.12s ease;
+    }}
+    .stat-cell:hover {{ background: var(--row-hover); text-decoration: none; color: inherit; }}
+    .stat-cell:hover .stat-num {{ color: var(--accent-fg); }}
     .stat-cell:last-child {{ border-right: 0; }}
     .stat-num {{ font-family: var(--mono); font-size: 19px; font-weight: 700; color: var(--fg-default); }}
     .stat-lbl {{ font-size: 12.5px; color: var(--fg-muted); }}
@@ -404,7 +412,7 @@ def build_index_html() -> str:
     /* 2. Deep-Dive Learning Cards (Highlighted right below Hero) */
     .learn-card {{
       border: 1px solid var(--border-default); border-radius: 8px; background: var(--canvas-default);
-      padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 20px;
     }}
     .learn-card.learn-di {{
       border-top: 2px solid var(--accent-emphasis);
@@ -419,7 +427,7 @@ def build_index_html() -> str:
     .learn-pills {{ display: flex; flex-wrap: wrap; gap: 6px; }}
     .learn-foot {{ margin-top: auto; padding-top: 4px; }}
     .udemy-list {{ display: grid; gap: 8px; }}
-    .udemy-list .btn {{ justify-content: flex-start; height: auto; padding: 8px 12px; white-space: normal; text-align: left; }}
+    .udemy-list .btn {{ justify-content: flex-start; height: auto; padding: 8px 12px; white-space: normal; text-align: left; border-left: 3px solid var(--udemy-hl-border); }}
 
     /* 5. Official Channels (4x2 desktop) */
     .ch-card {{
@@ -448,6 +456,7 @@ def build_index_html() -> str:
       .grid-2, .grid-4 {{ grid-template-columns: 1fr; }}
       .featured-box, .path-card, .learn-card {{ padding: 16px; }}
       .hero-actions .btn, .learn-foot .btn {{ width: 100%; }}
+      .topic-pill, .path-chip {{ min-height: 30px; padding: 4px 10px; }}
     }}
   </style>
 </head>
@@ -522,16 +531,16 @@ def build_index_html() -> str:
           </ul>
           <div class="hero-actions">
             <a class="btn btn-primary" id="hero-cta-di" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">Preview Dev Insider (Free P01–P05) ↗</a>
-            <a class="btn btn-udemy-hl" id="hero-cta-ud" href="#learning">Udemy Video Courses (VI) ↓</a>
+            <a class="btn btn-udemy-hl" id="hero-cta-ud" href="#udemy">Udemy Video Courses (VI) ↓</a>
             <a class="btn" id="hero-cta-aw" href="{AWESOME_URL}">Explore 101 Curated Repos →</a>
           </div>
         </div>
       </div>
       <div class="hero-stats">
-        <div class="stat-cell"><span class="stat-num">101</span><span class="stat-lbl" id="st-1">Curated GitHub Repos</span></div>
-        <div class="stat-cell"><span class="stat-num">8</span><span class="stat-lbl" id="st-2">Engineering Pillars</span></div>
-        <div class="stat-cell"><span class="stat-num">6</span><span class="stat-lbl" id="st-3">Core Open-Source Repos</span></div>
-        <div class="stat-cell"><span class="stat-num">8</span><span class="stat-lbl" id="st-4">Official Channels</span></div>
+        <a class="stat-cell" id="st-lnk-1" href="{AWESOME_URL}"><span class="stat-num">101</span><span class="stat-lbl" id="st-1">Curated GitHub Repos</span></a>
+        <a class="stat-cell" id="st-lnk-2" href="{AWESOME_URL}?tab=pillars"><span class="stat-num">8</span><span class="stat-lbl" id="st-2">Engineering Pillars</span></a>
+        <a class="stat-cell" id="st-lnk-3" href="#paths"><span class="stat-num">6</span><span class="stat-lbl" id="st-3">Core Open-Source Repos</span></a>
+        <a class="stat-cell" id="st-lnk-4" href="#channels"><span class="stat-num">8</span><span class="stat-lbl" id="st-4">Official Channels</span></a>
       </div>
     </section>
 
@@ -541,11 +550,11 @@ def build_index_html() -> str:
         <h2 class="section-h" id="learn-h">Deep-Dive Learning Ecosystem</h2>
       </div>
       <div class="grid-2">
-        <article class="learn-card learn-di">
+        <article class="learn-card learn-di" id="dev-insider">
           <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill label-pill-accent">Patreon</span></h3>
           <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
           <div class="learn-pills">
-            <a class="topic-pill" href="https://www.patreon.com/collection/2114789?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
+            <a class="topic-pill" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
             <a class="topic-pill" href="https://www.patreon.com/collection/2115129?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
             <a class="topic-pill" href="https://www.patreon.com/collection/2555584?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Database Optimization ↗</a>
             <a class="topic-pill" href="https://www.patreon.com/collection/2489303?view=expanded&amp;source=github" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
@@ -556,7 +565,7 @@ def build_index_html() -> str:
             <a class="btn btn-insider-solid" id="di-cta" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">Explore Dev Insider (Free P01–P05) ↗</a>
           </div>
         </article>
-        <article class="learn-card learn-ud">
+        <article class="learn-card learn-ud" id="udemy">
           <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span></h3>
           <p id="ud-d">Complete end-to-end video tracks moving cleanly from foundational internals to production decisions — with free preview lessons at the start of each course.</p>
           <div class="udemy-list" id="udemy-list"></div>
@@ -661,8 +670,8 @@ def build_index_html() -> str:
           links: [
             {{ kind: "gh", url: "{GH_ORG_URL}/backend-engineering-roadmap", en: "Roadmap (GitHub) ↗", vi: "Lộ trình (GitHub) ↗" }},
             {{ kind: "dir", cat: "backend-api-security", en: "15 Backend Repos →", vi: "15 Repo Backend →" }},
-            {{ kind: "di", url: "https://www.patreon.com/collection/2114789?view=expanded&source=github", en: "Dev Insider: Backend ↗", vi: "Dev Insider: Backend ↗" }},
-            {{ kind: "ud", url: "https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13", en: "Udemy: Backend ↗", vi: "Udemy: Backend ↗" }},
+            {{ kind: "di", url: "https://dub.sh/cta-insider", en: "Dev Insider: Backend ↗", vi: "Dev Insider: Backend ↗" }},
+            {{ kind: "ud", url: "https://dub.sh/backend-udemy", en: "Udemy: Backend ↗", vi: "Udemy: Backend ↗" }},
           ],
         }},
         {{
@@ -676,6 +685,7 @@ def build_index_html() -> str:
             {{ kind: "dir", cat: "database-caching", en: "7 Database Repos →", vi: "7 Repo Database →" }},
             {{ kind: "di", url: "https://www.patreon.com/collection/2115129?view=expanded&source=github", en: "Dev Insider: DB Internals ↗", vi: "Dev Insider: DB Internals ↗" }},
             {{ kind: "ud", url: "https://dub.sh/database-udemy", en: "Udemy: DB Internals ↗", vi: "Udemy: DB Internals ↗" }},
+            {{ kind: "ud", url: "https://dub.sh/db-design-udemy", en: "Udemy: Prod DB Design ↗", vi: "Udemy: Prod DB Design ↗" }},
           ],
         }},
         {{
@@ -707,7 +717,7 @@ def build_index_html() -> str:
       ];
 
       const UDEMY = [
-        {{ url: "https://www.udemy.com/course/backend-engineering-hieu-sau-server-api-chuan-production/?couponCode=TECHCRAFT_BE_DEC13",
+        {{ url: "https://dub.sh/backend-udemy",
            en: "Udemy Course: Backend Engineering (VI)",
            vi: "Khóa Udemy: Backend Engineering chuẩn Production" }},
         {{ url: "https://dub.sh/database-udemy",
@@ -886,12 +896,14 @@ def build_index_html() -> str:
         el("st-2").textContent = t.st2;
         el("st-3").textContent = t.st3;
         el("st-4").textContent = t.st4;
+        el("st-lnk-1").href = awUrl();
+        el("st-lnk-2").href = awUrl("tab=pillars");
 
         el("paths-h").textContent = t.pathsH;
         el("paths-org-lnk").textContent = t.pathsOrgLnk;
         el("paths-grid").innerHTML = GOAL_PATHS.map(gp => {{
           const chips = gp.links.map(lk => {{
-            const href = lk.kind === "dir" ? awUrl("cat=" + lk.cat) : lk.url;
+            const href = lk.kind === "dir" ? `${{awUrl("cat=" + lk.cat)}}#directory-section` : lk.url;
             const ext = lk.kind === "dir" ? "" : ` target="_blank" rel="noopener noreferrer"`;
             const cls = lk.kind === "dir" ? "path-chip path-chip-dir" : (lk.kind === "di" ? "path-chip path-chip-di" : "path-chip");
             return `<a class="${{cls}}" href="${{esc(href)}}"${{ext}}>${{esc(lang === "vi" ? lk.vi : lk.en)}}</a>`;
@@ -915,7 +927,7 @@ def build_index_html() -> str:
         el("rm-3").textContent = t.rm3;
 
         el("pillar-links").innerHTML = PILLARS.map(p =>
-          `<a class="topic-pill" href="${{esc(awUrl("cat=" + p.id))}}"><span class="pdot" style="background:${{p.color}}"></span>${{esc(lang === "vi" ? p.vi : p.en)}}</a>`
+          `<a class="topic-pill" href="${{esc(awUrl("cat=" + p.id) + "#directory-section")}}"><span class="pdot" style="background:${{p.color}}"></span>${{esc(lang === "vi" ? p.vi : p.en)}}</a>`
         ).join("");
 
         el("learn-h").textContent = t.learnH;
@@ -950,20 +962,44 @@ def build_index_html() -> str:
         applyTheme();
       }}
 
+      function flashTarget(node) {{
+        if (!node) return;
+        node.classList.remove("jump-highlight");
+        void node.offsetWidth;
+        node.classList.add("jump-highlight");
+        setTimeout(() => node.classList.remove("jump-highlight"), 1600);
+      }}
+
       function setLang(next) {{
         lang = next;
         try {{ localStorage.setItem("tc_lang", lang); }} catch (_) {{}}
         const p = new URLSearchParams(window.location.search);
         if (lang === "vi") p.set("lang", "vi"); else p.delete("lang");
         const qs = p.toString();
-        history.replaceState(null, "", qs ? `${{window.location.pathname}}?${{qs}}` : window.location.pathname);
+        const hash = window.location.hash || "";
+        history.replaceState(null, "", (qs ? `${{window.location.pathname}}?${{qs}}` : window.location.pathname) + hash);
         render();
       }}
 
       el("btn-theme").addEventListener("click", () => {{ theme = theme === "dark" ? "light" : "dark"; try {{ localStorage.setItem("tc_theme", theme); }} catch (_) {{}} applyTheme(); }});
       el("btn-en").addEventListener("click", () => setLang("en"));
       el("btn-vi").addEventListener("click", () => setLang("vi"));
+      window.addEventListener("hashchange", () => {{
+        if (window.location.hash.length > 1) {{
+          const target = document.getElementById(window.location.hash.slice(1));
+          if (target) flashTarget(target);
+        }}
+      }});
       render();
+      if (window.location.hash.length > 1) {{
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) {{
+          requestAnimationFrame(() => {{
+            target.scrollIntoView({{ behavior: "auto", block: "start" }});
+            flashTarget(target);
+          }});
+        }}
+      }}
     }})();
   </script>
 </body>
