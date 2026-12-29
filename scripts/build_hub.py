@@ -427,6 +427,9 @@ def build_index_html() -> str:
     .path-chip-di:hover {{ border-color: #58a6ff; background: rgba(56, 139, 253, 0.2); color: var(--path-di-hover-fg); }}
 
     /* 3. Interactive Web Apps & Roadmap */
+    .hub-lessons {{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }}
+    .hub-lessons a {{ display:inline-flex; align-items:center; padding:8px 10px; min-height:40px; border:1px solid var(--border-default); color:var(--accent-fg); font-weight:600; font-size:13px; border-radius:6px; }}
+    .hub-lessons a:hover {{ background:var(--canvas-subtle); border-color:currentColor; }}
     .featured-box {{
       border: 1px solid var(--border-default); border-radius: 8px; background: var(--canvas-subtle); padding: 20px;
     }}
@@ -762,6 +765,11 @@ def build_index_html() -> str:
             <span class="label-pill">Live · 101 Repos</span>
           </h2>
           <p id="feat-p">A production-first directory of 101 vetted GitHub repositories across 8 engineering pillars — each paired with a concrete &ldquo;Start Here&rdquo; path and a real-world thought experiment. Jump straight into any pillar below:</p>
+          <div class="hub-lessons">
+            <a data-lesson="system-design-primer" href="{AWESOME_URL}repo/system-design-primer/">Cache invalidation →</a>
+            <a data-lesson="bustub" href="{AWESOME_URL}repo/bustub/">Buffer pool →</a>
+            <a data-lesson="opentelemetry-demo" href="{AWESOME_URL}repo/opentelemetry-demo/">Tracing →</a>
+          </div>
           <a class="btn btn-primary" id="feat-open-btn" href="https://techcraft-official.github.io/awesome-engineering/">Open Directory →</a>
         </div>
         <a class="featured-preview-link" id="feat-preview-lnk" href="https://techcraft-official.github.io/awesome-engineering/">
@@ -963,7 +971,7 @@ def build_index_html() -> str:
           pathsH: "Start by Your Engineering Goal",
           pathsOrgLnk: "Browse all 6 Open-Source repos on GitHub Org ↗",
           featH: "Awesome Engineering Directory",
-          featP: 'A production-first directory of 101 vetted GitHub repositories across 8 engineering pillars — each paired with a concrete "Start Here" path and a real-world thought experiment. Jump straight into any pillar below:',
+          featP: "101 free exercises across 18 learning paths. Try a scenario below and compare your answer with TechCraft’s approach.",
           featOpen: "Open Directory →",
           rmLabel: "Upcoming Developer Tools:",
           rm1: "Connection Pool Calculator · Planned",
@@ -1007,7 +1015,7 @@ def build_index_html() -> str:
           pathsH: "Chọn theo bài toán của bạn",
           pathsOrgLnk: "Xem trọn bộ 6 repo mã nguồn mở trên GitHub Org ↗",
           featH: "Danh bạ Awesome Engineering",
-          featP: "Thư viện 101 GitHub repo tuyển chọn theo 8 trụ cột kỹ thuật — mỗi mục đều chỉ rõ phần nên đọc trước và tình huống Production thực chiến. Chọn nhanh một trụ cột bên dưới:",
+          featP: "101 bài tập miễn phí theo 18 lộ trình. Chọn một tình huống, tự giải rồi mở gợi ý của TechCraft.",
           featOpen: "Mở danh bạ →",
           rmLabel: "Công cụ Developer dự kiến:",
           rm1: "Connection Pool Calculator · Dự kiến",
@@ -1062,6 +1070,7 @@ def build_index_html() -> str:
         window.dispatchEvent(new CustomEvent("techcraft:event", {{detail: record}}));
       }};
       function product(a) {{
+        if (a.dataset.lesson) return "lesson";
         if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
         if (/udemy/.test(a.href)) return "udemy";
@@ -1093,7 +1102,7 @@ def build_index_html() -> str:
         const a = e.target.closest("a[href]");
         if (!a || !product(a)) return;
         const step = a.hash === "#udemy" || a.hash === "#dev-insider" ? "browse" : "outbound";
-        emit(product(a) + "_click", {{repo:currentRepo(), placement:placement(a), step}});
+        emit(product(a) + "_click", {{repo:a.dataset.lesson || currentRepo(), placement:placement(a), step}});
       }},true);
       let milestones = new Set();
       window.addEventListener("scroll", () => {{
@@ -1110,6 +1119,7 @@ def build_index_html() -> str:
       const hubUrl = () => (lang === "vi" ? `${{HUB_URL}}?lang=vi` : HUB_URL);
       const awUrl = (extra = "") => {{
         const parts = [];
+        if (source !== "other") parts.push("utm_source="+source);
         if (extra) parts.push(extra);
         if (lang === "vi") parts.push("lang=vi");
         return parts.length ? `${{AWESOME_URL}}?${{parts.join("&")}}` : AWESOME_URL;
@@ -1174,6 +1184,14 @@ def build_index_html() -> str:
           `;
         }}).join("");
 
+        const lessonNames = lang === "vi"
+          ? ["Khóa link đã cache", "Thay trang trong buffer pool", "Tìm nguyên nhân checkout chậm"]
+          : ["Revoke a cached link", "Evict a dirty page", "Trace a slow checkout"];
+        document.querySelectorAll("[data-lesson]").forEach((link,i)=>{{
+          link.href = AWESOME_URL + "repo/" + link.dataset.lesson + "/" + (lang === "vi" ? "vi/" : "") +
+            (source === "other" ? "" : "?utm_source=" + source);
+          link.textContent = lessonNames[i] + " →";
+        }});
         el("feat-h").textContent = t.featH;
         el("feat-p").textContent = t.featP;
         el("feat-open-btn").textContent = t.featOpen;
