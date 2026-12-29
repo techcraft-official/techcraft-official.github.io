@@ -174,6 +174,7 @@ def build_index_html() -> str:
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }}
+    a, button {{ touch-action: manipulation; }}
     a {{ color: var(--accent-fg); text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
     :focus-visible {{ outline: 2px solid var(--accent-fg); outline-offset: 2px; border-radius: 4px; }}
@@ -255,14 +256,6 @@ def build_index_html() -> str:
       display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 500; line-height: 18px;
       border-radius: 999px; background: var(--counter-bg); color: var(--fg-default);
     }}
-    @media (max-width: 760px) {{
-      .gh-tabs::after {{
-        content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px;
-        pointer-events: none;
-        background: linear-gradient(90deg, transparent, var(--canvas-inset));
-      }}
-      .gh-tabs-inner {{ padding-right: 36px; }}
-    }}
 
     .gh-footer {{
       max-width: 1280px; margin: 0 auto; padding: 24px 24px 40px; border-top: 1px solid var(--border-muted);
@@ -278,17 +271,51 @@ def build_index_html() -> str:
     @media (max-width: 960px) {{
       .gh-header-inner, .gh-tabs-inner {{ padding-left: 16px; padding-right: 16px; }}
     }}
+    @media (max-width: 760px) {{
+      .gh-tabs::after {{ display: none; }}
+      .gh-tabs-inner {{
+        height: auto; flex-wrap: wrap; overflow-x: visible;
+        padding: 6px 10px; gap: 5px;
+      }}
+      .gh-tab {{
+        height: 31px; padding: 0 7px; font-size: 11.5px; gap: 4px;
+        border: 1px solid var(--border-default); border-radius: 6px;
+        background: var(--canvas-default);
+      }}
+      .gh-tab .ico {{ width: 13px; height: 13px; }}
+      .gh-tab .counter {{ font-size: 10px; line-height: 14px; padding: 0 4px; }}
+      .gh-tab.active {{
+        border-color: var(--done-underline); background: var(--canvas-subtle);
+        border-bottom-width: 2px; border-radius: 6px;
+      }}
+      .gh-tab-di {{
+        order: 4; border-color: var(--insider-border); background: var(--insider-bg);
+        color: var(--insider-fg); font-weight: 600;
+      }}
+      .gh-tab-di .ico {{ color: var(--insider-fg); }}
+      .gh-tab-ud {{
+        order: 5; border-color: var(--udemy-hl-border); background: var(--udemy-hl-bg);
+        color: var(--udemy-hl-fg); font-weight: 600;
+      }}
+      .gh-tab-ud .ico {{ color: var(--udemy-hl-fg); }}
+      .gh-tab-org {{ order: 6; }}
+      #tab-overview {{ order: 1; }}
+      #tab-dir {{ order: 2; }}
+      #tab-pillars {{ order: 3; }}
+    }}
     @media (max-width: 640px) {{
-      .gh-header-inner {{ padding: 8px 14px; min-height: 0; gap: 8px; }}
-      .gh-header-right {{ width: 100%; justify-content: space-between; gap: 6px; }}
-      .gh-theme-btn {{ width: 30px; height: 30px; }}
-      .gh-star-btn {{ padding: 0 9px; font-size: 11.5px; height: 30px; }}
-      .seg-control {{ height: 30px; }}
-      .seg-control button {{ padding: 0 8px; font-size: 11.5px; }}
-      .gh-crumb {{ font-size: 13px; gap: 6px; }}
+      .gh-header-inner {{ padding: 8px 12px; min-height: 0; gap: 6px; flex-wrap: nowrap; }}
+      .gh-crumb {{ flex: 1; min-width: 0; flex-wrap: nowrap; font-size: 13px; gap: 6px; }}
+      #hub-pill {{ display: none; }}
+      .gh-header-right {{ width: auto; justify-content: flex-end; flex-shrink: 0; gap: 6px; flex-wrap: nowrap; }}
+      #star-label {{ display: none; }}
+      .gh-theme-btn {{ width: 36px; height: 36px; }}
+      .gh-star-btn {{ padding: 0 9px; font-size: 12px; height: 36px; min-width: 36px; justify-content: center; }}
+      .seg-control {{ height: 36px; }}
+      .seg-control button {{ padding: 0 9px; font-size: 12px; }}
       .gh-logo {{ width: 24px; height: 24px; }}
-      .gh-footer {{ padding: 20px 16px 36px; }}
-      .gh-footer-links a {{ padding: 4px 0; }}
+      .gh-footer {{ padding: 20px 16px calc(36px + env(safe-area-inset-bottom)); }}
+      .gh-footer-links a {{ padding: 6px 0; }}
     }}
     /* ===== END SHARED GLOBAL SHELL ===== */
 
@@ -338,8 +365,17 @@ def build_index_html() -> str:
     .hero-top {{
       padding: 22px 24px 18px; display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap;
     }}
+    .hero-visual {{
+      flex: 0 0 296px; align-self: center;
+      border: 1px solid var(--border-default); border-radius: 10px;
+      background: var(--canvas-subtle); padding: 12px 14px;
+    }}
+    .hero-visual svg {{ width: 100%; height: auto; display: block; }}
+    @media (max-width: 980px) {{
+      .hero-visual {{ flex: 1 1 100%; max-width: 420px; }}
+    }}
     .hero-avatar {{ width: 72px; height: 72px; border-radius: 12px; border: 1px solid var(--border-default); flex-shrink: 0; }}
-    .hero-info {{ flex: 1 1 300px; min-width: 0; }}
+    .hero-info {{ flex: 1 1 220px; min-width: 0; max-width: 100%; }}
     .hero-eyebrow {{ margin-bottom: 8px; }}
     .hero-info h1 {{ margin: 0 0 8px; font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }}
     .hero-info p {{ margin: 0 0 14px; font-size: 14.5px; color: var(--fg-muted); max-width: 780px; line-height: 1.55; }}
@@ -393,9 +429,20 @@ def build_index_html() -> str:
     .featured-box {{
       border: 1px solid var(--border-default); border-radius: 8px; background: var(--canvas-subtle); padding: 20px;
     }}
-    .featured-top {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }}
+    .featured-top {{ display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }}
+    .featured-info {{ flex: 1 1 360px; min-width: 0; }}
+    .featured-preview-link {{
+      flex: 0 0 290px; display: block; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border-default); background: var(--canvas-default);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }}
+    .featured-preview-link:hover {{ border-color: var(--accent-fg); transform: translateY(-1px); }}
+    .featured-preview-img {{ width: 100%; height: auto; display: block; }}
     .featured-top h2 {{ margin: 0 0 6px; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
-    .featured-top p {{ margin: 0; font-size: 13.5px; color: var(--fg-muted); max-width: 760px; }}
+    .featured-top p {{ margin: 0 0 12px; font-size: 13.5px; color: var(--fg-muted); max-width: 760px; }}
+    @media (max-width: 820px) {{
+      .featured-preview-link {{ flex: 1 1 100%; max-width: 420px; }}
+    }}
     .pillar-pills {{ display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }}
     .topic-pill {{
       display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; height: 26px; border-radius: 999px;
@@ -429,8 +476,13 @@ def build_index_html() -> str:
     .learn-card p {{ margin: 0; font-size: 13.5px; color: var(--fg-muted); line-height: 1.5; }}
     .learn-pills {{ display: flex; flex-wrap: wrap; gap: 6px; }}
     .learn-foot {{ margin-top: auto; padding-top: 4px; }}
-    .udemy-list {{ display: grid; gap: 8px; }}
-    .udemy-list .btn {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; height: auto; padding: 8px 12px; white-space: normal; text-align: left; border-left: 3px solid var(--udemy-hl-border); }}
+    .learn-banner-link {{ display: block; border-radius: 7px; overflow: hidden; border: 1px solid var(--border-default); transition: border-color 0.15s ease; }}
+    .learn-banner-link:hover {{ border-color: var(--accent-fg); }}
+    .learn-banner {{ width: 100%; height: auto; display: block; }}
+    .udemy-list {{ display: grid; gap: 9px; }}
+    .udemy-list .btn {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; height: auto; padding: 7px 12px 7px 7px; white-space: normal; text-align: left; border-left: 3px solid var(--udemy-hl-border); }}
+    .ud-btn-left {{ display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }}
+    .ud-thumb {{ width: 84px; height: 48px; border-radius: 5px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-default); display: block; }}
     .ud-btn-right {{ display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }}
     .offer-tag {{
       font-size: 11px; font-weight: 600; line-height: 16px; padding: 1px 7px; border-radius: 999px;
@@ -455,17 +507,99 @@ def build_index_html() -> str:
       .grid-4 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
     }}
     @media (max-width: 640px) {{
-      .hero-top {{ padding: 18px 16px; gap: 14px; }}
-      .hero-avatar {{ width: 56px; height: 56px; }}
-      .hero-info h1 {{ font-size: 20px; }}
+      .hero-top {{ padding: 14px; gap: 12px; flex-direction: column; align-items: stretch; }}
+      .hero-avatar {{ display: none; }}
+      .hero-info {{ flex: 1 1 auto; width: 100%; min-width: 0; }}
+      .hero-eyebrow {{ margin-bottom: 5px; }}
+      .hero-info h1 {{ font-size: 18.5px; margin-bottom: 6px; line-height: 1.28; }}
+      .hero-info p {{ font-size: 13.5px; margin-bottom: 10px; line-height: 1.48; }}
+      .hero-bullets {{
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; margin-bottom: 12px; padding-bottom: 2px; gap: 6px;
+        mask-image: linear-gradient(90deg, #000 92%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+      }}
+      .hero-bullets::-webkit-scrollbar {{ display: none; }}
+      .hero-bullets li {{ flex-shrink: 0; }}
+      .hero-visual {{ flex: 1 1 auto; width: 100%; max-width: 100%; padding: 10px 12px; }}
       .hero-stats {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-      .stat-cell {{ padding: 12px 14px; flex-direction: column; gap: 1px; border-bottom: 1px solid var(--border-muted); }}
+      .stat-cell {{ padding: 11px 14px; flex-direction: column; gap: 1px; border-bottom: 1px solid var(--border-muted); }}
       .stat-cell:nth-child(even) {{ border-right: 0; }}
       .stat-cell:nth-last-child(-n+2) {{ border-bottom: 0; }}
       .grid-2, .grid-4 {{ grid-template-columns: 1fr; }}
-      .featured-box, .path-card, .learn-card {{ padding: 16px; }}
-      .hero-actions .btn, .learn-foot .btn {{ width: 100%; }}
-      .topic-pill, .path-chip {{ min-height: 30px; padding: 4px 10px; }}
+      .featured-box, .path-card, .learn-card {{ padding: 15px; }}
+      .hero-actions .btn, .learn-foot .btn {{
+        width: 100%; height: auto; min-height: 42px; padding: 9px 12px;
+        white-space: normal; text-align: center; line-height: 1.35; font-size: 13.5px;
+      }}
+      .ud-thumb {{ width: 72px; height: 42px; }}
+      .udemy-list .btn {{ padding: 8px 10px 8px 7px; font-size: 12.5px; }}
+      .topic-pill, .path-chip {{ min-height: 36px; padding: 4px 11px; }}
+    }}
+    @media (max-width: 380px) {{
+      .hub-main {{ padding: 12px 10px 32px; }}
+      .gh-header-inner {{ padding: 6px 10px; gap: 4px; }}
+      .gh-crumb {{ font-size: 12px; gap: 5px; }}
+      .gh-theme-btn, .gh-star-btn {{ width: 32px; height: 32px; min-width: 32px; padding: 0 7px; }}
+      .seg-control {{ height: 32px; }}
+      .seg-control button {{ padding: 0 7px; font-size: 11.5px; }}
+      .gh-tabs-inner {{ padding: 6px 8px; gap: 4px; }}
+      .gh-tab {{ height: 30px; padding: 0 6px; font-size: 11px; gap: 3px; }}
+      .gh-tab .counter {{ font-size: 9.5px; line-height: 14px; padding: 0 4px; }}
+      .hero-info h1 {{ font-size: 17.5px; }}
+      .hero-actions .btn, .learn-foot .btn {{ font-size: 12.5px; padding: 8px 10px; }}
+    }}
+
+    :focus-visible {{ outline: 3px solid var(--accent-fg); outline-offset: 2px; }}
+    .btn-insider-solid:hover {{ background: #125bc4; }}
+    @media (max-width: 960px) {{
+      .gh-tabs-inner {{ display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; padding: 6px 12px; overflow: visible; height: auto; }}
+      .gh-tabs-inner .gh-tab {{ grid-column:span 2; min-width:0; padding:0 3px; height:38px; font-size:13px; justify-content:center; gap:4px; border-radius:7px; }}
+      .gh-tabs-inner .gh-tab-org {{ display:none; }}
+      .gh-tabs-inner .gh-tab-di,.gh-tabs-inner .gh-tab-ud {{ grid-column:span 3; height:42px; font-weight:600; }}
+      .gh-tabs-inner .gh-tab-di {{ background:var(--insider-bg); color:var(--insider-fg); border:1px solid var(--insider-border); }}
+      .gh-tabs-inner .gh-tab-ud {{ background:var(--udemy-hl-bg); color:var(--udemy-hl-fg); border:1px solid var(--udemy-hl-border); }}
+      .gh-tab .ico {{ color:inherit; }}
+      .gh-tabs-inner .gh-tab-ud .cnt {{ display:none; }}
+    }}
+    @media (max-width:420px) {{
+      .gh-tabs-inner .gh-tab {{ font-size:12.5px; }}
+      .gh-tabs-inner .gh-tab:not(.gh-tab-ud):not(.gh-tab-di) .ico {{ display:none; }}
+    }}
+    @media (max-width:360px) {{
+      .gh-tabs-inner .gh-tab .ico, .gh-tabs-inner .gh-tab-ud > :last-child:not(#tab-udemy-lbl) {{ display:none; }}
+      .gh-tabs-inner .gh-tab {{ font-size:12px; }}
+    }}
+    @media (prefers-reduced-motion:reduce) {{ html {{ scroll-behavior:auto; }} * {{ transition:none !important; }} }}
+
+    .hero-top {{ align-items:center; padding:30px; gap:32px; }}
+    .hero-info h1 {{ font-size:clamp(25px,3vw,37px); line-height:1.15; letter-spacing:-.035em; max-width:28ch; text-wrap:balance; }}
+    .hero-info #hero-p {{ font-size:16px; max-width:64ch; line-height:1.55; margin:12px 0 20px; }}
+    .hero-avatar {{ display:none; }}
+    .hero-actions {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }}
+    .hero-actions .btn {{ width:100%; height:auto; white-space:normal; }}
+    .hero-actions .course {{ display:flex; flex-direction:column; gap:4px; align-items:flex-start; padding:16px; text-align:left; border-radius:10px; line-height:1.35; }}
+    .course strong {{ font-size:18px; font-weight:650; }}
+    .course small {{ font-size:14px; font-weight:400; color:var(--fg-default); }}
+    .course span {{ margin-top:6px; font-size:14px; font-weight:600; }}
+    #hero-cta-aw {{ grid-column:1/-1; min-height:43px; font-size:14px; }}
+    .hero-visual {{ flex:0 1 320px; }}
+    .hero-stats {{ border:1px solid var(--border-default); border-radius:10px; overflow:hidden; margin-bottom:20px; }}
+    .hero-bullets {{ justify-content:center; flex-wrap:wrap; margin:18px auto; }}
+    @media(max-width:960px) {{
+      .hero-visual {{ display:none; }}
+      .hero-top {{ padding:20px; }}
+      .hero-info {{ flex-basis:100%; }}
+    }}
+    @media(max-width:620px) {{
+      .hero-top {{ padding:16px; }}
+      .hero-info #hero-p {{ font-size:14px; margin:10px 0 15px; }}
+      .hero-actions {{ grid-template-columns:1fr; gap:9px; }}
+      .hero-actions .course {{ padding:12px 14px; gap:3px; }}
+      .course strong {{ font-size:17px; }}
+      .course span {{ margin-top:3px; }}
+      .hero-bullets {{ mask-image:none; }}
+      .hero-bullets li {{ white-space:normal; }}
     }}
   </style>
 </head>
@@ -485,7 +619,7 @@ def build_index_html() -> str:
           <button type="button" id="btn-en" class="active">EN</button>
           <button type="button" id="btn-vi">VI</button>
         </div>
-        <a class="gh-star-btn" href="{GH_AWESOME_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star">
+        <a class="gh-star-btn" href="{GH_AWESOME_REPO_URL}" target="_blank" rel="noopener noreferrer" id="btn-star" aria-label="Star awesome-engineering on GitHub">
           <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
           <span id="star-label">Star on GitHub ↗</span>
         </a>
@@ -509,15 +643,15 @@ def build_index_html() -> str:
         <span id="tab-pil-lbl">Pillars</span>
         <span class="counter">8</span>
       </a>
-      <a class="gh-tab" href="{GH_ORG_URL}" target="_blank" rel="noopener noreferrer">
+      <a class="gh-tab gh-tab-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
         <span id="tab-org-lbl">GitHub Org ↗</span>
       </a>
-      <a class="gh-tab" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">
+      <a class="gh-tab gh-tab-di" href="#dev-insider">
         <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
         <span id="tab-di-lbl">Dev Insider ↗</span>
       </a>
-      <a class="gh-tab" id="tab-udemy" href="#udemy">
+      <a class="gh-tab gh-tab-ud" id="tab-udemy" href="#udemy">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
         <span id="tab-udemy-lbl">Udemy Courses</span>
         <span class="counter">3</span>
@@ -536,25 +670,37 @@ def build_index_html() -> str:
           </div>
           <h1 id="hero-h">TechCraft — Engineering Education Hub</h1>
           <p id="hero-p">Helping software engineers move past surface-level tutorials to understand underlying internals, real-world trade-offs, and calm production decision making.</p>
-          <ul class="hero-bullets">
-            <li>Truth &gt; Virality</li>
-            <li>Understanding &gt; Memorization</li>
-            <li>Decision Making &gt; Definitions</li>
-            <li>Production &gt; Theory</li>
-            <li>Long-term Thinking &gt; Short-term Trends</li>
-          </ul>
           <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-cta-di" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">Preview Dev Insider (Free P01–P05) ↗</a>
-            <a class="btn btn-udemy-hl" id="hero-cta-ud" href="#udemy">Udemy Video Courses (VI) ↓</a>
+            <a class="btn course btn-insider" id="hero-cta-di" href="#dev-insider">
+              <strong>Dev Insider</strong><small id="hero-read">Articles, diagrams &amp; hands-on labs</small><span id="hero-read-link">Preview P01–P05 ↓</span>
+            </a>
+            <a class="btn course btn-udemy-hl" id="hero-cta-ud" href="#udemy">
+              <strong>Udemy</strong><small id="hero-watch">3 video courses in Vietnamese</small><span id="hero-watch-link">Compare courses ↓</span>
+            </a>
             <a class="btn" id="hero-cta-aw" href="{AWESOME_URL}">Explore 101 Curated Repos →</a>
           </div>
         </div>
-      </div>
-      <div class="hero-stats">
-        <a class="stat-cell" id="st-lnk-1" href="{AWESOME_URL}"><span class="stat-num">101</span><span class="stat-lbl" id="st-1">Curated GitHub Repos</span></a>
-        <a class="stat-cell" id="st-lnk-2" href="{AWESOME_URL}?tab=pillars"><span class="stat-num">8</span><span class="stat-lbl" id="st-2">Engineering Pillars</span></a>
-        <a class="stat-cell" id="st-lnk-3" href="#paths"><span class="stat-num">6</span><span class="stat-lbl" id="st-3">Core Open-Source Repos</span></a>
-        <a class="stat-cell" id="st-lnk-4" href="#channels"><span class="stat-num">8</span><span class="stat-lbl" id="st-4">Official Channels</span></a>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 268 184" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="2" y="13" fill="var(--fg-muted)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">LEARNING PATH · 3 LAYERS</text>
+            <rect x="0" y="24" width="268" height="40" rx="7" fill="var(--canvas-default)" stroke="var(--success-fg)" stroke-opacity="0.7" stroke-width="1.2"/>
+            <rect x="10" y="34" width="6" height="20" rx="3" fill="var(--success-fg)"/>
+            <text x="24" y="42" fill="var(--fg-default)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">1. GitHub Open-Source (Free)</text>
+            <text x="24" y="56" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">6 core repos · 101 curated repos</text>
+            <path d="M134 64v13" stroke="var(--accent-fg)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M130 73l4 5 4-5" stroke="var(--accent-fg)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="0" y="79" width="268" height="40" rx="7" fill="var(--insider-bg)" stroke="var(--accent-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
+            <rect x="10" y="89" width="6" height="20" rx="3" fill="var(--accent-fg)"/>
+            <text x="24" y="97" fill="var(--insider-fg)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">2. Dev Insider (Patreon)</text>
+            <text x="24" y="111" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">20–41 parts · Diagrams · Free P01–P05</text>
+            <path d="M134 119v13" stroke="var(--attention-fg)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M130 128l4 5 4-5" stroke="var(--attention-fg)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="0" y="134" width="268" height="40" rx="7" fill="var(--udemy-hl-bg)" stroke="var(--attention-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
+            <rect x="10" y="144" width="6" height="20" rx="3" fill="var(--attention-fg)"/>
+            <text x="24" y="152" fill="var(--udemy-hl-fg)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">3. Udemy Video Courses (VI)</text>
+            <text x="24" y="166" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">3 courses in Vietnamese</text>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -566,6 +712,9 @@ def build_index_html() -> str:
       <div class="grid-2">
         <article class="learn-card learn-di" id="dev-insider">
           <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill label-pill-accent">Patreon</span></h3>
+          <a class="learn-banner-link" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">
+            <img class="learn-banner" src="./assets/cover-dev-insider.svg" alt="TechCraft Dev Insider — Free P01–P05" loading="lazy" />
+          </a>
           <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
           <div class="learn-pills">
             <a class="topic-pill" href="https://www.patreon.com/collection/2114789" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
@@ -580,14 +729,20 @@ def build_index_html() -> str:
           </div>
         </article>
         <article class="learn-card learn-ud" id="udemy">
-          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">Special Offer</span></h3>
-          <p id="ud-d">Complete end-to-end video tracks from foundational internals to production decisions — all 3 courses currently have a special offer plus free preview lessons.</p>
+          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">3 courses</span></h3>
+          <p id="ud-d">Compare the syllabus, preview lessons and current price on Udemy.</p>
           <div class="udemy-list" id="udemy-list"></div>
         </article>
       </div>
     </section>
 
     <!-- 3. Choose by Engineering Goal (4 contextual CTA cards) -->
+      <div class="hero-stats">
+        <a class="stat-cell" id="st-lnk-1" href="{AWESOME_URL}"><span class="stat-num">101</span><span class="stat-lbl" id="st-1">Curated GitHub Repos</span></a>
+        <a class="stat-cell" id="st-lnk-2" href="{AWESOME_URL}?tab=pillars"><span class="stat-num">8</span><span class="stat-lbl" id="st-2">Engineering Pillars</span></a>
+        <a class="stat-cell" id="st-lnk-3" href="#paths"><span class="stat-num">6</span><span class="stat-lbl" id="st-3">Core Open-Source Repos</span></a>
+        <a class="stat-cell" id="st-lnk-4" href="#channels"><span class="stat-num">8</span><span class="stat-lbl" id="st-4">Official Channels</span></a>
+      </div>
     <section class="hub-section" id="paths">
       <div class="section-head">
         <h2 class="section-h" id="paths-h">Start by Your Engineering Goal</h2>
@@ -599,15 +754,18 @@ def build_index_html() -> str:
     <!-- 4. Interactive Web Apps & Planned Tools -->
     <section class="hub-section featured-box" id="apps">
       <div class="featured-top">
-        <div>
+        <div class="featured-info">
           <h2>
             <svg class="ico" viewBox="0 0 16 16" style="color:var(--accent-fg);"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
             <span id="feat-h">Awesome Engineering Directory</span>
             <span class="label-pill">Live · 101 Repos</span>
           </h2>
           <p id="feat-p">A production-first directory of 101 vetted GitHub repositories across 8 engineering pillars — each paired with a concrete &ldquo;Start Here&rdquo; path and a real-world thought experiment. Jump straight into any pillar below:</p>
+          <a class="btn btn-primary" id="feat-open-btn" href="https://techcraft-official.github.io/awesome-engineering/">Open Directory →</a>
         </div>
-        <a class="btn btn-primary" id="feat-open-btn" href="{AWESOME_URL}">Open Directory →</a>
+        <a class="featured-preview-link" id="feat-preview-lnk" href="https://techcraft-official.github.io/awesome-engineering/">
+          <img class="featured-preview-img" src="./assets/preview-directory.svg" alt="Awesome Engineering Directory preview" loading="lazy" />
+        </a>
       </div>
       <div class="pillar-pills" id="pillar-links"></div>
       <div class="roadmap-strip">
@@ -621,6 +779,13 @@ def build_index_html() -> str:
     </section>
 
     <!-- 5. 8 Official Channels (4x2) -->
+          <ul class="hero-bullets">
+            <li>Truth &gt; Virality</li>
+            <li>Understanding &gt; Memorization</li>
+            <li>Decision Making &gt; Definitions</li>
+            <li>Production &gt; Theory</li>
+            <li>Long-term Thinking &gt; Short-term Trends</li>
+          </ul>
     <section class="hub-section" id="channels" style="margin-bottom:0;">
       <div class="section-head">
         <h2 class="section-h" id="ch-h">Official Channels — Follow TechCraft Everywhere</h2>
@@ -661,7 +826,7 @@ def build_index_html() -> str:
           const saved = localStorage.getItem("tc_lang");
           if (saved === "vi" || saved === "en") return saved;
         }} catch (_) {{}}
-        return "en";
+        return navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en";
       }}
 
       const PILLARS = [
@@ -733,12 +898,15 @@ def build_index_html() -> str:
 
       const UDEMY = [
         {{ url: "https://dub.sh/backend-udemy",
+           thumb: "./assets/thumb-udemy-backend.svg",
            en: "Udemy Course: Backend Engineering (VI)",
            vi: "Khóa Udemy: Backend Engineering chuẩn Production" }},
         {{ url: "https://dub.sh/database-udemy",
+           thumb: "./assets/thumb-udemy-db-internals.svg",
            en: "Udemy Course: Database Internals (VI · Free P01–P02)",
            vi: "Khóa Udemy: Database Internals (Xem trước P01–P02)" }},
         {{ url: "https://dub.sh/db-design-udemy",
+           thumb: "./assets/thumb-udemy-db-design.svg",
            en: "Udemy Course: Production DB Design (VI · Free P01–P02)",
            vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02)" }},
       ];
@@ -779,14 +947,14 @@ def build_index_html() -> str:
           tabDir: "Directory",
           tabPil: "Pillars",
           tabOrg: "GitHub Org ↗",
-          tabDi: "Dev Insider ↗",
-          tabUdemy: "Udemy Courses",
-          heroEyebrow: "TechCraft Official Ecosystem",
-          heroH: "TechCraft — Engineering Education Hub",
-          heroP: "Helping software engineers move past surface-level tutorials to understand underlying internals, real-world trade-offs, and calm production decision making.",
-          heroCtaAw: "Explore 101 Curated Repos →",
-          heroCtaDi: "Preview Dev Insider (Free P01–P05) ↗",
-          heroCtaUd: "Udemy Courses · Special Offer ↓",
+          tabDi: "Dev Insider ↓",
+          tabUdemy: "Udemy",
+          heroEyebrow: "TechCraft  /  Engineering",
+          heroH: "Learn backend and database design through production cases",
+          heroP: "Trace a slow query, decide when to cache and design for retries. Pick a format to start.",
+          heroCtaAw: "Explore 101 free repository guides →",
+          heroCtaDi: "Choose a series · Free previews ↓",
+          heroCtaUd: "Compare courses ↓",
           st1: "Curated GitHub Repos",
           st2: "Engineering Pillars",
           st3: "Core Open-Source Repos",
@@ -806,9 +974,9 @@ def build_index_html() -> str:
           diCta: "Explore Dev Insider (Free P01–P05) ↗",
           udH: "Structured Video Courses",
           udBadge: "Udemy · Vietnamese",
-          udOfferBadge: "Special Offer",
-          udOfferTag: "Offer",
-          udD: "Complete end-to-end video tracks from foundational internals to production decisions — all 3 courses currently have a special offer plus free preview lessons.",
+          udOfferBadge: "3 courses",
+          udOfferTag: "View",
+          udD: "Compare the syllabus, preview lessons and current price on Udemy.",
           chH: "Official Channels — Follow TechCraft Everywhere",
           ftOverview: "Overview",
           ftDir: "Directory",
@@ -823,14 +991,14 @@ def build_index_html() -> str:
           tabDir: "Danh bạ",
           tabPil: "Trụ cột",
           tabOrg: "GitHub Org ↗",
-          tabDi: "Dev Insider ↗",
-          tabUdemy: "Khóa học Udemy",
-          heroEyebrow: "Hệ sinh thái chính thức của TechCraft",
-          heroH: "TechCraft — Hệ sinh thái Giáo dục Kỹ thuật",
-          heroP: "Nền tảng giáo dục kỹ thuật phần mềm giúp Developer hiểu bản chất bên dưới, nhìn rõ đánh đổi (trade-off) và xử lý bài toán Production một cách có căn cứ.",
-          heroCtaAw: "Khám phá danh bạ 101 Repo →",
-          heroCtaDi: "Đọc thử Dev Insider (Miễn phí P01–P05) ↗",
-          heroCtaUd: "Khóa học Udemy · Đang có ưu đãi ↓",
+          tabDi: "Dev Insider ↓",
+          tabUdemy: "Udemy",
+          heroEyebrow: "TechCraft  /  Kỹ thuật phần mềm",
+          heroH: "Học Backend và Database qua sự cố thực tế",
+          heroP: "Vì sao truy vấn chậm? Khi nào nên dùng cache? Chọn cách học để khám phá từng quyết định thiết kế.",
+          heroCtaAw: "Khám phá 101 repo miễn phí →",
+          heroCtaDi: "Chọn series đọc thử miễn phí ↓",
+          heroCtaUd: "Xem 3 chương trình học ↓",
           st1: "Repo GitHub tuyển chọn",
           st2: "Trụ cột kỹ thuật",
           st3: "Kho mã nguồn mở gốc",
@@ -850,9 +1018,9 @@ def build_index_html() -> str:
           diCta: "Khám phá Dev Insider (Miễn phí P01–P05) ↗",
           udH: "Khóa học Video trọn bộ",
           udBadge: "Udemy · Tiếng Việt",
-          udOfferBadge: "Đang có ưu đãi",
-          udOfferTag: "Ưu đãi",
-          udD: "Lộ trình video đóng gói từ cơ chế nền tảng tới quyết định kiến trúc & vận hành Production — cả 3 khóa hiện đang có ưu đãi và mở sẵn bài xem trước miễn phí.",
+          udOfferBadge: "3 khóa học",
+          udOfferTag: "Xem khóa",
+          udD: "Chọn khóa để xem giáo trình, bài học thử và học phí hiện tại trên Udemy.",
           chH: "Hệ sinh thái 8 kênh chính thức của TechCraft",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
@@ -881,6 +1049,63 @@ def build_index_html() -> str:
       }}
 
       let lang = resolveInitialLang();
+      const currentRepo = () => null;
+      // Local events only. No cookies, external collector, search terms or visitor IDs.
+      window.dataLayer = window.dataLayer || [];
+      const campaign = new URLSearchParams(location.search).get("utm_source");
+      const source = ["facebook","threads","youtube","github","tiktok"].includes(campaign) ? campaign : "other";
+      const seen = new WeakSet();
+      const emit = (event, fields = {{}}) => {{
+        const record = {{event, source, lang, ...fields}};
+        if (window.dataLayer.length < 500) window.dataLayer.push(record);
+        window.dispatchEvent(new CustomEvent("techcraft:event", {{detail: record}}));
+      }};
+      function product(a) {{
+        if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
+        if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
+        if (/udemy/.test(a.href)) return "udemy";
+        if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
+        return "";
+      }}
+      function placement(a) {{
+        return a.closest(".study-bar") ? "bar" : a.closest(".spotlight") ? "guide" :
+          a.closest(".gh-tabs") ? "nav" : a.closest(".hero-actions") ? "hero" :
+          a.closest("aside") ? "sidebar" : a.closest("footer") ? "footer" : "content";
+      }}
+      const visible = typeof IntersectionObserver === "function" && new IntersectionObserver(entries => {{
+        for (const entry of entries) {{
+          if (entry.intersectionRatio < 0.5 || seen.has(entry.target)) continue;
+          seen.add(entry.target);
+          const a = entry.target;
+          emit("cta_impression", {{repo: currentRepo(), product:product(a), placement:placement(a)}});
+          visible.unobserve(a);
+        }}
+      }},{{threshold:0.5}});
+      function observeLinks() {{
+        if (!visible) return;
+        visible.disconnect();
+        for (const a of document.querySelectorAll("a[href]")) {{
+          if (product(a) && !seen.has(a)) visible.observe(a);
+        }}
+      }}
+      document.addEventListener("click", e => {{
+        const a = e.target.closest("a[href]");
+        if (!a || !product(a)) return;
+        const step = a.hash === "#udemy" || a.hash === "#dev-insider" ? "browse" : "outbound";
+        emit(product(a) + "_click", {{repo:currentRepo(), placement:placement(a), step}});
+      }},true);
+      let milestones = new Set();
+      window.addEventListener("scroll", () => {{
+        const guide = document.querySelector(".spotlight.open");
+        const end = guide ? guide.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
+        for (const depth of [25,50,75,100]) {{
+          if ((scrollY + innerHeight + 1) * 100 >= end * depth && !milestones.has(depth)) {{
+            milestones.add(depth);
+            emit("scroll_depth", {{repo:currentRepo(), depth}});
+          }}
+        }}
+      }},{{passive:true}});
+
       const hubUrl = () => (lang === "vi" ? `${{HUB_URL}}?lang=vi` : HUB_URL);
       const awUrl = (extra = "") => {{
         const parts = [];
@@ -910,12 +1135,19 @@ def build_index_html() -> str:
         el("tab-udemy-lbl").textContent = t.tabUdemy;
 
         el("hero-eyebrow").textContent = t.heroEyebrow;
+        requestAnimationFrame(observeLinks);
         el("hero-h").textContent = t.heroH;
         el("hero-p").textContent = t.heroP;
         el("hero-cta-aw").textContent = t.heroCtaAw;
         el("hero-cta-aw").href = `${{awUrl()}}#directory-section`;
-        el("hero-cta-di").textContent = t.heroCtaDi;
-        el("hero-cta-ud").textContent = t.heroCtaUd;
+        el("hero-read-link").textContent = t.heroCtaDi;
+        el("hero-read").textContent = lang === "vi" ? "Bài viết, sơ đồ và bài thực hành" : "Articles, diagrams and hands-on labs";
+        el("hero-watch").textContent = lang === "vi" ? "Video tiếng Việt về Backend và Database" : "Backend and database videos in Vietnamese";
+        const labels = lang === "vi"
+          ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "3 khóa học bằng tiếng Việt"]
+          : ["LEARN WITH TECHCRAFT", "1. Free GitHub resources", "6 guides · 101 curated repos", "2. Dev Insider on Patreon", "Diagrams · Labs · Free previews", "3. Udemy video courses", "3 courses in Vietnamese"];
+        document.querySelectorAll(".hero-visual text").forEach((node,i) => node.textContent = labels[i]);
+        el("hero-watch-link").textContent = t.heroCtaUd;
         el("st-1").textContent = t.st1;
         el("st-2").textContent = t.st2;
         el("st-3").textContent = t.st3;
@@ -945,6 +1177,7 @@ def build_index_html() -> str:
         el("feat-p").textContent = t.featP;
         el("feat-open-btn").textContent = t.featOpen;
         el("feat-open-btn").href = `${{awUrl()}}#directory-section`;
+        if (el("feat-preview-lnk")) el("feat-preview-lnk").href = `${{awUrl()}}#directory-section`;
         el("rm-label").textContent = t.rmLabel;
         el("rm-1").textContent = t.rm1;
         el("rm-2").textContent = t.rm2;
@@ -963,7 +1196,7 @@ def build_index_html() -> str:
         el("ud-offer-badge").textContent = t.udOfferBadge;
         el("ud-d").textContent = t.udD;
         el("udemy-list").innerHTML = UDEMY.map(u =>
-          `<a class="btn btn-sm" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span>${{esc(lang === "vi" ? u.vi : u.en)}}</span><span class="ud-btn-right"><span class="offer-tag">${{esc(t.udOfferTag)}}</span><span>↗</span></span></a>`
+          `<a class="btn btn-sm" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span class="ud-btn-left"><img class="ud-thumb" src="${{esc(u.thumb)}}" alt="" loading="lazy" /><span>${{esc(lang === "vi" ? u.vi : u.en)}}</span></span><span class="ud-btn-right"><span class="offer-tag">${{esc(t.udOfferTag)}}</span><span>↗</span></span></a>`
         ).join("");
 
         el("ch-h").textContent = t.chH;
