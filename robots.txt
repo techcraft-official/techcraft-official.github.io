@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://techcraft-official.github.io/sitemap.xml

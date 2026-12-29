@@ -28,23 +28,35 @@ GH_AWESOME_REPO_URL = "https://github.com/techcraft-official/awesome-engineering
 DI_HOME_URL = "https://dub.sh/cta-insider"
 
 
-def build_index_html() -> str:
+def build_index_html(locale: str = "") -> str:
+    language = locale or "en"
+    page_url = HUB_URL + (locale + "/" if locale else "")
+    page_title = "TechCraft · Học Backend và Database qua sự cố thực tế" if language == "vi" else "TechCraft · Engineering Hub"
+    description = "Thử mô phỏng, giải tình huống và chọn lộ trình học Backend, Database và System Design cùng TechCraft." if language == "vi" else "Run simulations, work through production incidents and explore backend, database and system design learning paths."
+    card = HUB_URL + "assets/social/hub-" + language + ".jpg"
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{language}">
 <head>
   <meta charset="UTF-8" />
   {GTM_HEAD}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechCraft — Engineering Education Hub</title>
-  <meta name="description" content="Official TechCraft Engineering Education Hub: navigate by Backend, Database Internals, System Design & SRE goals, explore 101 curated repos, Dev Insider deep dives, Udemy courses, and 8 official channels." />
-  <link rel="canonical" href="{HUB_URL}" />
-  <meta property="og:title" content="TechCraft — Engineering Education Hub" />
-  <meta property="og:description" content="Truth > Virality. Production > Theory. Explore TechCraft's engineering ecosystem: 101 curated repos, 6 open-source repos, Dev Insider series, Udemy courses & 8 official channels." />
-  <meta property="og:image" content="{HUB_URL}assets/techcraft-logo.png" />
-  <meta property="og:url" content="{HUB_URL}" />
+  <title>{page_title}</title>
+  <meta name="description" content="{description}" />
+  <link rel="canonical" href="{page_url}" />
+  <link rel="alternate" hreflang="vi" href="{HUB_URL}vi/" />
+  <link rel="alternate" hreflang="en" href="{HUB_URL}en/" />
+  <link rel="alternate" hreflang="x-default" href="{HUB_URL}" />
+  <meta property="og:title" content="{page_title}" />
+  <meta property="og:description" content="{description}" />
+  <meta property="og:image" content="{card}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="{"vi_VN" if language == "vi" else "en_US"}" />
+  <meta property="og:url" content="{page_url}" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/png" href="./assets/techcraft-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{card}" />
+  <link rel="icon" type="image/png" href="/assets/techcraft-logo.png" />
   <script>(function(){{try{{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(_){{}}}})();</script>
   <style>
     :root {{
@@ -610,6 +622,12 @@ def build_index_html() -> str:
       .hero-bullets {{ mask-image:none; }}
       .hero-bullets li {{ white-space:normal; }}
     }}
+    #quick,.first-steps{{display:flex;align-items:center;gap:8px;margin:0 0 14px}}
+    #quick input[type=search]{{flex:1;min-width:0;width:100%;font:inherit;font-size:16px;border-radius:7px;color:var(--fg-default);border:1px solid var(--border-default);background:var(--canvas-default);padding:9px 12px;height:44px}}
+    #quick button{{min-height:44px}}
+    .first-steps{{flex-wrap:wrap;column-gap:16px;row-gap:0;font-weight:600;margin:8px 0 0}}
+    .first-steps a{{display:inline-flex;align-items:center;min-height:40px;font-size:14px}}
+    .hero-info{{min-width:0}}
   </style>
 </head>
 <body id="top">
@@ -618,7 +636,7 @@ def build_index_html() -> str:
     <div class="gh-header-inner">
       <div class="gh-crumb">
         <a href="{HUB_URL}" id="brand-home" class="gh-brand-link">
-          <img class="gh-logo" src="./assets/techcraft-logo.png" alt="TechCraft" />
+          <img class="gh-logo" src="/assets/techcraft-logo.png" alt="TechCraft" />
           <span>techcraft-official</span>
         </a>
         <span class="label-pill" id="hub-pill">Engineering Hub</span>
@@ -673,13 +691,19 @@ def build_index_html() -> str:
     <!-- 1. Product Ecosystem Hero -->
     <section class="hub-section hero-box">
       <div class="hero-top">
-        <img class="hero-avatar" src="./assets/techcraft-logo.png" alt="TechCraft" />
+        <img class="hero-avatar" src="/assets/techcraft-logo.png" alt="TechCraft" />
         <div class="hero-info">
           <div class="hero-eyebrow">
             <span class="label-pill label-pill-accent" id="hero-eyebrow">TechCraft Official Ecosystem</span>
           </div>
-          <h1 id="hero-h">TechCraft — Engineering Education Hub</h1>
-          <p id="hero-p">Helping software engineers move past surface-level tutorials to understand underlying internals, real-world trade-offs, and calm production decision making.</p>
+          <h1 id="hero-h">{"Học Backend và Database qua sự cố thực tế" if language == "vi" else "Learn backend and databases through production incidents"}</h1>
+          <p id="hero-p">{description}</p>
+          <form id="quick" role="search" action="{AWESOME_URL}" method="get">
+            <input type="hidden" name="lang" value="en">
+            <input type="hidden" name="utm_source" disabled>
+            <input name="q" type="search" maxlength="120" required aria-label="Search lessons" placeholder="API timeout, Redis, SQL…" />
+            <button class="btn btn-primary">Search</button>
+          </form>
           <div class="hero-actions">
             <a class="btn course btn-insider" id="hero-cta-di" href="#dev-insider">
               <strong>Dev Insider</strong><small id="hero-read">Articles, diagrams &amp; hands-on labs</small><span id="hero-read-link">Preview P01–P05 ↓</span>
@@ -688,6 +712,10 @@ def build_index_html() -> str:
               <strong>Udemy</strong><small id="hero-watch">3 video courses in Vietnamese</small><span id="hero-watch-link">Compare courses ↓</span>
             </a>
             <a class="btn" id="hero-cta-aw" href="{AWESOME_URL}">Explore 101 Curated Repos →</a>
+          </div>
+          <div class="first-steps">
+            <a id="try-now" href="{AWESOME_URL}repo/system-design-primer/">5 min · Revoke a cached link →</a>
+            <a id="all-paths" href="{AWESOME_URL}topics/">18 paths →</a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -723,7 +751,7 @@ def build_index_html() -> str:
         <article class="learn-card learn-di" id="dev-insider">
           <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill label-pill-accent">Patreon</span></h3>
           <a class="learn-banner-link" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">
-            <img class="learn-banner" src="./assets/cover-dev-insider.svg" alt="TechCraft Dev Insider — Free P01–P05" loading="lazy" />
+            <img class="learn-banner" src="/assets/cover-dev-insider.svg" alt="TechCraft Dev Insider — Free P01–P05" loading="lazy" />
           </a>
           <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
           <div class="learn-pills">
@@ -746,6 +774,14 @@ def build_index_html() -> str:
       </div>
     </section>
 
+    <section class="hub-section" id="labs">
+      <h2 class="section-h">Engineering Playgrounds</h2>
+      <div class="hub-lessons">
+        <a href="{AWESOME_URL}repo/system-design-primer/#lab">Cache TTL →</a>
+        <a href="{AWESOME_URL}repo/developer-roadmap/#lab">Connection pool →</a>
+        <a href="{AWESOME_URL}repo/public-apis/#lab">Retry budget →</a>
+      </div>
+    </section>
     <!-- 3. Choose by Engineering Goal (4 contextual CTA cards) -->
       <div class="hero-stats">
         <a class="stat-cell" id="st-lnk-1" href="{AWESOME_URL}"><span class="stat-num">101</span><span class="stat-lbl" id="st-1">Curated GitHub Repos</span></a>
@@ -780,7 +816,7 @@ def build_index_html() -> str:
           <a class="btn btn-primary" id="feat-open-btn" href="https://techcraft-official.github.io/awesome-engineering/">Open Directory →</a>
         </div>
         <a class="featured-preview-link" id="feat-preview-lnk" href="https://techcraft-official.github.io/awesome-engineering/">
-          <img class="featured-preview-img" src="./assets/preview-directory.svg" alt="Awesome Engineering Directory preview" loading="lazy" />
+          <img class="featured-preview-img" src="/assets/preview-directory.svg" alt="Awesome Engineering Directory preview" loading="lazy" />
         </a>
       </div>
       <div class="pillar-pills" id="pillar-links"></div>
@@ -794,6 +830,14 @@ def build_index_html() -> str:
       </div>
     </section>
 
+    <section class="hub-section" id="method">
+      <h2 class="section-h" id="method-heading">How TechCraft builds a lesson</h2>
+      <p id="method-text">Read the source, change a constraint and test when the design fails.</p>
+      <div class="first-steps">
+        <a id="method-feedback" href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md">Suggest a correction ↗</a>
+        <a id="method-history" href="https://github.com/techcraft-official/awesome-engineering/commits/main/">Update history ↗</a>
+      </div>
+    </section>
     <!-- 5. 8 Official Channels (4x2) -->
           <ul class="hero-bullets">
             <li>Truth &gt; Virality</li>
@@ -812,7 +856,7 @@ def build_index_html() -> str:
 
   <footer class="gh-footer">
     <div class="gh-footer-left">
-      <img src="./assets/techcraft-logo.png" alt="TechCraft" />
+      <img src="/assets/techcraft-logo.png" alt="TechCraft" />
       <span>© 2026 TechCraft · Engineering Education Platform · Truth &gt; Virality</span>
     </div>
     <div class="gh-footer-links">
@@ -833,7 +877,7 @@ def build_index_html() -> str:
       const AWESOME_URL = "{AWESOME_URL}";
 
       function resolveInitialLang() {{
-        const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+        const q = (location.pathname.match(/^[/](vi|en)[/]?$/)?.[1] || new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
         if (q === "vi" || q === "en") {{
           try {{ localStorage.setItem("tc_lang", q); }} catch (_) {{}}
           return q;
@@ -914,15 +958,15 @@ def build_index_html() -> str:
 
       const UDEMY = [
         {{ url: "https://dub.sh/backend-udemy",
-           thumb: "./assets/thumb-udemy-backend.svg",
+           thumb: "/assets/thumb-udemy-backend.svg",
            en: "Udemy Course: Backend Engineering (VI)",
            vi: "Khóa Udemy: Backend Engineering chuẩn Production" }},
         {{ url: "https://dub.sh/database-udemy",
-           thumb: "./assets/thumb-udemy-db-internals.svg",
+           thumb: "/assets/thumb-udemy-db-internals.svg",
            en: "Udemy Course: Database Internals (VI · Free P01–P02)",
            vi: "Khóa Udemy: Database Internals (Xem trước P01–P02)" }},
         {{ url: "https://dub.sh/db-design-udemy",
-           thumb: "./assets/thumb-udemy-db-design.svg",
+           thumb: "/assets/thumb-udemy-db-design.svg",
            en: "Udemy Course: Production DB Design (VI · Free P01–P02)",
            vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02)" }},
       ];
@@ -967,7 +1011,7 @@ def build_index_html() -> str:
           tabUdemy: "Udemy",
           heroEyebrow: "TechCraft  /  Engineering",
           heroH: "Learn backend and database design through production cases",
-          heroP: "Trace a slow query, decide when to cache and design for retries. Pick a format to start.",
+          heroP: "Search 101 practical exercises or choose a learning format below.",
           heroCtaAw: "Explore 101 free repository guides →",
           heroCtaDi: "Choose a series · Free previews ↓",
           heroCtaUd: "Compare courses ↓",
@@ -1011,7 +1055,7 @@ def build_index_html() -> str:
           tabUdemy: "Udemy",
           heroEyebrow: "TechCraft  /  Kỹ thuật phần mềm",
           heroH: "Học Backend và Database qua sự cố thực tế",
-          heroP: "Vì sao truy vấn chậm? Khi nào nên dùng cache? Chọn cách học để khám phá từng quyết định thiết kế.",
+          heroP: "Tìm trong 101 bài thực hành hoặc chọn cách học bên dưới.",
           heroCtaAw: "Khám phá 101 repo miễn phí →",
           heroCtaDi: "Chọn series đọc thử miễn phí ↓",
           heroCtaUd: "Xem 3 chương trình học ↓",
@@ -1115,8 +1159,7 @@ def build_index_html() -> str:
         const parts = [];
         if (source !== "other") parts.push("utm_source="+source);
         if (extra) parts.push(extra);
-        if (lang === "vi") parts.push("lang=vi");
-        return parts.length ? `${{AWESOME_URL}}?${{parts.join("&")}}` : AWESOME_URL;
+        return AWESOME_URL + lang + "/" + (parts.length ? "?" + parts.join("&") : "");
       }};
 
       function render() {{
@@ -1143,6 +1186,26 @@ def build_index_html() -> str:
         requestAnimationFrame(observeLinks);
         el("hero-h").textContent = t.heroH;
         el("hero-p").textContent = t.heroP;
+        const form = el("quick"), isVi = lang === "vi";
+        el("method-heading").textContent = isVi ? "TechCraft xây dựng bài học thế nào?" : "How TechCraft builds a lesson";
+        el("method-text").textContent = isVi ? "Chọn dự án có tài liệu hoặc mã nguồn để kiểm chứng. Chỉ rõ điểm bắt đầu, thay đổi một ràng buộc thực tế rồi phân tích cách làm, chi phí và giới hạn. Mô phỏng dùng số liệu minh họa." : "We select projects with inspectable sources, identify a starting point, then change a constraint to explore solutions, costs and limitations. Simulations use illustrative data.";
+        el("method-feedback").textContent = isVi ? "Góp ý và báo lỗi ↗" : "Suggest a correction ↗";
+        el("method-history").textContent = isVi ? "Lịch sử cập nhật ↗" : "Update history ↗";
+        form.action = AWESOME_URL + lang + "/";
+        form.elements.lang.value = lang;
+        form.elements.utm_source.disabled = source === "other";
+        form.elements.utm_source.value = source;
+        form.elements.q.setAttribute("aria-label",isVi ? "Tìm trong 101 bài học" : "Search 101 lessons");
+        form.querySelector("button").textContent = isVi ? "Tìm bài" : "Search";
+        el("try-now").textContent = isVi ? "5 phút · Thử cache lab →" : "5 min · Try the cache lab →";
+        el("all-paths").textContent = isVi ? "18 lộ trình →" : "18 paths →";
+        el("try-now").href = AWESOME_URL + "repo/system-design-primer/" + (isVi ? "vi/" : "") + "#lab";
+        const labTitles = isVi ? ["Khóa link trong 10 giây","Điều chỉnh connection pool","Tính thời gian retry"] : ["Revoke a link in 10 seconds","Tune a connection pool","Budget for retries"];
+        el("labs").querySelectorAll("a").forEach((a,i)=>{{
+          a.href = AWESOME_URL + "repo/" + ["system-design-primer","developer-roadmap","public-apis"][i] + "/" + (isVi ? "vi/" : "") + "#lab";
+          a.textContent = labTitles[i] + " →";
+        }});
+        el("all-paths").href = AWESOME_URL + "topics/" + (isVi ? "vi/" : "");
         el("hero-cta-aw").textContent = t.heroCtaAw;
         el("hero-cta-aw").href = `${{awUrl()}}#directory-section`;
         el("hero-read-link").textContent = t.heroCtaDi;
@@ -1248,10 +1311,11 @@ def build_index_html() -> str:
         lang = next;
         try {{ localStorage.setItem("tc_lang", lang); }} catch (_) {{}}
         const p = new URLSearchParams(window.location.search);
-        if (lang === "vi") p.set("lang", "vi"); else p.delete("lang");
+        p.delete("lang");
         const qs = p.toString();
         const hash = window.location.hash || "";
-        history.replaceState(null, "", (qs ? `${{window.location.pathname}}?${{qs}}` : window.location.pathname) + hash);
+        history.replaceState(null, "", "/" + lang + "/" + (qs ? "?" + qs : "") + hash);
+        document.querySelector('link[rel="canonical"]').href = location.origin + "/" + lang + "/";
         render();
       }}
 
@@ -1373,6 +1437,16 @@ def build_404_html() -> str:
 
 def main() -> None:
     INDEX_PATH.write_text(build_index_html(), encoding="utf-8", newline="\n")
+    for locale in ("vi", "en"):
+        dest = REPO_ROOT / locale
+        dest.mkdir(exist_ok=True)
+        (dest / "index.html").write_text(build_index_html(locale), encoding="utf8", newline="\n")
+    items = "".join(f"<url><loc>{HUB_URL}{suffix}</loc></url>\n" for suffix in ("", "vi/", "en/"))
+    namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+    (REPO_ROOT / "hub-sitemap.xml").write_text(f"<urlset {namespace}>\n{items}</urlset>\n", encoding="utf8", newline="\n")
+    maps = "".join(f"<sitemap><loc>{HUB_URL}{name}</loc></sitemap>\n" for name in ("hub-sitemap.xml","awesome-engineering/sitemap.xml"))
+    (REPO_ROOT / "sitemap.xml").write_text(f"<sitemapindex {namespace}>\n{maps}</sitemapindex>\n", encoding="utf8", newline="\n")
+    (REPO_ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {HUB_URL}sitemap.xml\n", encoding="utf8", newline="\n")
     NOTFOUND_PATH.write_text(build_404_html(), encoding="utf-8", newline="\n")
     NOJEKYLL_PATH.write_text("", encoding="utf-8")
     print(f"BUILT index.html ({INDEX_PATH.stat().st_size} bytes)")

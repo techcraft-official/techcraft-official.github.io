@@ -27,7 +27,8 @@ try {
 const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : "other");
 const sourceKind = prior?.source === source ? prior.kind : tagged ?
   (params.has("utm_source") ? "utm" : "alias") : facebook ? "referrer" : "other";
-const onHub = location.pathname === "/" || location.pathname === "/index.html";
+const isHubPath = path => ["/", "/index.html", "/vi/", "/en/"].includes(path);
+const onHub = isHubPath(location.pathname);
 let entryRepo = prior?.entry || null;
 let lastView;
 const seen = new WeakSet();
@@ -54,7 +55,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
-  const toHub = a.pathname === "/" || a.pathname === "/index.html";
+  const toHub = isHubPath(a.pathname);
   const topicBase = "/awesome-engineering/topics/";
   if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
   try {
@@ -87,7 +88,8 @@ function trackClick(a) {
     report("tc_" + kind + "_click",repo,fields);
   } else if (kind === "dev_insider" || kind === "udemy") {
     const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
-    fields.click_target = browse ? "catalog" : target ? "series_" + target[1] :
+    const post = a.hostname === "www.patreon.com" && a.pathname.match(/^[/]posts[/]([0-9]+)/);
+    fields.click_target = browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
       kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace("-udemy","");
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
   }
