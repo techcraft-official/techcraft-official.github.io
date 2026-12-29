@@ -755,6 +755,7 @@
             <a data-lesson="system-design-primer" href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/">Cache invalidation →</a>
             <a data-lesson="bustub" href="https://techcraft-official.github.io/awesome-engineering/repo/bustub/">Buffer pool →</a>
             <a data-lesson="opentelemetry-demo" href="https://techcraft-official.github.io/awesome-engineering/repo/opentelemetry-demo/">Tracing →</a>
+            <a id="feat-paths" href="https://techcraft-official.github.io/awesome-engineering/topics/">All 18 paths →</a>
           </div>
           <a class="btn btn-primary" id="feat-open-btn" href="https://techcraft-official.github.io/awesome-engineering/">Open Directory →</a>
         </div>
@@ -1102,7 +1103,8 @@ document.addEventListener("click", e => {
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
   const toHub = a.pathname === "/" || a.pathname === "/index.html";
-  if (toHub === onHub) return;
+  const topicBase = "/awesome-engineering/topics/";
+  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
       source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
@@ -1267,6 +1269,8 @@ document.addEventListener("auxclick", e => {
         });
         el("feat-h").textContent = t.featH;
         el("feat-p").textContent = t.featP;
+        el("feat-paths").href = "https://techcraft-official.github.io/awesome-engineering/topics/" + (lang === "vi" ? "vi/" : "");
+        el("feat-paths").textContent = lang === "vi" ? "Cả 18 lộ trình →" : "All 18 paths →";
         el("feat-open-btn").textContent = t.featOpen;
         el("feat-open-btn").href = `${awUrl()}#directory-section`;
         if (el("feat-preview-lnk")) el("feat-preview-lnk").href = `${awUrl()}#directory-section`;

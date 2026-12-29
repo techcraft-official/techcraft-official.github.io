@@ -775,6 +775,7 @@ def build_index_html() -> str:
             <a data-lesson="system-design-primer" href="{AWESOME_URL}repo/system-design-primer/">Cache invalidation →</a>
             <a data-lesson="bustub" href="{AWESOME_URL}repo/bustub/">Buffer pool →</a>
             <a data-lesson="opentelemetry-demo" href="{AWESOME_URL}repo/opentelemetry-demo/">Tracing →</a>
+            <a id="feat-paths" href="{AWESOME_URL}topics/">All 18 paths →</a>
           </div>
           <a class="btn btn-primary" id="feat-open-btn" href="https://techcraft-official.github.io/awesome-engineering/">Open Directory →</a>
         </div>
@@ -1187,6 +1188,8 @@ def build_index_html() -> str:
         }});
         el("feat-h").textContent = t.featH;
         el("feat-p").textContent = t.featP;
+        el("feat-paths").href = "https://techcraft-official.github.io/awesome-engineering/topics/" + (lang === "vi" ? "vi/" : "");
+        el("feat-paths").textContent = lang === "vi" ? "Cả 18 lộ trình →" : "All 18 paths →";
         el("feat-open-btn").textContent = t.featOpen;
         el("feat-open-btn").href = `${{awUrl()}}#directory-section`;
         if (el("feat-preview-lnk")) el("feat-preview-lnk").href = `${{awUrl()}}#directory-section`;

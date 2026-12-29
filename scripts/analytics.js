@@ -55,7 +55,8 @@ document.addEventListener("click", e => {
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
   const toHub = a.pathname === "/" || a.pathname === "/index.html";
-  if (toHub === onHub) return;
+  const topicBase = "/awesome-engineering/topics/";
+  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
       source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
