@@ -12,6 +12,10 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
+GTM_HEAD = (SCRIPT_DIR / "gtm.html").read_text(encoding="utf8").strip()
+ANALYTICS = (SCRIPT_DIR / "analytics.js").read_text(encoding="utf8").strip()
+GTM_FRAME = ('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" '
+             'height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>')
 INDEX_PATH = REPO_ROOT / "index.html"
 NOTFOUND_PATH = REPO_ROOT / "404.html"
 NOJEKYLL_PATH = REPO_ROOT / ".nojekyll"
@@ -29,6 +33,7 @@ def build_index_html() -> str:
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  {GTM_HEAD}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TechCraft — Engineering Education Hub</title>
   <meta name="description" content="Official TechCraft Engineering Education Hub: navigate by Backend, Database Internals, System Design & SRE goals, explore 101 curated repos, Dev Insider deep dives, Udemy courses, and 8 official channels." />
@@ -608,6 +613,7 @@ def build_index_html() -> str:
   </style>
 </head>
 <body id="top">
+  {GTM_FRAME}
   <header class="gh-header">
     <div class="gh-header-inner">
       <div class="gh-crumb">
@@ -1058,22 +1064,15 @@ def build_index_html() -> str:
       }}
 
       let lang = resolveInitialLang();
-      const currentRepo = () => null;
-      // Local events only. No cookies, external collector, search terms or visitor IDs.
-      window.dataLayer = window.dataLayer || [];
-      const campaign = new URLSearchParams(location.search).get("utm_source");
-      const source = ["facebook","threads","youtube","github","tiktok"].includes(campaign) ? campaign : "other";
-      const seen = new WeakSet();
-      const emit = (event, fields = {{}}) => {{
-        const record = {{event, source, lang, ...fields}};
-        if (window.dataLayer.length < 500) window.dataLayer.push(record);
-        window.dispatchEvent(new CustomEvent("techcraft:event", {{detail: record}}));
-      }};
+      const currentRepo = () => prior?.repo || null;
+      {ANALYTICS}
       function product(a) {{
         if (a.dataset.lesson) return "lesson";
         if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
-        if (/udemy/.test(a.href)) return "udemy";
+        if ((a.origin === location.origin && a.hash === "#udemy") ||
+            (a.hostname === "dub.sh" && a.pathname.endsWith("-udemy")) ||
+            a.hostname === "www.udemy.com") return "udemy";
         if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
         return "";
       }}
@@ -1098,12 +1097,6 @@ def build_index_html() -> str:
           if (product(a) && !seen.has(a)) visible.observe(a);
         }}
       }}
-      document.addEventListener("click", e => {{
-        const a = e.target.closest("a[href]");
-        if (!a || !product(a)) return;
-        const step = a.hash === "#udemy" || a.hash === "#dev-insider" ? "browse" : "outbound";
-        emit(product(a) + "_click", {{repo:a.dataset.lesson || currentRepo(), placement:placement(a), step}});
-      }},true);
       let milestones = new Set();
       window.addEventListener("scroll", () => {{
         const guide = document.querySelector(".spotlight.open");
