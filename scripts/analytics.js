@@ -33,31 +33,46 @@ let entryRepo = prior?.entry || null;
 let lastView;
 const seen = new WeakSet();
 function report(name, repo, fields = {}) {
+  const lab=document.querySelector("body.lab-mode #lab");
+  const context=lab ? {lab_id:lab.dataset.labId, lab_method:lab.dataset.method,
+    cta_variant:lab.dataset.variant} : {};
   if (typeof window.gtag !== "function") return;
   window.gtag("event", name, {
     send_to: "G-8VWCJG1F0N",
     tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
-    entry_repo: entryRepo || "none", page_kind: onHub ? "hub" : repo ? "guide" : "directory",
-    guide_lang: lang, ...fields
+    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : repo ? "guide" : "directory",
+    guide_lang: lang, ...context, ...fields
   });
 }
 function trackView() {
   const repo = currentRepo();
-  if (repo === lastView) return;
+  const lab=document.querySelector("body.lab-mode #lab");
+  const view=lab ? "lab/"+repo : repo;
+  if (view === lastView) return;
   const landing = lastView === undefined && !internal && !prior &&
     !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
-  lastView = repo;
+  lastView = view;
   if (!repo) return;
   if (landing) entryRepo = repo;
   report("tc_repo_view", repo, {view_type:landing ? "landing" : "internal"});
+  if(lab) report("tc_lab_view",repo);
 }
+document.addEventListener("submit", e=>{
+  if(e.target.id!=="quick")return;
+  const dest=new URL(e.target.action);
+  if(dest.origin!==location.origin)return;
+  try {
+    sessionStorage.setItem(handoffKey,JSON.stringify({time:Date.now(),path:dest.pathname,
+      source,kind:sourceKind,entry:entryRepo,repo:null}));
+  } catch {}
+},true);
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
   const toHub = isHubPath(a.pathname);
   const topicBase = "/awesome-engineering/topics/";
-  if (toHub === onHub && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
+  if (toHub === onHub && !a.closest(".search-match") && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
       source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
@@ -71,6 +86,7 @@ const emit = (event, fields = {}) => {
   const record = {event, source, lang, ...fields};
   if (window.dataLayer) window.dataLayer.push(record);
   window.dispatchEvent(new CustomEvent("techcraft:event", {detail:record}));
+  if(event==="directory_search") report("tc_search_results",null,{result_count:fields.results});
   if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
   if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
 };

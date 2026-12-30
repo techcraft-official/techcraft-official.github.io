@@ -25,7 +25,7 @@ AWESOME_URL = "https://techcraft-official.github.io/awesome-engineering/"
 MEMBERSHIP_URL = "https://www.patreon.com/cw/techcraft_official/membership"
 GH_ORG_URL = "https://github.com/techcraft-official"
 GH_AWESOME_REPO_URL = "https://github.com/techcraft-official/awesome-engineering"
-DI_HOME_URL = "https://dub.sh/cta-insider"
+DI_HOME_URL = "https://www.patreon.com/cw/techcraft_official/membership"
 
 
 def build_index_html(locale: str = "") -> str:
@@ -644,6 +644,12 @@ def build_index_html(locale: str = "") -> str:
     .learn-content{{display:grid;padding:0 16px 16px;gap:12px}}
     .learn-content h3{{display:none}}
     .learn-content a{{white-space:normal;min-height:44px;height:auto}}
+    #learning .series-picker summary{{padding:8px 0;min-height:44px;align-items:center;display:flex;justify-content:space-between;color:var(--accent-fg)}}
+    #learning .series-picker:not([open]) summary:after{{content:"+"}}
+    #di-preview,#di-cta{{height:auto;min-height:44px;text-align:center;white-space:normal;padding:10px;line-height:1.4}}
+    #learning .ud-btn-left small{{display:block;font-size:13px;color:var(--fg-muted);font-weight:400;line-height:1.4}}
+    #learning .ud-btn-left strong{{font-size:14px;line-height:1.4}}
+    @media(max-width:480px){{#learning .ud-thumb{{display:none}}}}
     #labs .hub-lessons{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
     #labs a{{gap:10px;padding:12px;font-size:15px;min-height:50px}}
     #labs a span{{font:600 13px monospace;color:var(--fg-muted)}}
@@ -779,7 +785,9 @@ def build_index_html(locale: str = "") -> str:
           <summary><strong>Dev Insider</strong><span id="hero-read">Preview articles</span></summary>
           <div class="learn-content">
           <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill label-pill-accent">Patreon</span></h3>
-          <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
+          <p id="di-d">What happens between sending an HTTP request and getting a response? Start with a free Backend Internals lesson in Vietnamese.</p>
+          <a class="btn btn-insider-solid" id="di-preview" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read P01 · Request lifecycle (VI) ↗</a>
+          <details class="series-picker"><summary id="series-toggle">Browse 6 series</summary>
           <div class="learn-pills">
             <a class="topic-pill" href="https://www.patreon.com/collection/2114789" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
             <a class="topic-pill" href="https://www.patreon.com/collection/2115129" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
@@ -787,9 +795,9 @@ def build_index_html(locale: str = "") -> str:
             <a class="topic-pill" href="https://www.patreon.com/collection/2489303" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
             <a class="topic-pill" href="https://www.patreon.com/collection/2451327" target="_blank" rel="noopener noreferrer">Data Architecture ↗</a>
             <a class="topic-pill" href="https://www.patreon.com/collection/2388709" target="_blank" rel="noopener noreferrer">Event Sourcing &amp; CQRS ↗</a>
-          </div>
+          </div></details>
           <div class="learn-foot">
-            <a class="btn btn-insider-solid" id="di-cta" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">Explore Dev Insider (Free P01–P05) ↗</a>
+            <a class="btn" id="di-cta" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">View membership benefits ↗</a>
           </div>
           </div>
         </details>
@@ -808,9 +816,9 @@ def build_index_html(locale: str = "") -> str:
       <h2 class="section-h">Engineering Playgrounds</h2>
       <p id="lab-intro"></p>
       <div class="hub-lessons">
-        <a id="try-now" href="{AWESOME_URL}repo/system-design-primer/#lab">Cache TTL →</a>
-        <a href="{AWESOME_URL}repo/developer-roadmap/#lab">Connection pool →</a>
-        <a href="{AWESOME_URL}repo/public-apis/#lab">Retry budget →</a>
+        <a id="try-now" href="/playgrounds/cache/en/">Cache TTL →</a>
+        <a href="/playgrounds/connection-pool/en/">Connection pool →</a>
+        <a href="/playgrounds/retry/en/">Retry budget →</a>
       </div>
     </section>
     <!-- 3. Choose by Engineering Goal (4 contextual CTA cards) -->
@@ -990,16 +998,13 @@ def build_index_html(locale: str = "") -> str:
       const UDEMY = [
         {{ url: "https://dub.sh/backend-udemy",
            thumb: "/assets/thumb-udemy-backend.svg",
-           en: "Udemy Course: Backend Engineering (VI)",
-           vi: "Khóa Udemy: Backend Engineering chuẩn Production" }},
+           title: "Backend Engineering", vi: "Vận hành API và xử lý sự cố", en: "Operate APIs and diagnose incidents" }},
         {{ url: "https://dub.sh/database-udemy",
            thumb: "/assets/thumb-udemy-db-internals.svg",
-           en: "Udemy Course: Database Internals (VI · Free P01–P02)",
-           vi: "Khóa Udemy: Database Internals (Xem trước P01–P02)" }},
+           title: "Database Internals", vi: "Cách lưu dữ liệu và chạy truy vấn", en: "Storage and query execution" }},
         {{ url: "https://dub.sh/db-design-udemy",
            thumb: "/assets/thumb-udemy-db-design.svg",
-           en: "Udemy Course: Production DB Design (VI · Free P01–P02)",
-           vi: "Khóa Udemy: Production Database Design (Xem trước P01–P02)" }},
+           title: "Production Database Design", vi: "Thiết kế dữ liệu cho ứng dụng", en: "Model application data" }},
       ];
 
       const CHANNELS = [
@@ -1061,8 +1066,8 @@ def build_index_html(locale: str = "") -> str:
           rm3: "System Design Capacity Estimator · Planned",
           learnH: "Deep-Dive Learning Ecosystem",
           diH: "TechCraft Dev Insider",
-          diD: "Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.",
-          diCta: "Explore Dev Insider (Free P01–P05) ↗",
+          diD: "What happens between sending an HTTP request and getting a response? Start with a free Backend Internals lesson in Vietnamese.",
+          diCta: "View membership benefits ↗",
           udH: "Structured Video Courses",
           udBadge: "Udemy · Vietnamese",
           udOfferBadge: "3 courses",
@@ -1105,8 +1110,8 @@ def build_index_html(locale: str = "") -> str:
           rm3: "System Design Capacity Estimator · Dự kiến",
           learnH: "Hệ sinh thái học chuyên sâu",
           diH: "TechCraft Dev Insider",
-          diD: "Chuỗi bài chuyên sâu 20–41 phần/series kết hợp bài phân tích dài, sơ đồ minh họa, Audio/Video và bài thực hành Production có lời giải đối chiếu. Các series cốt lõi mở đọc thử miễn phí P01–P05.",
-          diCta: "Khám phá Dev Insider (Miễn phí P01–P05) ↗",
+          diD: "Từ lúc gửi HTTP request đến khi nhận phản hồi, server làm gì? Đọc bài đầu tiên của Backend Internals.",
+          diCta: "Xem quyền lợi hội viên ↗",
           udH: "Khóa học Video trọn bộ",
           udBadge: "Udemy · Tiếng Việt",
           udOfferBadge: "3 khóa học",
@@ -1231,15 +1236,15 @@ def build_index_html(locale: str = "") -> str:
         el("all-paths").textContent = isVi ? "18 lộ trình →" : "18 paths →";
         const labTitles = isVi ? ["Khóa link trong 10 giây","Điều chỉnh connection pool","Tính thời gian retry"] : ["Revoke a link in 10 seconds","Tune a connection pool","Budget for retries"];
         el("labs").querySelectorAll("a").forEach((a,i)=>{{
-          a.href = AWESOME_URL + "repo/" + ["system-design-primer","developer-roadmap","public-apis"][i] + "/" + (isVi ? "vi/" : "") + "#lab";
+          a.href = "/playgrounds/" + ["cache","connection-pool","retry"][i] + "/" + lang + "/";
           a.innerHTML = '<span>0'+(i+1)+'</span>'+labTitles[i]+'<b aria-hidden="true">→</b>';
         }});
         el("all-paths").href = AWESOME_URL + "topics/" + (isVi ? "vi/" : "");
         el("hero-cta-aw").textContent = isVi ? "101 repo miễn phí →" : "101 free guides →";
         el("lab-intro").textContent = isVi ? "Chọn một thử thách 5 phút. Kéo thanh trượt để xem kết quả." : "Pick a 5-minute challenge. Drag a slider to see the result.";
         el("hero-cta-aw").href = `${{awUrl()}}#directory-section`;
-        el("hero-read").textContent = lang === "vi" ? "Chọn series đọc thử" : "Preview a series";
-        el("hero-watch").textContent = lang === "vi" ? "Xem 3 khóa video" : "View 3 courses";
+        el("hero-read").textContent = lang === "vi" ? "Bài chuyên sâu và sơ đồ · Đọc thử miễn phí" : "Articles and diagrams · Free preview (VI)";
+        el("hero-watch").textContent = lang === "vi" ? "Học qua video · Xem giáo trình và học phí" : "Video courses · Syllabus and price (VI)";
         const labels = lang === "vi"
           ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "3 khóa học bằng tiếng Việt"]
           : ["LEARN WITH TECHCRAFT", "1. Free GitHub resources", "6 guides · 101 curated repos", "2. Dev Insider on Patreon", "Diagrams · Labs · Free previews", "3. Udemy video courses", "3 courses in Vietnamese"];
@@ -1296,13 +1301,15 @@ def build_index_html(locale: str = "") -> str:
         el("learn-h").textContent = t.learnH;
         el("di-h").textContent = t.diH;
         el("di-d").textContent = t.diD;
+        el("series-toggle").textContent = lang==="vi" ? "Xem 6 series" : "Browse 6 series";
+        el("di-preview").textContent = lang==="vi" ? "Đọc thử P01 · Đường đi của request ↗" : "Read P01 · Request lifecycle (VI) ↗";
         el("di-cta").textContent = t.diCta;
         el("ud-h").textContent = t.udH;
         el("ud-badge").textContent = t.udBadge;
         el("ud-offer-badge").textContent = t.udOfferBadge;
         el("ud-d").textContent = t.udD;
         el("udemy-list").innerHTML = UDEMY.map(u =>
-          `<a class="btn btn-sm" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span class="ud-btn-left"><img class="ud-thumb" src="${{esc(u.thumb)}}" alt="" loading="lazy" /><span>${{esc(lang === "vi" ? u.vi : u.en)}}</span></span><span class="ud-btn-right"><span class="offer-tag">${{esc(t.udOfferTag)}}</span><span>↗</span></span></a>`
+          `<a class="btn btn-sm" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span class="ud-btn-left"><img class="ud-thumb" src="${{esc(u.thumb)}}" alt="" loading="lazy" /><span><strong>${{esc(u.title)}}</strong><small>${{esc(u[lang])}}</small></span></span><span>↗</span></a>`
         ).join("");
 
         el("ch-h").textContent = t.chH;
@@ -1472,6 +1479,8 @@ def main() -> None:
         dest.mkdir(exist_ok=True)
         (dest / "index.html").write_text(build_index_html(locale), encoding="utf8", newline="\n")
     items = "".join(f"<url><loc>{HUB_URL}{suffix}</loc></url>\n" for suffix in ("", "vi/", "en/"))
+    items += "".join(f"<url><loc>{HUB_URL}playgrounds/{lab}/{lang}/</loc></url>\n"
+                     for lab in ("cache", "connection-pool", "retry") for lang in ("vi", "en"))
     namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
     (REPO_ROOT / "hub-sitemap.xml").write_text(f"<urlset {namespace}>\n{items}</urlset>\n", encoding="utf8", newline="\n")
     maps = "".join(f"<sitemap><loc>{HUB_URL}{name}</loc></sitemap>\n" for name in ("hub-sitemap.xml","awesome-engineering/sitemap.xml"))
