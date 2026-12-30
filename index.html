@@ -1126,7 +1126,7 @@
 const params = new URLSearchParams(location.search);
 const sources = new Map([
   ["fb","facebook"], ["facebook","facebook"], ["youtube","youtube"], ["ytb","youtube"],
-  ["threads","threads"], ["github","github"], ["tiktok","tiktok"], ["tt","tiktok"]
+  ["ig","instagram"], ["instagram","instagram"], ["threads","threads"], ["github","github"], ["tiktok","tiktok"], ["tt","tiktok"]
 ]);
 const tagged = (params.get("utm_source") || params.get("source") || "").trim().toLowerCase();
 let ref = null;
@@ -1134,6 +1134,8 @@ try { ref = new URL(document.referrer); } catch {}
 const internal = ref?.origin === location.origin;
 const facebook = /(^|\.)facebook\.com$/.test(ref?.hostname || "") ||
   ref?.hostname === "com.facebook.katana" || ref?.hostname === "com.facebook.orca";
+const instagram = /(^|\.)instagram\.com$/.test(ref?.hostname || "") ||
+  ref?.hostname === "com.instagram.android";
 const handoffKey = "tc_navigation_v1";
 let prior;
 try {
@@ -1147,9 +1149,9 @@ try {
         [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
   }
 } catch {}
-const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : "other");
+const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : instagram ? "instagram" : "other");
 const sourceKind = prior?.source === source ? prior.kind : tagged ?
-  (params.has("utm_source") ? "utm" : "alias") : facebook ? "referrer" : "other";
+  (params.has("utm_source") ? "utm" : "alias") : (facebook || instagram) ? "referrer" : "other";
 const isHubPath = path => ["/", "/index.html", "/vi/", "/en/"].includes(path);
 const onHub = isHubPath(location.pathname);
 let entryRepo = prior?.entry || null;
