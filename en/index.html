@@ -603,6 +603,42 @@
     .first-steps{flex-wrap:wrap;column-gap:16px;row-gap:0;font-weight:600;margin:8px 0 0}
     .first-steps a{display:inline-flex;align-items:center;min-height:40px;font-size:14px}
     .hero-info{min-width:0}
+
+    #quick{margin-bottom:0}
+    .hero-info .first-steps{margin:2px 0 0;gap:0 20px}
+    #learning .grid-2{align-items:start;gap:10px}
+    #learning .learn-card{display:block;padding:0;overflow-wrap:anywhere}
+    #learning summary{cursor:pointer;display:grid;align-items:center;grid-template-columns:1fr auto;padding:14px 16px;list-style:none;gap:3px}
+    #learning summary::-webkit-details-marker{display:none}
+    #learning summary strong{font-size:17px}
+    #learning summary span{grid-row:2;font-weight:500;font-size:14px}
+    #learning summary:after{content:"+";grid-row:1/3;grid-column:2;font-size:22px}
+    #learning details[open] summary:after{content:"−"}
+    #dev-insider summary strong{color:var(--accent-fg)}
+    #udemy summary strong{color:var(--attention-fg)}
+    .learn-content{display:grid;padding:0 16px 16px;gap:12px}
+    .learn-content h3{display:none}
+    .learn-content a{white-space:normal;min-height:44px;height:auto}
+    #labs .hub-lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    #labs a{gap:10px;padding:12px;font-size:15px;min-height:50px}
+    #labs a span{font:600 13px monospace;color:var(--fg-muted)}
+    #labs a b{margin-left:auto}
+    #lab-intro{color:var(--fg-muted);font-size:14px;margin:6px 0}
+    @media(max-width:960px){
+      #tab-overview,.gh-tabs-inner .gh-tab .ico,.gh-tabs-inner .gh-tab .counter,.hero-eyebrow,.hero-stats{display:none}
+      .gh-tabs .gh-tabs-inner{display:flex;justify-content:space-evenly;padding:0 6px;gap:0}
+      .gh-tabs .gh-tabs-inner .gh-tab{background:none;border:none;color:var(--fg-default);font-size:13px;height:44px}
+      .gh-header-inner .seg-control,.gh-header-inner .gh-theme-btn{height:38px}
+      #labs .hub-lessons{grid-template-columns:1fr}
+      .hero-info #hero-h{font-size:24px;line-height:1.25}
+      .hero-info #hero-p{font-size:14px;margin:6px 0 12px}
+      .hero-top{padding:14px 14px 4px}
+      #learning .section-head{display:none}
+      #learning summary{padding:10px 14px}
+      .hub-main .hub-section{margin-bottom:20px}
+      .hero-info .first-steps a{font-size:13px}
+    }
+    @media(max-width:360px){.gh-tabs .gh-tabs-inner .gh-tab{font-size:12px}}
   </style>
 </head>
 <body id="top">
@@ -679,17 +715,8 @@
             <input name="q" type="search" maxlength="120" required aria-label="Search lessons" placeholder="API timeout, Redis, SQL…" />
             <button class="btn btn-primary">Search</button>
           </form>
-          <div class="hero-actions">
-            <a class="btn course btn-insider" id="hero-cta-di" href="#dev-insider">
-              <strong>Dev Insider</strong><small id="hero-read">Articles, diagrams &amp; hands-on labs</small><span id="hero-read-link">Preview P01–P05 ↓</span>
-            </a>
-            <a class="btn course btn-udemy-hl" id="hero-cta-ud" href="#udemy">
-              <strong>Udemy</strong><small id="hero-watch">3 video courses in Vietnamese</small><span id="hero-watch-link">Compare courses ↓</span>
-            </a>
-            <a class="btn" id="hero-cta-aw" href="https://techcraft-official.github.io/awesome-engineering/">Explore 101 Curated Repos →</a>
-          </div>
           <div class="first-steps">
-            <a id="try-now" href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/">5 min · Revoke a cached link →</a>
+            <a id="hero-cta-aw" href="https://techcraft-official.github.io/awesome-engineering/">101 repos →</a>
             <a id="all-paths" href="https://techcraft-official.github.io/awesome-engineering/topics/">18 paths →</a>
           </div>
         </div>
@@ -723,11 +750,10 @@
         <h2 class="section-h" id="learn-h">Deep-Dive Learning Ecosystem</h2>
       </div>
       <div class="grid-2">
-        <article class="learn-card learn-di" id="dev-insider">
+        <details class="learn-card learn-di" id="dev-insider">
+          <summary><strong>Dev Insider</strong><span id="hero-read">Preview articles</span></summary>
+          <div class="learn-content">
           <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill label-pill-accent">Patreon</span></h3>
-          <a class="learn-banner-link" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">
-            <img class="learn-banner" src="/assets/cover-dev-insider.svg" alt="TechCraft Dev Insider — Free P01–P05" loading="lazy" />
-          </a>
           <p id="di-d">Structured 20–41 part engineering series combining deep articles, visual diagrams, audio/video walkthroughs, and production practice labs with worked solutions. Core series open P01–P05 free to preview.</p>
           <div class="learn-pills">
             <a class="topic-pill" href="https://www.patreon.com/collection/2114789" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
@@ -740,19 +766,24 @@
           <div class="learn-foot">
             <a class="btn btn-insider-solid" id="di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Explore Dev Insider (Free P01–P05) ↗</a>
           </div>
-        </article>
-        <article class="learn-card learn-ud" id="udemy">
+          </div>
+        </details>
+        <details class="learn-card learn-ud" id="udemy">
+          <summary><strong>Udemy</strong><span id="hero-watch">3 video courses</span></summary>
+          <div class="learn-content">
           <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">3 courses</span></h3>
           <p id="ud-d">Compare the syllabus, preview lessons and current price on Udemy.</p>
           <div class="udemy-list" id="udemy-list"></div>
-        </article>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="hub-section" id="labs">
       <h2 class="section-h">Engineering Playgrounds</h2>
+      <p id="lab-intro"></p>
       <div class="hub-lessons">
-        <a href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/#lab">Cache TTL →</a>
+        <a id="try-now" href="https://techcraft-official.github.io/awesome-engineering/repo/system-design-primer/#lab">Cache TTL →</a>
         <a href="https://techcraft-official.github.io/awesome-engineering/repo/developer-roadmap/#lab">Connection pool →</a>
         <a href="https://techcraft-official.github.io/awesome-engineering/repo/public-apis/#lab">Retry budget →</a>
       </div>
@@ -1275,25 +1306,22 @@ document.addEventListener("auxclick", e => {
         form.elements.utm_source.value = source;
         form.elements.q.setAttribute("aria-label",isVi ? "Tìm trong 101 bài học" : "Search 101 lessons");
         form.querySelector("button").textContent = isVi ? "Tìm bài" : "Search";
-        el("try-now").textContent = isVi ? "5 phút · Thử cache lab →" : "5 min · Try the cache lab →";
         el("all-paths").textContent = isVi ? "18 lộ trình →" : "18 paths →";
-        el("try-now").href = AWESOME_URL + "repo/system-design-primer/" + (isVi ? "vi/" : "") + "#lab";
         const labTitles = isVi ? ["Khóa link trong 10 giây","Điều chỉnh connection pool","Tính thời gian retry"] : ["Revoke a link in 10 seconds","Tune a connection pool","Budget for retries"];
         el("labs").querySelectorAll("a").forEach((a,i)=>{
           a.href = AWESOME_URL + "repo/" + ["system-design-primer","developer-roadmap","public-apis"][i] + "/" + (isVi ? "vi/" : "") + "#lab";
-          a.textContent = labTitles[i] + " →";
+          a.innerHTML = '<span>0'+(i+1)+'</span>'+labTitles[i]+'<b aria-hidden="true">→</b>';
         });
         el("all-paths").href = AWESOME_URL + "topics/" + (isVi ? "vi/" : "");
-        el("hero-cta-aw").textContent = t.heroCtaAw;
+        el("hero-cta-aw").textContent = isVi ? "101 repo miễn phí →" : "101 free guides →";
+        el("lab-intro").textContent = isVi ? "Chọn một thử thách 5 phút. Kéo thanh trượt để xem kết quả." : "Pick a 5-minute challenge. Drag a slider to see the result.";
         el("hero-cta-aw").href = `${awUrl()}#directory-section`;
-        el("hero-read-link").textContent = t.heroCtaDi;
-        el("hero-read").textContent = lang === "vi" ? "Bài viết, sơ đồ và bài thực hành" : "Articles, diagrams and hands-on labs";
-        el("hero-watch").textContent = lang === "vi" ? "Video tiếng Việt về Backend và Database" : "Backend and database videos in Vietnamese";
+        el("hero-read").textContent = lang === "vi" ? "Chọn series đọc thử" : "Preview a series";
+        el("hero-watch").textContent = lang === "vi" ? "Xem 3 khóa video" : "View 3 courses";
         const labels = lang === "vi"
           ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "3 khóa học bằng tiếng Việt"]
           : ["LEARN WITH TECHCRAFT", "1. Free GitHub resources", "6 guides · 101 curated repos", "2. Dev Insider on Patreon", "Diagrams · Labs · Free previews", "3. Udemy video courses", "3 courses in Vietnamese"];
         document.querySelectorAll(".hero-visual text").forEach((node,i) => node.textContent = labels[i]);
-        el("hero-watch-link").textContent = t.heroCtaUd;
         el("st-1").textContent = t.st1;
         el("st-2").textContent = t.st2;
         el("st-3").textContent = t.st3;
@@ -1400,16 +1428,18 @@ document.addEventListener("auxclick", e => {
       el("btn-theme").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; try { localStorage.setItem("tc_theme", theme); } catch (_) {} applyTheme(); });
       el("btn-en").addEventListener("click", () => setLang("en"));
       el("btn-vi").addEventListener("click", () => setLang("vi"));
+      el("tab-udemy").addEventListener("click",()=>{el("udemy").open=true;});
       window.addEventListener("hashchange", () => {
         if (window.location.hash.length > 1) {
           const target = document.getElementById(window.location.hash.slice(1));
-          if (target) flashTarget(target);
+          if (target) jumpToHash();
         }
       });
       function jumpToHash() {
         if (window.location.hash.length > 1) {
           const target = document.getElementById(window.location.hash.slice(1));
           if (target) {
+            if (target.matches("details")) target.open = true;
             target.scrollIntoView({ behavior: "auto", block: "start" });
             flashTarget(target);
           }
