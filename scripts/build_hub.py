@@ -8,6 +8,8 @@ and localStorage 'tc_lang' persistence) with /awesome-engineering/.
 
 from __future__ import annotations
 
+import json
+from html import escape
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -16,6 +18,7 @@ GTM_HEAD = (SCRIPT_DIR / "gtm.html").read_text(encoding="utf8").strip()
 ANALYTICS = (SCRIPT_DIR / "analytics.js").read_text(encoding="utf8").strip()
 GTM_FRAME = ('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" '
              'height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>')
+LEARNING = json.loads((SCRIPT_DIR / "learning.json").read_text(encoding="utf8"))
 INDEX_PATH = REPO_ROOT / "index.html"
 NOTFOUND_PATH = REPO_ROOT / "404.html"
 NOJEKYLL_PATH = REPO_ROOT / ".nojekyll"
@@ -30,6 +33,9 @@ DI_HOME_URL = "https://www.patreon.com/cw/techcraft_official/membership"
 
 def build_index_html(locale: str = "") -> str:
     language = locale or "en"
+    lab_links = [f'<a href="/playgrounds/{lab["id"]}/{language}/">{escape(lab[language])}</a>' for lab in LEARNING["labs"]]
+    repo_readme = "README.md" if language=="vi" else "README.en.md"
+    learning_json = json.dumps(LEARNING, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     page_url = HUB_URL + (locale + "/" if locale else "")
     page_title = "TechCraft · Học Backend và Database qua sự cố thực tế" if language == "vi" else "TechCraft · Engineering Hub"
     description = "Thử mô phỏng, giải tình huống và chọn lộ trình học Backend, Database và System Design cùng TechCraft." if language == "vi" else "Run simulations, work through production incidents and explore backend, database and system design learning paths."
@@ -43,6 +49,7 @@ def build_index_html(locale: str = "") -> str:
   <title>{page_title}</title>
   <meta name="description" content="{description}" />
   <link rel="canonical" href="{page_url}" />
+  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"CollectionPage","name":{json.dumps(page_title)},"url":"{page_url}","inLanguage":"{language}","publisher":{{"@type":"Organization","name":"TechCraft"}}}}</script>
   <link rel="alternate" hreflang="vi" href="{HUB_URL}vi/" />
   <link rel="alternate" hreflang="en" href="{HUB_URL}en/" />
   <link rel="alternate" hreflang="x-default" href="{HUB_URL}" />
@@ -652,6 +659,12 @@ def build_index_html(locale: str = "") -> str:
     @media(max-width:480px){{#learning .ud-thumb{{display:none}}}}
     #labs .hub-lessons{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
     #labs a{{gap:10px;padding:12px;font-size:15px;min-height:50px}}
+    #labs #lab-pick {{ display:block; margin:6px 0 }}
+    #labs #try-now {{ width:100%; font-weight:650; border-color:var(--accent-fg) }}
+    #weekly {{ color:var(--fg-muted); font-size:13px }}
+    #labs summary,#continue-study summary {{ min-height:44px; cursor:pointer; color:var(--accent-fg); padding:10px 0 }}
+    #continue-study progress {{ display:block; width:100%; height:8px; accent-color:var(--accent-fg) }}
+    #continue-study a {{ display:flex; align-items:center; min-height:44px; padding:8px 0 }}
     #labs a span{{font:600 13px monospace;color:var(--fg-muted)}}
     #labs a b{{margin-left:auto}}
     #lab-intro{{color:var(--fg-muted);font-size:14px;margin:6px 0}}
@@ -812,13 +825,19 @@ def build_index_html(locale: str = "") -> str:
       </div>
     </section>
 
+    <section class="hub-section" id="continue-study" hidden></section>
     <section class="hub-section" id="labs">
       <h2 class="section-h">Engineering Playgrounds</h2>
       <p id="lab-intro"></p>
-      <div class="hub-lessons">
-        <a id="try-now" href="/playgrounds/cache/en/">Cache TTL →</a>
-        <a href="/playgrounds/connection-pool/en/">Connection pool →</a>
-        <a href="/playgrounds/retry/en/">Retry budget →</a>
+      <strong id="weekly">{"Thử thách tuần này" if language=="vi" else "This week’s challenge"}</strong>
+      <div class="hub-lessons" id="lab-pick">{lab_links[0]}</div>
+      <details><summary id="lab-more">{"9 thử thách khác" if language=="vi" else "9 more challenges"}</summary>
+        <div id="lab-list" class="hub-lessons">{"".join(lab_links[1:])}</div>
+      </details>
+      <div class="hub-lessons" id="practice-list">
+        <a href="https://github.com/techcraft-official/production-incident-handbook/blob/main/production-failure-labs/{repo_readme}">Production Failure Labs</a>
+        <a href="https://github.com/techcraft-official/system-design-visualized/blob/main/engineering-decision-records/{repo_readme}">Engineering Decision Records</a>
+        <a href="https://github.com/techcraft-official/backend-engineering-roadmap/blob/main/backend-interview-scenarios/{repo_readme}">Backend Interview Scenarios</a>
       </div>
     </section>
     <!-- 3. Choose by Engineering Goal (4 contextual CTA cards) -->
@@ -860,11 +879,11 @@ def build_index_html(locale: str = "") -> str:
       </div>
       <div class="pillar-pills" id="pillar-links"></div>
       <div class="roadmap-strip">
-        <span id="rm-label">Upcoming Developer Tools:</span>
+        <span id="rm-label">Practice now</span>
         <div class="roadmap-items">
-          <span class="label-pill label-pill-planned" id="rm-1">Connection Pool Calculator · Planned</span>
-          <span class="label-pill label-pill-planned" id="rm-2">B-Tree &amp; SQL Plan Visualizer · Planned</span>
-          <span class="label-pill label-pill-planned" id="rm-3">System Design Capacity Estimator · Planned</span>
+          <a class="label-pill" id="rm-1" href="/playgrounds/connection-pool/{language}/">Connection pool</a>
+          <a class="label-pill" id="rm-2" href="/playgrounds/index-scan/{language}/">Index cost</a>
+          <a class="label-pill" id="rm-3" href="/playgrounds/load-balancer/{language}/">Load balancing</a>
         </div>
       </div>
     </section>
@@ -1060,10 +1079,10 @@ def build_index_html(locale: str = "") -> str:
           featH: "Awesome Engineering Directory",
           featP: "101 free exercises across 18 learning paths. Try a scenario below and compare your answer with TechCraft’s approach.",
           featOpen: "Open Directory →",
-          rmLabel: "Upcoming Developer Tools:",
-          rm1: "Connection Pool Calculator · Planned",
-          rm2: "B-Tree & SQL Plan Visualizer · Planned",
-          rm3: "System Design Capacity Estimator · Planned",
+          rmLabel: "Practice now",
+          rm1: "Connection pool",
+          rm2: "Index cost",
+          rm3: "Load balancing",
           learnH: "Deep-Dive Learning Ecosystem",
           diH: "TechCraft Dev Insider",
           diD: "What happens between sending an HTTP request and getting a response? Start with a free Backend Internals lesson in Vietnamese.",
@@ -1104,10 +1123,10 @@ def build_index_html(locale: str = "") -> str:
           featH: "Danh bạ Awesome Engineering",
           featP: "101 bài tập miễn phí theo 18 lộ trình. Chọn một tình huống, tự giải rồi mở gợi ý của TechCraft.",
           featOpen: "Mở danh bạ →",
-          rmLabel: "Công cụ Developer dự kiến:",
-          rm1: "Connection Pool Calculator · Dự kiến",
-          rm2: "B-Tree & SQL Plan Visualizer · Dự kiến",
-          rm3: "System Design Capacity Estimator · Dự kiến",
+          rmLabel: "Thử ngay",
+          rm1: "Pool kết nối",
+          rm2: "Chi phí index",
+          rm3: "Cân bằng tải",
           learnH: "Hệ sinh thái học chuyên sâu",
           diH: "TechCraft Dev Insider",
           diD: "Từ lúc gửi HTTP request đến khi nhận phản hồi, server làm gì? Đọc bài đầu tiên của Backend Internals.",
@@ -1198,6 +1217,8 @@ def build_index_html(locale: str = "") -> str:
         return AWESOME_URL + lang + "/" + (parts.length ? "?" + parts.join("&") : "");
       }};
 
+      const learning={learning_json};
+      {(SCRIPT_DIR / "learning.js").read_text(encoding="utf8")}
       function render() {{
         const t = UI[lang];
         document.documentElement.lang = lang;
@@ -1234,14 +1255,9 @@ def build_index_html(locale: str = "") -> str:
         form.elements.q.setAttribute("aria-label",isVi ? "Tìm trong 101 bài học" : "Search 101 lessons");
         form.querySelector("button").textContent = isVi ? "Tìm bài" : "Search";
         el("all-paths").textContent = isVi ? "18 lộ trình →" : "18 paths →";
-        const labTitles = isVi ? ["Khóa link trong 10 giây","Điều chỉnh connection pool","Tính thời gian retry"] : ["Revoke a link in 10 seconds","Tune a connection pool","Budget for retries"];
-        el("labs").querySelectorAll("a").forEach((a,i)=>{{
-          a.href = "/playgrounds/" + ["cache","connection-pool","retry"][i] + "/" + lang + "/";
-          a.innerHTML = '<span>0'+(i+1)+'</span>'+labTitles[i]+'<b aria-hidden="true">→</b>';
-        }});
         el("all-paths").href = AWESOME_URL + "topics/" + (isVi ? "vi/" : "");
         el("hero-cta-aw").textContent = isVi ? "101 repo miễn phí →" : "101 free guides →";
-        el("lab-intro").textContent = isVi ? "Chọn một thử thách 5 phút. Kéo thanh trượt để xem kết quả." : "Pick a 5-minute challenge. Drag a slider to see the result.";
+        renderLearning();
         el("hero-cta-aw").href = `${{awUrl()}}#directory-section`;
         el("hero-read").textContent = lang === "vi" ? "Bài chuyên sâu và sơ đồ · Đọc thử miễn phí" : "Articles and diagrams · Free preview (VI)";
         el("hero-watch").textContent = lang === "vi" ? "Học qua video · Xem giáo trình và học phí" : "Video courses · Syllabus and price (VI)";
@@ -1291,8 +1307,11 @@ def build_index_html(locale: str = "") -> str:
         if (el("feat-preview-lnk")) el("feat-preview-lnk").href = `${{awUrl()}}#directory-section`;
         el("rm-label").textContent = t.rmLabel;
         el("rm-1").textContent = t.rm1;
+        el("rm-1").href="/playgrounds/connection-pool/"+lang+"/";
         el("rm-2").textContent = t.rm2;
+        el("rm-2").href="/playgrounds/index-scan/"+lang+"/";
         el("rm-3").textContent = t.rm3;
+        el("rm-3").href="/playgrounds/load-balancer/"+lang+"/";
 
         el("pillar-links").innerHTML = PILLARS.map(p =>
           `<a class="topic-pill" href="${{esc(awUrl("cat=" + p.id) + "#directory-section")}}"><span class="pdot" style="background:${{p.color}}"></span>${{esc(lang === "vi" ? p.vi : p.en)}}</a>`
@@ -1480,7 +1499,7 @@ def main() -> None:
         (dest / "index.html").write_text(build_index_html(locale), encoding="utf8", newline="\n")
     items = "".join(f"<url><loc>{HUB_URL}{suffix}</loc></url>\n" for suffix in ("", "vi/", "en/"))
     items += "".join(f"<url><loc>{HUB_URL}playgrounds/{lab}/{lang}/</loc></url>\n"
-                     for lab in ("cache", "connection-pool", "retry") for lang in ("vi", "en"))
+                     for lab in (item["id"] for item in LEARNING["labs"]) for lang in ("vi", "en"))
     namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
     (REPO_ROOT / "hub-sitemap.xml").write_text(f"<urlset {namespace}>\n{items}</urlset>\n", encoding="utf8", newline="\n")
     maps = "".join(f"<sitemap><loc>{HUB_URL}{name}</loc></sitemap>\n" for name in ("hub-sitemap.xml","awesome-engineering/sitemap.xml"))

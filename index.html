@@ -18,6 +18,7 @@
   <title>TechCraft · Engineering Hub</title>
   <meta name="description" content="Run simulations, work through production incidents and explore backend, database and system design learning paths." />
   <link rel="canonical" href="https://techcraft-official.github.io/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"TechCraft \u00b7 Engineering Hub","url":"https://techcraft-official.github.io/","inLanguage":"en","publisher":{"@type":"Organization","name":"TechCraft"}}</script>
   <link rel="alternate" hreflang="vi" href="https://techcraft-official.github.io/vi/" />
   <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/en/" />
   <link rel="alternate" hreflang="x-default" href="https://techcraft-official.github.io/" />
@@ -627,6 +628,12 @@
     @media(max-width:480px){#learning .ud-thumb{display:none}}
     #labs .hub-lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     #labs a{gap:10px;padding:12px;font-size:15px;min-height:50px}
+    #labs #lab-pick { display:block; margin:6px 0 }
+    #labs #try-now { width:100%; font-weight:650; border-color:var(--accent-fg) }
+    #weekly { color:var(--fg-muted); font-size:13px }
+    #labs summary,#continue-study summary { min-height:44px; cursor:pointer; color:var(--accent-fg); padding:10px 0 }
+    #continue-study progress { display:block; width:100%; height:8px; accent-color:var(--accent-fg) }
+    #continue-study a { display:flex; align-items:center; min-height:44px; padding:8px 0 }
     #labs a span{font:600 13px monospace;color:var(--fg-muted)}
     #labs a b{margin-left:auto}
     #lab-intro{color:var(--fg-muted);font-size:14px;margin:6px 0}
@@ -787,13 +794,19 @@
       </div>
     </section>
 
+    <section class="hub-section" id="continue-study" hidden></section>
     <section class="hub-section" id="labs">
       <h2 class="section-h">Engineering Playgrounds</h2>
       <p id="lab-intro"></p>
-      <div class="hub-lessons">
-        <a id="try-now" href="/playgrounds/cache/en/">Cache TTL →</a>
-        <a href="/playgrounds/connection-pool/en/">Connection pool →</a>
-        <a href="/playgrounds/retry/en/">Retry budget →</a>
+      <strong id="weekly">This week’s challenge</strong>
+      <div class="hub-lessons" id="lab-pick"><a href="/playgrounds/cache/en/">Cached for an hour. Revoked in 10 seconds?</a></div>
+      <details><summary id="lab-more">9 more challenges</summary>
+        <div id="lab-list" class="hub-lessons"><a href="/playgrounds/connection-pool/en/">How many connections for 100 requests?</a><a href="/playgrounds/retry/en/">Can two retries fit in two seconds?</a><a href="/playgrounds/stampede/en/">10,000 simultaneous cache misses</a><a href="/playgrounds/index-scan/en/">When does an index cost more than a scan?</a><a href="/playgrounds/replica-lag/en/">A stale read after a write</a><a href="/playgrounds/rate-limit/en/">Rate limits without blocking regular users</a><a href="/playgrounds/queue/en/">Can the queue drain in one minute?</a><a href="/playgrounds/load-balancer/en/">Can you lose one server?</a><a href="/playgrounds/idempotency/en/">One order, two payment attempts</a></div>
+      </details>
+      <div class="hub-lessons" id="practice-list">
+        <a href="https://github.com/techcraft-official/production-incident-handbook/blob/main/production-failure-labs/README.en.md">Production Failure Labs</a>
+        <a href="https://github.com/techcraft-official/system-design-visualized/blob/main/engineering-decision-records/README.en.md">Engineering Decision Records</a>
+        <a href="https://github.com/techcraft-official/backend-engineering-roadmap/blob/main/backend-interview-scenarios/README.en.md">Backend Interview Scenarios</a>
       </div>
     </section>
     <!-- 3. Choose by Engineering Goal (4 contextual CTA cards) -->
@@ -835,11 +848,11 @@
       </div>
       <div class="pillar-pills" id="pillar-links"></div>
       <div class="roadmap-strip">
-        <span id="rm-label">Upcoming Developer Tools:</span>
+        <span id="rm-label">Practice now</span>
         <div class="roadmap-items">
-          <span class="label-pill label-pill-planned" id="rm-1">Connection Pool Calculator · Planned</span>
-          <span class="label-pill label-pill-planned" id="rm-2">B-Tree &amp; SQL Plan Visualizer · Planned</span>
-          <span class="label-pill label-pill-planned" id="rm-3">System Design Capacity Estimator · Planned</span>
+          <a class="label-pill" id="rm-1" href="/playgrounds/connection-pool/en/">Connection pool</a>
+          <a class="label-pill" id="rm-2" href="/playgrounds/index-scan/en/">Index cost</a>
+          <a class="label-pill" id="rm-3" href="/playgrounds/load-balancer/en/">Load balancing</a>
         </div>
       </div>
     </section>
@@ -1035,10 +1048,10 @@
           featH: "Awesome Engineering Directory",
           featP: "101 free exercises across 18 learning paths. Try a scenario below and compare your answer with TechCraft’s approach.",
           featOpen: "Open Directory →",
-          rmLabel: "Upcoming Developer Tools:",
-          rm1: "Connection Pool Calculator · Planned",
-          rm2: "B-Tree & SQL Plan Visualizer · Planned",
-          rm3: "System Design Capacity Estimator · Planned",
+          rmLabel: "Practice now",
+          rm1: "Connection pool",
+          rm2: "Index cost",
+          rm3: "Load balancing",
           learnH: "Deep-Dive Learning Ecosystem",
           diH: "TechCraft Dev Insider",
           diD: "What happens between sending an HTTP request and getting a response? Start with a free Backend Internals lesson in Vietnamese.",
@@ -1079,10 +1092,10 @@
           featH: "Danh bạ Awesome Engineering",
           featP: "101 bài tập miễn phí theo 18 lộ trình. Chọn một tình huống, tự giải rồi mở gợi ý của TechCraft.",
           featOpen: "Mở danh bạ →",
-          rmLabel: "Công cụ Developer dự kiến:",
-          rm1: "Connection Pool Calculator · Dự kiến",
-          rm2: "B-Tree & SQL Plan Visualizer · Dự kiến",
-          rm3: "System Design Capacity Estimator · Dự kiến",
+          rmLabel: "Thử ngay",
+          rm1: "Pool kết nối",
+          rm2: "Chi phí index",
+          rm3: "Cân bằng tải",
           learnH: "Hệ sinh thái học chuyên sâu",
           diH: "TechCraft Dev Insider",
           diD: "Từ lúc gửi HTTP request đến khi nhận phản hồi, server làm gì? Đọc bài đầu tiên của Backend Internals.",
@@ -1294,6 +1307,67 @@ document.addEventListener("auxclick", e => {
         return AWESOME_URL + lang + "/" + (parts.length ? "?" + parts.join("&") : "");
       };
 
+      const learning={"paths":[{"vi":"Thiết kế dịch vụ","en":"Service design","slugs":["system-design-101","system-design-primer","awesome-redis","awesome-scalability","awesome-system-design-resources","awesome-system-design","system-design-interview"]},{"vi":"API và vận hành","en":"API operations","slugs":["what-happens-when","api-guidelines","public-apis","nodebestpractices","fastapi-best-practices","12factor","realworld"]},{"vi":"Kiến trúc phân tán","en":"Distributed architecture","slugs":["system-design","modular-monolith-with-ddd","microservices-demo","awesome-microservices","awesome-distributed-systems","talent-plan"]},{"vi":"Bên trong database","en":"Database internals","slugs":["build-your-own-x","bustub","awesome-database-learning","awesome-postgres","awesome-mysql","awesome-db-tools"]},{"vi":"Từ cảnh báo tới nguyên nhân","en":"Incident response","slugs":["devops-exercises","opentelemetry-demo","post-mortems","awesome-sre","howtheysre","awesome-sysadmin","test-your-sysadmin-skills"]},{"vi":"Vận hành hạ tầng","en":"Infrastructure","slugs":["awesome-compose","awesome-docker","awesome-kubernetes","kubernetes-the-hard-way","awesome-tf","awesome-aws","awesome-selfhosted"]},{"vi":"Linux và terminal","en":"Linux and terminal","slugs":["tldr","the-art-of-command-line","awesome-shell","the-book-of-secret-knowledge","linux-insides"]},{"vi":"Lộ trình kỹ sư","en":"Engineering foundations","slugs":["developer-roadmap","computer-science","free-programming-books","coding-interview-university","project-based-learning","tech-interview-handbook","front-end-interview-handbook"]},{"vi":"Kiểm thử và review","en":"Testing and reviews","slugs":["spec-kit","eng-practices","javascript-testing-best-practices","howtheytest","guide","styleguide"]},{"vi":"Thiết kế mã nguồn","en":"Code design","slugs":["clean-code-javascript","clean-code-typescript","design-patterns-for-humans","java-design-patterns","python-patterns","bulletproof-react"]},{"vi":"Nền tảng JavaScript","en":"JavaScript fundamentals","slugs":["javascript","javascript-questions","you-dont-know-js","33-js-concepts","javascript-algorithms"]},{"vi":"Python và thuật toán","en":"Python and algorithms","slugs":["python","wtfpython","awesome-python","craftinginterpreters"]},{"vi":"Go và Rust","en":"Go and Rust","slugs":["project-layout","go-patterns","awesome-go","rustlings","awesome-rust"]},{"vi":"Đánh giá AI","en":"AI evaluation","slugs":["prompt-engineering-guide","rag-techniques","openai-cookbook","generative-ai-for-beginners","llm-course"]},{"vi":"Dữ liệu và mô hình","en":"Data and models","slugs":["ml-for-beginners","llms-from-scratch","made-with-ml","papers-we-love"]},{"vi":"Tích hợp AI","en":"AI integration","slugs":["ui-ux-pro-max-skill","ai-agents-for-beginners","awesome-llm-apps","claude-cookbooks","awesome-mcp-servers"]},{"vi":"Bảo vệ ứng dụng","en":"Application security","slugs":["api-security","api-security-checklist","cheatsheetseries","wstg","awesome-security"]},{"vi":"Quyết định kỹ thuật","en":"Engineering decisions","slugs":["every-programmer-should-know","professional-programming","awesome-cto","awesome-software-architecture"]}],"labs":[{"id":"cache","vi":"Cache 1 giờ, khóa link trong 10 giây?","en":"Cached for an hour. Revoked in 10 seconds?"},{"id":"connection-pool","vi":"100 request cần bao nhiêu kết nối?","en":"How many connections for 100 requests?"},{"id":"retry","vi":"Retry 2 lần có kịp trong 2 giây?","en":"Can two retries fit in two seconds?"},{"id":"stampede","vi":"10.000 lượt cùng trượt cache","en":"10,000 simultaneous cache misses"},{"id":"index-scan","vi":"Khi nào đọc index tốn hơn quét bảng?","en":"When does an index cost more than a scan?"},{"id":"replica-lag","vi":"Vừa ghi xong đã đọc thấy dữ liệu cũ","en":"A stale read after a write"},{"id":"rate-limit","vi":"Giới hạn tốc độ mà vẫn đủ chỗ cho khách","en":"Rate limits without blocking regular users"},{"id":"queue","vi":"Hàng đợi có dọn kịp trong một phút?","en":"Can the queue drain in one minute?"},{"id":"load-balancer","vi":"Mất một máy, còn đủ tải không?","en":"Can you lose one server?"},{"id":"idempotency","vi":"Một đơn hàng, hai lần bấm thanh toán","en":"One order, two payment attempts"}],"titles":{"system-design-primer":{"vi":"Thêm Redis vào sơ đồ thì dễ. Bỏ nó đi thì sao?","en":"Adding Redis to a diagram is easy — what breaks when you remove it?"},"ui-ux-pro-max-skill":{"vi":"AI dựng giao diện đẹp, sao gặp tên sản phẩm dài là vỡ?","en":"Why AI-generated UI looks great on a laptop and breaks on real data"},"system-design-101":{"vi":"Đơn đã thanh toán, màn hình vẫn quay","en":"Visual mental models when payment succeeds but the UI keeps spinning"},"tech-interview-handbook":{"vi":"Kể chuyện dự án sao cho rõ phần mình làm?","en":"Turning raw project history into crisp engineering narratives"},"build-your-own-x":{"vi":"Tắt chương trình rồi mở lại, dữ liệu còn không?","en":"Stop treating databases and runtimes like opaque black boxes"},"prompt-engineering-guide":{"vi":"Demo AI chạy đẹp, khách viết khác một chút là sai","en":"Moving from lucky prompts to repeatable model behavior"},"papers-we-love":{"vi":"AI bảo nhanh gấp 10 lần. Nhanh hơn cái gì?","en":"Reading the foundational papers behind modern distributed systems"},"nodebestpractices":{"vi":"Vì sao cứ deploy là có vài đơn hàng báo lỗi?","en":"Production Node.js habits that matter during deploys and spikes"},"computer-science":{"vi":"Học lại Computer Science khi chỉ còn vài giờ mỗi tuần","en":"Filling foundational gaps without restarting a four-year degree"},"devops-exercises":{"vi":"Dashboard xanh, sao khách vẫn kêu chậm?","en":"Scenario drills for Linux, Kubernetes, cloud, and observability"},"spec-kit":{"vi":"AI viết xong tính năng trước khi cả nhóm thống nhất có cần nó","en":"Writing crisp specifications before asking an AI agent to code"},"developer-roadmap":{"vi":"Lưu 10 lộ trình học rồi vẫn không biết tuần này mở tab nào?","en":"Using roadmaps as a compass instead of a guilt checklist"},"system-design":{"vi":"Vẽ Microservices rất đẹp, nhưng hỏi IP với Transport lại ngập ngừng","en":"Connecting networking fundamentals directly to distributed design"},"awesome-scalability":{"vi":"Hệ thống chịu tải tốt không bắt đầu từ thêm server","en":"Learning architecture from how real high-traffic companies evolved"},"post-mortems":{"vi":"Đọc lỗi Production thật của hãng lớn rẻ hơn tự trả học phí","en":"Studying real outages instead of invented textbook failures"},"eng-practices":{"vi":"PR chờ 3 ngày không ai dám bấm Approve vì sao?","en":"Code review standards focused on clarity, velocity, and respect"},"api-security":{"vi":"Đã xác thực JWT rồi, sao khách A vẫn xem được đơn của khách B?","en":"The official catalog of how real-world APIs actually get breached"},"cheatsheetseries":{"vi":"Đừng đọc sách bảo mật 600 trang ngay trước giờ deploy","en":"Concise, copy-safe security baselines for everyday engineering"},"api-guidelines":{"vi":"Vì sao 3 endpoint trong cùng dự án lại trả lỗi theo 3 kiểu khác nhau?","en":"Keeping REST APIs predictable as teams and versions multiply"},"kubernetes-the-hard-way":{"vi":"Gõ kubectl apply thì quen, nhưng cluster hỏng lại không biết lần từ đâu?","en":"Understanding Kubernetes by wiring every control-plane piece yourself"},"microservices-demo":{"vi":"Đừng tự nghĩ kiến trúc Microservices từ trang giấy trắng — mở dự án mẫu 10 service này xem","en":"A realistic multi-language microservices sandbox you can inspect"},"bustub":{"vi":"Muốn hiểu DB quản lý trang đĩa và Buffer Pool ra sao? Soi mã nguồn giáo dục của CMU","en":"Learning database internals by implementing buffer pools and B+Trees"},"talent-plan":{"vi":"Từ Database đơn máy bước sang Database phân tán khó ở đâu?","en":"Hands-on labs bridging single-node storage to distributed databases"},"the-art-of-command-line":{"vi":"Server vừa tăng tải, mất 10 phút tìm lệnh đọc log là đã quá muộn","en":"Sharp shell fluency for incident response over SSH"},"the-book-of-secret-knowledge":{"vi":"Khi cần một công cụ CLI kiểm tra mạng hay SSL, bạn lại mất 20 phút lùng blog?","en":"A compact field manual of tools and CLI checks for sysadmins"},"every-programmer-should-know":{"vi":"Những giả định tưởng hiển nhiên lại là nguồn gốc của bug kỳ quái nhất","en":"Essential reality checks on time, latency, strings, and distributed truth"},"professional-programming":{"vi":"Từ dev làm chạy tính năng lên kỹ sư biết cân nhắc trade-off","en":"Distilled engineering judgment beyond framework syntax"},"clean-code-javascript":{"vi":"Hàm 1 tham số boolean true/false — 3 tháng sau không ai nhớ nó làm gì","en":"Practical readability rules adapted for real JavaScript codebases"},"javascript-questions":{"vi":"Code JavaScript nhìn rõ mồn một nhưng kết quả vẫn ngược trực giác","en":"Exposing subtle JS event-loop, closure, and coercion blind spots"},"java-design-patterns":{"vi":"Học Design Pattern mà chỉ nhớ sơ đồ UML thì vào dự án vẫn không biết dùng chỗ nào","en":"Concrete implementations of classic and distributed patterns"},"python-patterns":{"vi":"Dùng Python đừng bê nguyên cách viết Java sang — soi luôn cả mục Anti-Patterns","en":"Idiomatic Python patterns paired with honest anti-patterns"},"javascript-algorithms":{"vi":"Học thuật toán mà không nắm bảng độ phức tạp Big O thì dễ chọn sai cấu trúc dữ liệu","en":"Building Big-O and data-structure intuition with readable JS examples"},"python":{"vi":"Muốn xem một thuật toán chạy thật bằng Python gọn gàng? Tra thẳng thư viện này","en":"Reference algorithm implementations written for readability"},"coding-interview-university":{"vi":"Học từ trái ngành lên Software Engineer: vướng nhất không phải thiếu tài liệu","en":"A disciplined multi-month CS study blueprint from first principles"},"project-based-learning":{"vi":"Thoát cảnh \"xem tutorial thì hiểu, mở màn hình trống lại bí\"","en":"Escaping tutorial hell by shipping one complete vertical slice"},"public-apis":{"vi":"Muốn luyện tích hợp API, retry, timeout thật mà ngại tự dựng backend giả?","en":"Real external APIs for prototyping webhooks, auth, and rate limits"},"free-programming-books":{"vi":"Đừng tải 50 cuốn sách PDF về để ngắm — mở đúng 1 danh mục có chọn lọc này","en":"The most trusted index of free, legal engineering books and references"},"ai-agents-for-beginners":{"vi":"Xây AI Agent đừng chỉ nhồi prompt — xem 18 bài học tách bạch từ Tool Use đến Production","en":"Engineering reliable AI agents beyond happy-path chat demos"},"rag-techniques":{"vi":"Hệ thống RAG trả lời sai: đừng vội đổ lỗi cho model trước khi kiểm tra bước truy xuất","en":"Systematic RAG patterns paired with evaluation discipline"},"llms-from-scratch":{"vi":"Gọi API model hàng ngày nhưng muốn hiểu Transformer thật sự làm gì bên dưới?","en":"Demystifying transformers by implementing an LLM step by step"},"llm-course":{"vi":"Làm sản phẩm AI: bạn cần đi hướng LLM Scientist hay LLM Engineer?","en":"An end-to-end map from ML foundations to practical LLM engineering"},"awesome-system-design-resources":{"vi":"Học System Design lan man thì mở đúng 1 mục Tradeoffs trước","en":"Start system design with trade-offs before memorizing box diagrams"},"awesome-distributed-systems":{"vi":"Muốn hiểu Distributed Systems gốc, đừng bỏ mục Papers & Consensus","en":"Bridging theory papers to real distributed consensus and replication"},"awesome-sre":{"vi":"Hệ thống sập lúc 2 giờ sáng: SRE chuẩn bị từ trước bằng gì?","en":"Practical SRE reading list covering SLOs, alerting, and incident ops"},"modular-monolith-with-ddd":{"vi":"Đừng tách Microservices vội — xem thử Modular Monolith code thật","en":"A real-world blueprint proving you do not need microservices on day one"},"realworld":{"vi":"Cùng 1 spec Medium.com clone, soi xem 20 stack code khác nhau ra sao","en":"Comparing identical production specs across stacks side by side"},"awesome-microservices":{"vi":"Tra nhanh bản đồ công cụ Microservices trước khi tự viết lại bánh xe","en":"Navigating the operational reality behind microservice architectures"},"guide":{"vi":"Code review toàn tranh luận sở thích? Xem cách Uber chốt luật Go","en":"Battle-tested Go conventions shaped by large-scale production services"},"project-layout":{"vi":"Dựng repo Go mới: Khi nào thật sự cần /cmd, /internal, /pkg?","en":"Understanding Go repository boundaries without over-engineering"},"fastapi-best-practices":{"vi":"Viết FastAPI chạy nhanh dev, lên tải thật hay dính bẫy Async!","en":"Hard-won FastAPI patterns for async I/O, structure, and migrations"},"bulletproof-react":{"vi":"App React phình to thành rừng file? Soi cách chia theo feature","en":"Feature-first React architecture that scales beyond small demos"},"clean-code-typescript":{"vi":"Dùng TypeScript rồi nhưng code vẫn khó đọc? Rà lại từ đặt tên biến","en":"Pragmatic TypeScript habits that keep types honest and code clear"},"wtfpython":{"vi":"Học cơ chế ngầm của Python qua những đoạn code tưởng như bị lỗi","en":"Turning weird Python quirks into sharp language-internals intuition"},"awesome-postgres":{"vi":"Dùng PostgreSQL mỗi ngày: Bản đồ công cụ HA, Backup & Monitor đáng lưu","en":"A curated map of PostgreSQL extensions, HA, backups, and tuning"},"awesome-db-tools":{"vi":"Làm việc với DB nhanh hơn gấp đôi nhờ chọn đúng GUI, CLI & Schema tool","en":"Practical CLI, schema diff, migration, and diagnostics tools for DBAs"},"awesome-mysql":{"vi":"Vận hành MySQL Production? Lưu ngay bản đồ Analysis, Backup & Binlog","en":"Production-grade MySQL references from an engineer who scaled it"},"craftinginterpreters":{"vi":"Viết 1 ngôn ngữ lập trình nhỏ từ đầu để hiểu sâu mọi thứ mình dùng","en":"Demystifying parsers, bytecode VMs, and garbage collection end to end"},"linux-insides":{"vi":"Hết sợ kernel Linux: Đọc từng bước từ Booting, Cgroups tới SysCall","en":"Seeing what the Linux kernel actually does beneath your containers"},"awesome-docker":{"vi":"Image Docker nặng 1.8 GB build mất 10 phút? Soi mục Dockerfile & Linter","en":"Building smaller, safer, faster-booting container images"},"awesome-kubernetes":{"vi":"Học Kubernetes không bị ngợp YAML nhờ đi đúng Roadmap & Starting Point","en":"Structured Kubernetes ecosystem map without getting lost in CNCF"},"awesome-sysadmin":{"vi":"Sổ tay tra nhanh công cụ mã nguồn mở cho dân SysAdmin & DevOps","en":"Battle-tested open-source infrastructure for self-reliant teams"},"awesome-selfhosted":{"vi":"Hơn 350k sao: Kho dịch vụ tự host thay thế SaaS cho team & cá nhân","en":"Evaluating mature open-source alternatives to pricey SaaS stacks"},"test-your-sysadmin-skills":{"vi":"Tự kiểm tra tay nghề Linux & hệ thống qua 4 cấp độ Q/A thực chiến","en":"Progressive Linux and networking troubleshooting drills"},"what-happens-when":{"vi":"Gõ URL rồi bấm Enter: Đọc lại bản bóc tách từng mili giây kinh điển","en":"The classic deep dive into every layer behind pressing Enter on a URL"},"awesome-security":{"vi":"Danh bạ tài nguyên Bảo mật từ Network, Logging tới SIEM để tra nhanh","en":"A structured map of network defense, monitoring, and app hardening"},"javascript-testing-best-practices":{"vi":"100% test xanh nhưng release vẫn sập? Đọc lại quy tắc Lean Testing","en":"Writing tests that catch real regressions instead of testing mocks"},"design-patterns-for-humans":{"vi":"Hiểu Design Patterns bằng ngôn ngữ đời thường — đọc cả cảnh báo Be Careful","en":"Plain-English intuition for design patterns — plus when to skip them"},"generative-ai-for-beginners":{"vi":"Lộ trình 21 bài học GenAI miễn phí của Microsoft cho developer","en":"Structured fundamentals for shipping LLM-powered applications"},"made-with-ml":{"vi":"Từ notebook chạy thử lên ML Production: Cấu trúc chuẩn cả deploy & test","en":"Treating ML systems with real software engineering rigor"},"awesome-llm-apps":{"vi":"Hơn 100 template AI Agents, MCP & RAG mã nguồn mở để mổ xẻ nhanh","en":"Inspectable blueprints for real RAG pipelines, agents, and MCP apps"},"openai-cookbook":{"vi":"Học cách gọi LLM chuẩn Production từ chính kho recipe của OpenAI","en":"Battle-tested integration recipes for structured outputs and evals"},"awesome-cto":{"vi":"Lên Tech Lead / CTO mới thấm: code giỏi chỉ là một nửa câu chuyện","en":"High-signal leadership playbook when coding is only half the job"},"howtheysre":{"vi":"Đừng chỉ đọc định nghĩa SRE — xem các công ty lớn vận hành thật ra sao","en":"How mature engineering orgs actually run reliability and on-call"},"howtheytest":{"vi":"Soi cách các công ty phần mềm lớn tổ chức kiểm thử thực tế","en":"Real testing cultures across high-scale software companies"},"awesome-system-design":{"vi":"Danh sách System Design gọn sạch chia rõ từ cơ bản đến nâng cao","en":"Curated deep-dive articles spanning intro fundamentals to real scale"},"awesome-software-architecture":{"vi":"Học kiến trúc phần mềm không rối nhờ Catalog Tree rõ ràng","en":"Comparing architectural styles without framework hype"},"12factor":{"vi":"12-Factor App: bản tuyên ngôn cũ nhưng lỗi Production vẫn dính hoài","en":"Twelve timeless operational rules for cloud-native backend apps"},"styleguide":{"vi":"Muốn chốt chuẩn code cho C++, Python, C#, Go? Mở bản gốc của Google","en":"Reducing style debates with battle-tested multi-language conventions"},"javascript":{"vi":"148k sao JavaScript Style Guide: học 'vì sao' thay vì học thuộc máy móc","en":"Readable JavaScript conventions grounded in preventing subtle bugs"},"you-dont-know-js":{"vi":"Dùng JS 3 năm vẫn bất ngờ với Closure & Scope? Đọc lại bản gốc YDKJS","en":"Deep JavaScript mechanics for engineers tired of guessing quirks"},"33-js-concepts":{"vi":"Bảng kiểm 33 khái niệm JS để tự soi lỗ hổng trước phỏng vấn","en":"Compact mental-model index across the core pillars of JavaScript"},"rustlings":{"vi":"Học Rust mãi không qua được Borrow Checker? Làm bài tập nhỏ Rustlings","en":"Building ownership and borrowing instincts through tiny compiler drills"},"go-patterns":{"vi":"Design Pattern & Idioms viết theo đúng chất Go — đừng bê nguyên OOP Java sang","en":"Concise Go idioms for concurrency, stability, and synchronization"},"awesome-go":{"vi":"Tra thư viện Go uy tín trong 10 giây thay vì cài bừa package ít bảo trì","en":"High-trust directory for picking mature Go libraries wisely"},"awesome-python":{"vi":"Muốn làm việc X bằng Python, dùng thư viện nào chuẩn nhất?","en":"Navigating the massive Python ecosystem by real production role"},"awesome-rust":{"vi":"Bản đồ hệ sinh thái Rust: từ CLI, Database tới Embedded","en":"Tracking production-ready Rust crates across systems and backend"},"awesome-redis":{"vi":"Không chỉ GET/SET — soi các tool giám sát & Use Cases của Redis","en":"Operational Redis references focused on latency, memory, and safety"},"awesome-database-learning":{"vi":"Muốn hiểu Database từ trong ruột (Query Optimizer, Planner)? Mở repo PingCAP","en":"A university-grade roadmap into storage engines and SQL internals"},"awesome-aws":{"vi":"Tra nhanh tài nguyên AWS mà không bị chìm trong 200 dịch vụ na ná nhau","en":"Practical AWS architecture guides, security checks, and field notes"},"awesome-tf":{"vi":"Quản lý hạ tầng bằng code (Terraform & OpenTofu) gọn hơn từ 1 README","en":"Keeping Terraform state, modules, and drift under production control"},"awesome-compose":{"vi":"Cần dựng nhanh stack dev (FastAPI, ELK, Flask+Redis)? Xem mẫu chính chủ Docker","en":"Ready-to-run local multi-service stacks straight from Docker"},"tldr":{"vi":"Lười đọc trang man dài 500 dòng? Mở tldr xem ngay 5 ví dụ lệnh hay dùng nhất","en":"Practical, example-first man pages when you just need the right flags"},"awesome-shell":{"vi":"Nâng cấp trải nghiệm terminal gọn gàng, gõ nhanh gấp đôi mỗi ngày","en":"Curated CLI productivity tools that speed up log and repo workflows"},"opentelemetry-demo":{"vi":"Học OpenTelemetry bằng nguyên một shop Microservices chạy thật (Astronomy Shop)","en":"A live distributed-tracing playground with built-in failure injection"},"api-security-checklist":{"vi":"Checklist bảo mật API 1 trang trước khi mở endpoint mới ra Internet","en":"A pre-launch API security sweep covering auth, access, and output"},"wstg":{"vi":"Bộ cẩm nang kiểm thử bảo mật Web & API bài bản từ OWASP","en":"The standard web security testing handbook for systematic audits"},"front-end-interview-handbook":{"vi":"Ôn phỏng vấn Frontend gọn không lan man (đã cập nhật tới 2027)","en":"Structured mental models for browser rendering, JS, and UI architecture"},"system-design-interview":{"vi":"Kho tổng hợp blog kỹ thuật công ty & câu hỏi System Design kinh điển","en":"Company engineering case studies mapped directly to design topics"},"claude-cookbooks":{"vi":"Claude Cookbooks: notebook thực chiến từ Tool Use tới Eval & tối ưu chi phí","en":"Practical recipes for agentic evals, tool use, caching, and cost control"},"awesome-mcp-servers":{"vi":"Muốn nối AI Agent với công cụ thật? Tra bản đồ MCP Servers gần 100k sao","en":"Exploring the Model Context Protocol ecosystem safely"},"ml-for-beginners":{"vi":"Muốn hiểu Machine Learning cổ điển có lộ trình 12 tuần? Mở bộ Microsoft","en":"Approachable, intuition-first machine learning foundations"}}};
+      function renderLearning(){
+ const L=(vi,en)=>lang==="vi"?vi:en;
+ const {labs,paths,titles}=learning;
+ const read=key=>{
+   try{
+     const items=JSON.parse(localStorage.getItem("tc_"+key)||"[]");
+     return Array.isArray(items)?[...new Set(items.filter(s=>typeof s==="string"&&Object.hasOwn(titles,s)))]:[];
+   }catch{return []}
+ };
+ const a=(href,text)=>{
+   const node=document.createElement("a");node.href=href;node.textContent=text;return node;
+ };
+ const guide=s=>AWESOME_URL+"repo/"+s+"/"+lang+"/";
+ const saved=read("saved"),recent=read("recent"),done=new Set(read("done"));
+ const root=el("continue-study");
+ root.replaceChildren();
+ const last=recent[0];
+ const path=paths.find(p=>p.slugs.includes(last));
+ if(path){
+   const count=path.slugs.filter(s=>done.has(s)).length;
+   const i=path.slugs.indexOf(last);
+   const next=path.slugs.slice(i).concat(path.slugs.slice(0,i)).find(s=>!done.has(s));
+   const title=document.createElement("h2");title.className="section-h";
+   title.textContent=L("Học tiếp","Continue learning")+" · "+path[lang]+" · "+count+"/"+path.slugs.length;
+   const bar=document.createElement("progress");bar.max=path.slugs.length;bar.value=count;bar.setAttribute("aria-label",path[lang]);
+   root.append(title,bar,next?a(guide(next),titles[next][lang]+" →"):a(el("all-paths").href,L("Đã hoàn thành · Chọn lộ trình khác","Finished · Pick another path")));
+ }
+ if(saved.length){
+   const panel=document.createElement("details"),summary=document.createElement("summary");
+   summary.textContent=L("Bài đã lưu","Saved guides")+" · "+saved.length;
+   panel.append(summary,...saved.map(s=>a(guide(s),titles[s][lang])));
+   root.append(panel);
+ }
+ root.hidden=!root.childElementCount;
+ const finished=new Set();
+ try{const ids=JSON.parse(localStorage.getItem("tc_lab_done")||"[]");if(Array.isArray(ids))for(const l of labs)if(ids.includes(l.id))finished.add(l.id)}catch{}
+ const week=Math.floor((Date.now()-Date.UTC(2026,11,27,17))/604800000);
+ const featured=labs[((week%labs.length)+labs.length)%labs.length];
+ const list=[featured,...labs.filter(l=>l!==featured)];
+ const cards=list.map((l,i)=>{
+   const link=a("/playgrounds/"+l.id+"/"+lang+"/",l[lang]);
+   const badge=document.createElement("span");badge.textContent=finished.has(l.id)?"✓":String(labs.indexOf(l)+1).padStart(2,"0");
+   if(finished.has(l.id))link.setAttribute("aria-label",l[lang]+L(" · Đã hoàn thành"," · Completed"));
+   const arrow=document.createElement("b");arrow.setAttribute("aria-hidden","true");arrow.textContent="→";
+   link.prepend(badge);link.append(arrow);if(i===0)link.id="try-now";
+   return link;
+ });
+ el("weekly").textContent=L("Thử thách tuần này","This week’s challenge");
+ el("lab-pick").replaceChildren(cards[0]);
+ el("lab-list").replaceChildren(...cards.slice(1));
+ el("lab-more").textContent=L("Xem 9 thử thách khác","Explore 9 more challenges")+" · "+finished.size+"/10 "+L("đã đạt","completed");
+ el("lab-intro").textContent=L("Dành 5 phút thử điều chỉnh và chia sẻ kết quả.","Take five minutes to experiment and share your result.");
+ el("practice-list").querySelectorAll("a").forEach((link,i)=>{
+  link.href=link.href.replace(/README(?:\.en)?\.md/,"README"+(lang==="vi"?"":".en")+".md");
+  link.textContent=[L("Chạy 6 lab sự cố","Run 6 failure labs"),L("6 quyết định kiến trúc","6 engineering decisions"),L("6 câu phỏng vấn","6 interview scenarios")][i]+" ↗";
+ });
+}
+window.addEventListener("pageshow",renderLearning);
+window.addEventListener("storage",renderLearning);
+
       function render() {
         const t = UI[lang];
         document.documentElement.lang = lang;
@@ -1330,14 +1404,9 @@ document.addEventListener("auxclick", e => {
         form.elements.q.setAttribute("aria-label",isVi ? "Tìm trong 101 bài học" : "Search 101 lessons");
         form.querySelector("button").textContent = isVi ? "Tìm bài" : "Search";
         el("all-paths").textContent = isVi ? "18 lộ trình →" : "18 paths →";
-        const labTitles = isVi ? ["Khóa link trong 10 giây","Điều chỉnh connection pool","Tính thời gian retry"] : ["Revoke a link in 10 seconds","Tune a connection pool","Budget for retries"];
-        el("labs").querySelectorAll("a").forEach((a,i)=>{
-          a.href = "/playgrounds/" + ["cache","connection-pool","retry"][i] + "/" + lang + "/";
-          a.innerHTML = '<span>0'+(i+1)+'</span>'+labTitles[i]+'<b aria-hidden="true">→</b>';
-        });
         el("all-paths").href = AWESOME_URL + "topics/" + (isVi ? "vi/" : "");
         el("hero-cta-aw").textContent = isVi ? "101 repo miễn phí →" : "101 free guides →";
-        el("lab-intro").textContent = isVi ? "Chọn một thử thách 5 phút. Kéo thanh trượt để xem kết quả." : "Pick a 5-minute challenge. Drag a slider to see the result.";
+        renderLearning();
         el("hero-cta-aw").href = `${awUrl()}#directory-section`;
         el("hero-read").textContent = lang === "vi" ? "Bài chuyên sâu và sơ đồ · Đọc thử miễn phí" : "Articles and diagrams · Free preview (VI)";
         el("hero-watch").textContent = lang === "vi" ? "Học qua video · Xem giáo trình và học phí" : "Video courses · Syllabus and price (VI)";
@@ -1387,8 +1456,11 @@ document.addEventListener("auxclick", e => {
         if (el("feat-preview-lnk")) el("feat-preview-lnk").href = `${awUrl()}#directory-section`;
         el("rm-label").textContent = t.rmLabel;
         el("rm-1").textContent = t.rm1;
+        el("rm-1").href="/playgrounds/connection-pool/"+lang+"/";
         el("rm-2").textContent = t.rm2;
+        el("rm-2").href="/playgrounds/index-scan/"+lang+"/";
         el("rm-3").textContent = t.rm3;
+        el("rm-3").href="/playgrounds/load-balancer/"+lang+"/";
 
         el("pillar-links").innerHTML = PILLARS.map(p =>
           `<a class="topic-pill" href="${esc(awUrl("cat=" + p.id) + "#directory-section")}"><span class="pdot" style="background:${p.color}"></span>${esc(lang === "vi" ? p.vi : p.en)}</a>`

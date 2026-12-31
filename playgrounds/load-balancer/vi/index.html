@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+  <meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script data-techcraft="gtm">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TWMX5Q8W');
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Mất một máy, còn đủ tải không?", "description": "Tìm số máy ít nhất để vẫn phục vụ 900 lượt mỗi giây khi một máy dừng.", "inLanguage": "vi", "learningResourceType": "simulation", "url": "https://techcraft-official.github.io/playgrounds/load-balancer/vi/", "image": "https://techcraft-official.github.io/awesome-engineering/assets/social/lab-load-balancer-vi.jpg", "publisher": {"@type": "Organization", "name": "TechCraft", "url": "https://techcraft-official.github.io/"}}</script>
+  <title>Mất một máy, còn đủ tải không? · TechCraft</title>
+  <meta name="description" content="Tìm số máy ít nhất để vẫn phục vụ 900 lượt mỗi giây khi một máy dừng.">
+  <link rel="canonical" href="https://techcraft-official.github.io/playgrounds/load-balancer/vi/">
+  <link rel="alternate" hreflang="vi" href="https://techcraft-official.github.io/playgrounds/load-balancer/vi/">
+  <link rel="alternate" hreflang="en" href="https://techcraft-official.github.io/playgrounds/load-balancer/en/">
+  <meta property="og:title" content="Mất một máy, còn đủ tải không?">
+  <meta property="og:description" content="Tìm số máy ít nhất để vẫn phục vụ 900 lượt mỗi giây khi một máy dừng.">
+  <meta property="og:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/lab-load-balancer-vi.jpg">
+  <meta property="og:url" content="https://techcraft-official.github.io/playgrounds/load-balancer/vi/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechCraft">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image:alt" content="Mất một máy, còn đủ tải không? · TechCraft">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:title" content="Vẽ Microservices rất đẹp, nhưng hỏi IP với Transport lại ngập ngừng | TechCraft">
+  <meta name="twitter:description" content="Tìm số máy ít nhất để vẫn phục vụ 900 lượt mỗi giây khi một máy dừng.">
+  <meta name="twitter:image" content="https://techcraft-official.github.io/awesome-engineering/assets/social/lab-load-balancer-vi.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/awesome-engineering/assets/techcraft-logo.png">
+  <script>(function(){try{var t=localStorage.getItem("tc_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
+  <link rel="stylesheet" href="/awesome-engineering/assets/guide.css?v=73169a0bb33c">
+</head><body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <header class="gh-header">
+    <div class="gh-header-inner">
+      <div class="gh-crumb">
+        <a href="https://techcraft-official.github.io/" id="brand-home" class="gh-brand-link">
+          <img class="gh-logo" src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft" />
+          <span>techcraft-official</span>
+        </a>
+        <span class="label-pill" id="hub-pill">Engineering Hub</span>
+      </div>
+      <div class="gh-header-right">
+        <button type="button" class="gh-theme-btn" id="btn-theme" aria-label="Toggle theme" title="Toggle theme"></button>
+        <div class="seg-control" role="group" aria-label="Language switch">
+          <button type="button" id="btn-en" class="active">EN</button>
+          <button type="button" id="btn-vi">VI</button>
+        </div>
+        <a class="gh-star-btn" href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer" id="btn-star" aria-label="Star awesome-engineering on GitHub">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
+          <span id="star-label">Star on GitHub ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gh-tabs" aria-label="TechCraft navigation">
+    <div class="gh-tabs-inner" role="tablist">
+      <a class="gh-tab" id="tab-overview" href="https://techcraft-official.github.io/">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z"></path></svg>
+        <span id="tab-overview-lbl">Overview</span>
+      </a>
+      <button type="button" class="gh-tab active" id="tab-dir" role="tab" aria-selected="true" aria-controls="directory-section">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
+        <span id="tab-dir-lbl">Directory</span>
+        <span class="counter">101</span>
+      </button>
+      <button type="button" class="gh-tab" id="tab-pillars" role="tab" aria-selected="false" aria-controls="pillars-view">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5Zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5Zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5Zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5Z"></path></svg>
+        <span id="tab-pil-lbl">Pillars</span>
+        <span class="counter">8</span>
+      </button>
+      <a class="gh-tab gh-tab-org" href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        <span id="tab-org-lbl">GitHub Org ↗</span>
+      </a>
+      <a class="gh-tab gh-tab-di" href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+        <span id="tab-di-lbl">Dev Insider ↗</span>
+      </a>
+      <a class="gh-tab gh-tab-ud" id="tab-udemy" href="https://techcraft-official.github.io/#udemy">
+        <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
+        <span id="tab-udemy-lbl">Udemy Courses</span>
+        <span class="counter">3</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- DIRECTORY + PILLARS VIEW (Unified 1280px 2-col layout) -->
+  <main id="directory-view" class="gh-page">
+    <div class="gh-main">
+      <div id="invalid-repo-banner" class="notice-banner" role="alert">
+        <span id="invalid-repo-text"></span>
+        <button type="button" class="notice-close" id="invalid-repo-close" aria-label="Dismiss">×</button>
+      </div>
+
+      <section id="spotlight" class="spotlight open"><div class="spot-body"><h1>Mất một máy, còn đủ tải không?</h1><p>Tìm số máy ít nhất để vẫn phục vụ 900 lượt mỗi giây khi một máy dừng.</p><p>Bật JavaScript để thử.</p><a href="https://techcraft-official.github.io/awesome-engineering/repo/system-design/vi/">Xem bài nền</a></div></section>
+
+      <section id="intro-box" style="display:none" class="intro-box">
+        <div class="intro-head">
+          <span>
+            <svg class="ico ico-sm" viewBox="0 0 16 16" style="margin-right:5px;color:var(--fg-muted);"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"></path></svg>
+            awesome-engineering/README.md
+          </span>
+          <span class="meta" id="p4">Updated 2026-12-28</span>
+        </div>
+        <div class="intro-body">
+          <h1 id="hero-title">101 repositories for production engineers</h1>
+          <p id="hero-desc">Find original sources and tackle 101 production scenarios across 18 learning paths.</p>
+          <ul class="intro-bullets">
+            <li id="p1">Curated, not dumped</li>
+            <li id="p2">Exact &ldquo;Start Here&rdquo; path</li>
+            <li id="p3">Production trade-offs &gt; hype</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="directory-section">
+        <div class="repo-box-header">
+          <div class="toolbar-row">
+            <div class="toolbar-search-wrap" title="Press / to search">
+              <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg>
+              <input id="search" maxlength="120" class="toolbar-search" type="search" placeholder="Search repos, Redis…" autocomplete="off" aria-label="Search repositories" />
+              <span class="kbd-slash">/</span>
+            </div>
+            <button type="button" id="filters-toggle" class="btn" aria-expanded="false" aria-controls="level-filter sort-by view-list view-cards">Filters</button>
+            <select id="level-filter" class="gh-select" aria-label="Filter by level">
+              <option value="all">Level: All</option>
+              <option value="Foundation">Foundation</option>
+              <option value="Mid -> Senior">Mid → Senior</option>
+              <option value="Production / Deep Dive">Production / Deep Dive</option>
+            </select>
+            <select id="sort-by" class="gh-select" aria-label="Sort repositories">
+              <option value="curated">Sort: Curated</option>
+              <option value="stars">Sort: Most stars</option>
+              <option value="alpha">Sort: Name A–Z</option>
+            </select>
+            <div class="seg-control" role="group" aria-label="View mode">
+              <button type="button" id="view-list" class="active" title="List view">List</button>
+              <button type="button" id="view-cards" title="Pinned cards view">Cards</button>
+            </div>
+          </div>
+          <div id="chips" class="chips"></div>
+          <div id="shelf"></div>
+          <div class="query-tips" id="query-tips"></div>
+          <div class="toolbar-meta">
+            <div class="toolbar-meta-left">
+              <span id="result-count"></span>
+              <button type="button" id="btn-clear-filters" class="btn-clear-filter">Clear filters ×</button>
+            </div>
+            <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="propose-link">Propose a repo →</a>
+          </div>
+        </div>
+        <div id="repo-container" class="repo-list-wrap"></div>
+      </section>
+
+      <!-- PILLARS TAB VIEW (?tab=pillars) -->
+      <section id="pillars-view" class="pillars-view" role="tabpanel" aria-labelledby="tab-pillars" aria-live="polite"></section>
+    </div>
+
+    <aside class="gh-sidebar" aria-label="Repository sidebar">
+      <div class="sb-section">
+        <h2 class="sb-title" id="sb-about-h">About</h2>
+        <p class="sb-desc" id="sb-about-d">A production-first curated directory of 101 high-signal GitHub repositories for Backend, System Design, Database Internals, SRE, DevOps &amp; AI Engineers.</p>
+        <div class="sb-link-row">
+          <svg class="ico ico-sm" viewBox="0 0 16 16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg>
+          <strong><a href="https://github.com/techcraft-official/awesome-engineering" target="_blank" rel="noopener noreferrer">github.com/techcraft-official/awesome-engineering</a></strong>
+        </div>
+        <div class="topic-pills" id="sb-topics">
+          <button type="button" class="topic-pill" data-q="system design">system-design</button>
+          <button type="button" class="topic-pill" data-q="postgres">postgresql</button>
+          <button type="button" class="topic-pill" data-q="kubernetes">kubernetes</button>
+          <button type="button" class="topic-pill" data-q="sre">sre</button>
+          <button type="button" class="topic-pill" data-q="redis">redis</button>
+          <button type="button" class="topic-pill" data-q="rag">rag</button>
+          <button type="button" class="topic-pill" data-q="security">security</button>
+        </div>
+        <div class="sb-meta-inline">
+          <a href="https://github.com/techcraft-official/awesome-engineering#readme" target="_blank" rel="noopener noreferrer" id="sb-readme-lnk">Readme</a>
+          <span>·</span>
+          <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" id="sb-license-lnk">MIT license</a>
+          <span>·</span>
+          <a href="https://github.com/techcraft-official/awesome-engineering/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" id="sb-contrib-lnk">Contributing</a>
+        </div>
+      </div>
+
+      <div class="sb-section sb-products">
+        <div class="sb-cta-box">
+          <h2 class="sb-title" id="sb-eco-h">Deep-Dive Ecosystem</h2>
+          <a class="btn btn-insider-solid" id="sb-di-cta" href="https://dub.sh/cta-insider" target="_blank" rel="noopener noreferrer">Preview Dev Insider (P01–P05) ↗</a>
+          <div class="sb-ud-head"><span id="sb-ud-h">Udemy Courses</span><span class="label-pill label-pill-offer" id="sb-ud-offer">3 courses</span></div>
+          <div class="sb-ud-list" id="sb-ud-links"></div>
+          <a class="btn btn-sm" id="sb-open-about" href="https://techcraft-official.github.io/#channels" style="width:100%;">TechCraft · 8 Official Channels →</a>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <h2 class="sb-title" id="sb-pillars-h">Pillars</h2>
+        <div id="lang-bar" class="lang-bar" aria-label="Pillar distribution"></div>
+        <div id="lang-legend" class="lang-legend"></div>
+      </div>
+
+      <div class="sb-section">
+        <h2 class="sb-title" id="sb-repos-h">TechCraft Core Repos</h2>
+        <ul class="sb-repo-list" id="sb-core-repos"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="gh-footer">
+    <div class="gh-footer-left">
+      <img src="/awesome-engineering/assets/techcraft-logo.png" alt="TechCraft" />
+      <span>© 2026 TechCraft · Engineering Education Platform · Truth &gt; Virality</span>
+    </div>
+    <div class="gh-footer-links">
+      <a href="https://techcraft-official.github.io/" id="ft-overview">Overview</a>
+      <a href="https://techcraft-official.github.io/awesome-engineering/" id="ft-dir">Directory</a>
+      <a href="https://techcraft-official.github.io/awesome-engineering/?tab=pillars" id="ft-pillars">Pillars</a>
+      <a href="https://github.com/techcraft-official" target="_blank" rel="noopener noreferrer">GitHub Org</a>
+      <a href="https://www.youtube.com/@TechCraftOfficial?source=github" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.facebook.com/techcraft.official?source=github" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.patreon.com/cw/techcraft_official/membership" target="_blank" rel="noopener noreferrer">Dev Insider ↗</a>
+      <a href="https://techcraft-official.github.io/#udemy" id="ft-udemy">Udemy Courses</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status">Copied link!</div>
+
+
+  <script src="/awesome-engineering/assets/directory.js?v=73169a0bb33c"></script>
+  <script src="/awesome-engineering/assets/guide.js?v=73169a0bb33c"></script>
+</body></html>
