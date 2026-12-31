@@ -4,6 +4,12 @@ This repository powers the root GitHub Pages site for **TechCraft** at **[https:
 
 [Cách chọn tài liệu và 7 mẫu miễn phí](https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW.md) · [Review method and 7 free templates](https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW.en.md)
 
+## Engineering Playgrounds
+
+[Thử 10 bài tương tác](https://techcraft-official.github.io/vi/?utm_source=github#labs) · [Explore 10 interactive challenges](https://techcraft-official.github.io/en/?utm_source=github#labs)
+
+Can a retry charge a customer twice? [Try the payment simulation](https://techcraft-official.github.io/playgrounds/idempotency/en/?utm_source=github) · [Thử mô phỏng thanh toán](https://techcraft-official.github.io/playgrounds/idempotency/vi/?utm_source=github)
+
 ## What lives here
 
 - **Curated Directory Sub-App:** [`awesome-engineering`](https://techcraft-official.github.io/awesome-engineering/) — 101 high-signal GitHub repositories organized across 8 engineering pillars with "Start Here" paths and production thought experiments.
@@ -23,7 +29,17 @@ This repository powers the root GitHub Pages site for **TechCraft** at **[https:
 python scripts/build_hub.py
 ```
 
-Generates `index.html` and `404.html` at the repository root with zero external runtime dependencies.
+The Hub build reads `scripts/learning.json` and produces the English and Vietnamese home pages, error page and sitemaps.
+
+For a coordinated release, start in the directory containing the three checkouts. The directory build exports the playgrounds and updates the challenge counts in the linked READMEs. Regenerate lab cards when the order or total changes, then run both checks.
+
+```bash
+python awesome-engineering/scripts/build_directory.py --hub techcraft-official.github.io --profile .github/profile
+python techcraft-official.github.io/scripts/build_hub.py
+node awesome-engineering/scripts/render_cards.cjs --labs
+python awesome-engineering/scripts/check_guides.py
+python awesome-engineering/scripts/check_locales.py --hub techcraft-official.github.io --profile .github/profile
+```
 
 ## License
 

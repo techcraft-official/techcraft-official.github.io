@@ -269,7 +269,7 @@
     },
     "ui-ux-pro-max-skill": {
       "vi": "AI dựng giao diện đẹp, sao gặp tên sản phẩm dài là vỡ?",
-      "en": "Why AI-generated UI looks great on a laptop and breaks on real data"
+      "en": "Why does one long product name break an AI-built checkout?"
     },
     "system-design-101": {
       "vi": "Đơn đã thanh toán, màn hình vẫn quay",
@@ -277,7 +277,7 @@
     },
     "tech-interview-handbook": {
       "vi": "Kể chuyện dự án sao cho rõ phần mình làm?",
-      "en": "Turning raw project history into crisp engineering narratives"
+      "en": "Your team cut API latency in half. What did you do?"
     },
     "build-your-own-x": {
       "vi": "Tắt chương trình rồi mở lại, dữ liệu còn không?",
@@ -285,11 +285,11 @@
     },
     "prompt-engineering-guide": {
       "vi": "Demo AI chạy đẹp, khách viết khác một chút là sai",
-      "en": "Moving from lucky prompts to repeatable model behavior"
+      "en": "The AI demo worked. Why did a reworded request break it?"
     },
     "papers-we-love": {
       "vi": "AI bảo nhanh gấp 10 lần. Nhanh hơn cái gì?",
-      "en": "Reading the foundational papers behind modern distributed systems"
+      "en": "AI says it’s 10× faster. Faster than what?"
     },
     "nodebestpractices": {
       "vi": "Vì sao cứ deploy là có vài đơn hàng báo lỗi?",
@@ -297,7 +297,7 @@
     },
     "computer-science": {
       "vi": "Học lại Computer Science khi chỉ còn vài giờ mỗi tuần",
-      "en": "Filling foundational gaps without restarting a four-year degree"
+      "en": "How do you study computer science with just a few hours a week?"
     },
     "devops-exercises": {
       "vi": "Dashboard xanh, sao khách vẫn kêu chậm?",
@@ -305,7 +305,7 @@
     },
     "spec-kit": {
       "vi": "AI viết xong tính năng trước khi cả nhóm thống nhất có cần nó",
-      "en": "Writing crisp specifications before asking an AI agent to code"
+      "en": "AI built the feature before your team agreed it was needed"
     },
     "developer-roadmap": {
       "vi": "Lưu 10 lộ trình học rồi vẫn không biết tuần này mở tab nào?",

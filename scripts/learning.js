@@ -48,7 +48,8 @@ function renderLearning(){
  el("weekly").textContent=L("Thử thách tuần này","This week’s challenge");
  el("lab-pick").replaceChildren(cards[0]);
  el("lab-list").replaceChildren(...cards.slice(1));
- el("lab-more").textContent=L("Xem 9 thử thách khác","Explore 9 more challenges")+" · "+finished.size+"/10 "+L("đã đạt","completed");
+ const remaining=cards.length-1;
+ el("lab-more").textContent=L("Xem "+remaining+" thử thách khác","Explore "+remaining+" more challenge"+(remaining===1?"":"s"))+" · "+finished.size+"/"+cards.length+" "+L("đã đạt","completed");
  el("lab-intro").textContent=L("Dành 5 phút thử điều chỉnh và chia sẻ kết quả.","Take five minutes to experiment and share your result.");
  el("practice-list").querySelectorAll("a").forEach((link,i)=>{
   link.href=link.href.replace(/README(?:\.en)?\.md/,"README"+(lang==="vi"?"":".en")+".md");

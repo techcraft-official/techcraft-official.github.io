@@ -36,6 +36,8 @@ DI_HOME_URL = "https://www.patreon.com/cw/techcraft_official/membership"
 
 def build_index_html(locale: str = "") -> str:
     language = locale or "en"
+    if not LEARNING["labs"]:
+        raise ValueError("No playgrounds in learning.json")
     lab_links = [f'<a href="/playgrounds/{lab["id"]}/{language}/">{escape(lab[language])}</a>' for lab in LEARNING["labs"]]
     repo_readme = "README.md" if language=="vi" else "README.en.md"
     insider_json = json.dumps(INSIDER, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -792,7 +794,7 @@ def build_index_html(locale: str = "") -> str:
             <rect x="0" y="134" width="268" height="40" rx="7" fill="var(--udemy-hl-bg)" stroke="var(--attention-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
             <rect x="10" y="144" width="6" height="20" rx="3" fill="var(--attention-fg)"/>
             <text x="24" y="152" fill="var(--udemy-hl-fg)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">3. Udemy Video Courses</text>
-            <text x="24" y="166" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">4 courses · VI / EN</text>
+            <text x="24" y="166" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">4 in Vietnamese · Payment also in English</text>
           </svg>
         </div>
       </div>
@@ -823,8 +825,8 @@ def build_index_html(locale: str = "") -> str:
       <details class="learn-card learn-ud" id="udemy">
           <summary><strong>Udemy</strong><span id="hero-watch">4 video courses</span></summary>
           <div class="learn-content">
-          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · VI / EN</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">4 courses</span></h3>
-          <p id="ud-d">Open a course for its syllabus, current price and available previews on Udemy.</p>
+          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">4 courses</span></h3>
+          <p id="ud-d">All 4 courses are in Vietnamese. Payment System is also available in English. Choose a course to see its syllabus and price.</p>
           <div class="udemy-list" id="udemy-list"></div>
           </div>
         </details>
@@ -837,7 +839,7 @@ def build_index_html(locale: str = "") -> str:
       <p id="lab-intro"></p>
       <strong id="weekly">{"Thử thách tuần này" if language=="vi" else "This week’s challenge"}</strong>
       <div class="hub-lessons" id="lab-pick">{lab_links[0]}</div>
-      <details><summary id="lab-more">{"9 thử thách khác" if language=="vi" else "9 more challenges"}</summary>
+      <details><summary id="lab-more">{len(lab_links)-1} {"thử thách khác" if language=="vi" else "more challenge" if len(lab_links)==2 else "more challenges"}</summary>
         <div id="lab-list" class="hub-lessons">{"".join(lab_links[1:])}</div>
       </details>
       <div class="hub-lessons" id="practice-list">
@@ -1085,7 +1087,6 @@ def build_index_html(locale: str = "") -> str:
           heroP: "Search 101 practical exercises or choose a learning format below.",
           heroCtaAw: "Explore 101 free repository guides →",
           heroCtaDi: "Choose a series · Free previews ↓",
-          heroCtaUd: "Compare courses ↓",
           st1: "Curated GitHub Repos",
           st2: "Engineering Pillars",
           st3: "Core Open-Source Repos",
@@ -1101,10 +1102,10 @@ def build_index_html(locale: str = "") -> str:
           rm3: "Load balancing",
           learnH: "Deep-Dive Learning Ecosystem",
           udH: "Structured Video Courses",
-          udBadge: "Udemy · VI / EN",
+          udBadge: "Udemy · Vietnamese",
           udOfferBadge: "4 courses",
           udOfferTag: "View",
-          udD: "Open a course for its syllabus, current price and available previews on Udemy.",
+          udD: "All 4 courses are in Vietnamese. Payment System is also available in English. Choose a course to see its syllabus and price.",
           chH: "Official Channels — Follow TechCraft Everywhere",
           ftOverview: "Overview",
           ftDir: "Directory",
@@ -1126,7 +1127,6 @@ def build_index_html(locale: str = "") -> str:
           heroP: "Tìm trong 101 bài thực hành hoặc chọn cách học bên dưới.",
           heroCtaAw: "Khám phá 101 repo miễn phí →",
           heroCtaDi: "Chọn series đọc thử miễn phí ↓",
-          heroCtaUd: "Xem 3 chương trình học ↓",
           st1: "Repo GitHub tuyển chọn",
           st2: "Trụ cột kỹ thuật",
           st3: "Kho mã nguồn mở gốc",
@@ -1145,7 +1145,7 @@ def build_index_html(locale: str = "") -> str:
           udBadge: "Udemy · Tiếng Việt",
           udOfferBadge: "4 khóa học",
           udOfferTag: "Xem khóa",
-          udD: "Chọn khóa để xem giáo trình, học phí và bài học thử nếu có trên Udemy.",
+          udD: "Cả 4 khóa đều có bản tiếng Việt. Payment System có thêm bản tiếng Anh. Chọn khóa để xem giáo trình và học phí.",
           chH: "Hệ sinh thái 8 kênh chính thức của TechCraft",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
@@ -1308,8 +1308,8 @@ def build_index_html(locale: str = "") -> str:
         el("hero-cta-aw").href = `${{awUrl()}}#directory-section`;
         el("hero-watch").textContent = lang === "vi" ? "4 khóa học · Xem giáo trình và học phí" : "4 courses · Payment in English";
         const labels = lang === "vi"
-          ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "4 khóa học bằng tiếng Việt"]
-          : ["LEARN WITH TECHCRAFT", "1. Free GitHub resources", "6 guides · 101 curated repos", "2. Dev Insider on Patreon", "Diagrams · Labs · Free previews", "3. Udemy video courses", "4 courses · VI / EN"];
+          ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "4 khóa tiếng Việt · Payment có bản tiếng Anh"]
+          : ["LEARN WITH TECHCRAFT", "1. Free GitHub resources", "6 guides · 101 curated repos", "2. Dev Insider on Patreon", "Diagrams · Labs · Free previews", "3. Udemy video courses", "4 in Vietnamese · Payment also in English"];
         document.querySelectorAll(".hero-visual text").forEach((node,i) => node.textContent = labels[i]);
         el("st-1").textContent = t.st1;
         el("st-2").textContent = t.st2;
@@ -1507,9 +1507,10 @@ def build_404_html() -> str:
     .code {{ font-family: var(--mono); font-size: 40px; font-weight: 700; color: var(--fg-muted); line-height: 1; margin: 0 0 10px; }}
     h1 {{ margin: 0 0 8px; font-size: 20px; font-weight: 600; }}
     p {{ margin: 0 0 20px; font-size: 14px; color: var(--fg-muted); line-height: 1.5; }}
+    .head {{ overflow-wrap: anywhere; }}
     .actions {{ display: flex; flex-wrap: wrap; gap: 10px; }}
     .btn {{
-      display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 14px;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px;
       border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none;
       border: 1px solid var(--border-default); background: #21262d; color: var(--fg-default);
     }}
@@ -1526,13 +1527,33 @@ def build_404_html() -> str:
     </div>
     <div class="body">
       <p class="code">404</p>
-      <h1>This page doesn&apos;t exist</h1>
-      <p>The link may be outdated or mistyped. Return to the TechCraft Engineering Hub or explore the curated directory of 101 engineering repositories.</p>
+      <h1 data-vi="Không tìm thấy trang" data-en="Page not found">Page not found</h1>
+      <p data-vi="Liên kết có thể đã cũ. Bạn có thể tìm bài theo tên repo hoặc chủ đề." data-en="This link may be outdated. Search by repository name or topic.">This link may be outdated. Search by repository name or topic.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="{HUB_URL}">← Back to TechCraft Hub</a>
-        <a class="btn" href="{AWESOME_URL}">Awesome Engineering (101)</a>
-        <a class="btn" href="{GH_ORG_URL}">GitHub Org ↗</a>
+        <a class="btn btn-primary" href="{HUB_URL}en/" data-vi="Về TechCraft Hub" data-en="Back to TechCraft Hub">Back to TechCraft Hub</a>
+        <a class="btn" href="{AWESOME_URL}en/" data-vi="Mở danh bạ" data-en="Browse the directory">Browse the directory</a>
+        <a class="btn" href="{GH_ORG_URL}">GitHub ↗</a>
       </div>
+      <button type="button" class="btn" id="language" style="margin-top:16px;cursor:pointer">Tiếng Việt</button>
+      <script>
+        const toggle = document.getElementById('language');
+        const supported = lang => ['vi','en'].includes(lang);
+        const explicit = location.pathname.split('/').filter(Boolean).pop();
+        let lang = supported(explicit) ? explicit : new URLSearchParams(location.search).get('lang');
+        if (!supported(lang)) try {{ lang = localStorage.getItem('tc_lang'); }} catch {{}}
+        if (!supported(lang)) lang = navigator.language.startsWith('vi') ? 'vi' : 'en';
+        function render() {{
+          document.documentElement.lang = lang;
+          document.querySelectorAll('[data-vi]').forEach(node => {{
+            node.textContent = node.dataset[lang];
+            if (node.tagName === 'A') node.href = node.href.slice(0, -3) + lang + '/';
+          }});
+          document.title = document.querySelector('h1').textContent + ' · TechCraft';
+          toggle.textContent = lang === 'vi' ? 'English' : 'Tiếng Việt';
+        }}
+        toggle.onclick = () => {{ lang = lang === 'vi' ? 'en' : 'vi'; render(); }};
+        render();
+      </script>
     </div>
   </main>
 </body>
