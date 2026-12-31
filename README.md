@@ -2,6 +2,8 @@
 
 This repository powers the root GitHub Pages site for **TechCraft** at **[https://techcraft-official.github.io/](https://techcraft-official.github.io/)**.
 
+[Cách chọn tài liệu và 7 mẫu miễn phí](https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW.md) · [Review method and 7 free templates](https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW.en.md)
+
 ## What lives here
 
 - **Curated Directory Sub-App:** [`awesome-engineering`](https://techcraft-official.github.io/awesome-engineering/) — 101 high-signal GitHub repositories organized across 8 engineering pillars with "Start Here" paths and production thought experiments.

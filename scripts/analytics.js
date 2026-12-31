@@ -42,7 +42,7 @@ function report(name, repo, fields = {}) {
   window.gtag("event", name, {
     send_to: "G-8VWCJG1F0N",
     tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
-    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : repo ? "guide" : "directory",
+    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : location.pathname.includes("/topics/") ? "path" : repo ? "guide" : "directory",
     guide_lang: lang, ...context, ...fields
   });
 }
@@ -92,6 +92,27 @@ const emit = (event, fields = {}) => {
   if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
   if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
 };
+function offerFields(a, kind, browse) {
+  if (browse) return {click_target:"catalog", offer_kind:"catalog"};
+  if (kind === "udemy") {
+    const course = a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
+    return {click_target:course, offer_kind:"course", course_lang:course==="payment" && a.pathname.endsWith("-en") ? "en":"vi"};
+  }
+  const series = a.pathname.match(/^\/collection\/(\d+)\/?$/);
+  const post = a.pathname.match(/^\/posts\/(\d+)/);
+  if (post) return {click_target:"post_"+post[1],offer_kind:post[1]==="155821288" ? "free_sample":"article"};
+  if (series) return {click_target:"series_"+series[1],offer_kind:"collection"};
+  if (a.pathname.endsWith("/collections")) return {click_target:"collections",offer_kind:"catalog"};
+  return {click_target:"membership",offer_kind:"membership"};
+}
+function trackOfferView(a) {
+  const kind = product(a);
+  if (kind!=="dev_insider" && kind!=="udemy") return;
+  const browse = a.origin===location.origin && ["#udemy","#dev-insider"].includes(a.hash);
+  report("tc_offer_view",currentRepo(),{
+    offer_product:kind, cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
+  });
+}
 function trackClick(a) {
   const kind = product(a);
   if (!kind) return;
@@ -105,13 +126,7 @@ function trackClick(a) {
   if (kind === "reading_guide" || kind === "github_repo") {
     report("tc_" + kind + "_click",repo,fields);
   } else if (kind === "dev_insider" || kind === "udemy") {
-    const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
-    const post = a.hostname === "www.patreon.com" && a.pathname.match(/^[/]posts[/]([0-9]+)/);
-    fields.click_target = a.pathname.endsWith("/collections") ? "collections" : browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
-      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
-    if (kind === "udemy" && fields.click_target === "payment" && a.hostname === "dub.sh") {
-      fields.course_lang = a.pathname.endsWith("-en") ? "en" : "vi";
-    }
+    Object.assign(fields, offerFields(a, kind, browse));
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
   }
 }

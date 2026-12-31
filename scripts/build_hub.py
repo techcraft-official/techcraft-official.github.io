@@ -633,10 +633,16 @@ def build_index_html(locale: str = "") -> str:
     .learn-content{{display:grid;padding:0 16px 16px;gap:12px}}
     .learn-content h3{{display:none}}
     .learn-content a{{white-space:normal;min-height:44px;height:auto}}
+    #about-copy {{line-height:1.55;color:var(--fg-muted);margin:8px 0 12px}}
+    #about-review {{white-space:normal;height:auto;min-height:44px;max-width:100%}}
     #dev-insider .learn-content {{gap:0}}
     #dev-insider .di-kicker {{font-size:11px;letter-spacing:.08em;font-weight:650;color:var(--insider-fg);text-transform:uppercase}}
     #dev-insider #di-d {{font-size:17px;font-weight:650;line-height:1.35;color:var(--fg-default);margin:4px 0 12px}}
     .di-actions {{display:grid;grid-template-columns:1.15fr 1fr;gap:8px}}
+    #learning #di-compare summary {{min-height:44px;padding:8px 0;font-weight:600;color:var(--insider-fg);font-size:14px}}
+    #learning #di-compare:not([open]) summary:after {{content:"+"}}
+    #di-compare p {{margin-bottom:8px}}
+    #di-compare {{border-bottom:1px solid var(--border-muted)}}
     #di-select {{font-size:14px;font-weight:600;margin:18px 0 9px}}
     #di-groups {{display:grid;grid-template-columns:1fr 1fr;gap:6px}}
     #di-groups button {{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;background:var(--canvas-subtle);color:var(--fg-default);border:1px solid var(--border-default);border-radius:7px;padding:7px 10px;font:600 13px/1.3 var(--sans);text-align:left}}
@@ -780,7 +786,7 @@ def build_index_html(locale: str = "") -> str:
             <rect x="0" y="79" width="268" height="40" rx="7" fill="var(--insider-bg)" stroke="var(--accent-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
             <rect x="10" y="89" width="6" height="20" rx="3" fill="var(--accent-fg)"/>
             <text x="24" y="97" fill="var(--insider-fg)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">2. Dev Insider (Patreon)</text>
-            <text x="24" y="111" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">20–41 parts · Diagrams · Free P01–P05</text>
+            <text x="24" y="111" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">18 collections · Free sample</text>
             <path d="M134 119v13" stroke="var(--attention-fg)" stroke-width="1.6" stroke-linecap="round"/>
             <path d="M130 128l4 5 4-5" stroke="var(--attention-fg)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="0" y="134" width="268" height="40" rx="7" fill="var(--udemy-hl-bg)" stroke="var(--attention-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
@@ -807,6 +813,7 @@ def build_index_html(locale: str = "") -> str:
             <a class="btn btn-insider-solid" id="di-preview" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read free lesson (VI) ↗</a>
             <a class="btn" id="di-cta" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">Membership ↗</a>
           </div>
+          <details id="di-compare"><summary id="di-compare-h">What does membership add?</summary><p id="di-public"></p><p id="di-paid"></p></details>
           <div id="di-select">What do you want to learn?</div>
           <div id="di-groups" role="group" aria-labelledby="di-select"></div>
           <div id="di-items" aria-live="polite" aria-atomic="true"></div>
@@ -817,7 +824,7 @@ def build_index_html(locale: str = "") -> str:
           <summary><strong>Udemy</strong><span id="hero-watch">4 video courses</span></summary>
           <div class="learn-content">
           <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · VI / EN</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">4 courses</span></h3>
-          <p id="ud-d">Compare the syllabus, preview lessons and current price on Udemy.</p>
+          <p id="ud-d">Open a course for its syllabus, current price and available previews on Udemy.</p>
           <div class="udemy-list" id="udemy-list"></div>
           </div>
         </details>
@@ -903,6 +910,12 @@ def build_index_html(locale: str = "") -> str:
             <li>Production &gt; Theory</li>
             <li>Long-term Thinking &gt; Short-term Trends</li>
           </ul>
+    <section class="hub-section" id="about-techcraft">
+      <h2 id="about-h" class="section-h">About TechCraft</h2>
+      <p id="about-copy">TechCraft writes engineering exercises based on open-source projects.</p>
+      <a class="btn" id="about-review" href="{GH_AWESOME_REPO_URL}/blob/main/REVIEW.en.md" target="_blank" rel="noopener noreferrer">How we review resources and 7 free templates ↗</a>
+    </section>
+
     <section class="hub-section" id="channels" style="margin-bottom:0;">
       <div class="section-head">
         <h2 class="section-h" id="ch-h">Official Channels — Follow TechCraft Everywhere</h2>
@@ -1017,16 +1030,16 @@ def build_index_html(locale: str = "") -> str:
       const UDEMY = [
         {{ url: "https://dub.sh/backend-udemy",
            thumb: "/assets/thumb-udemy-backend.svg",
-           title: "Backend Engineering", vi: "Vận hành API và xử lý sự cố", en: "Operate APIs and diagnose incidents · VI" }},
+           title: "Backend Engineering", vi: "API chậm dù CPU thấp. Đo gì trước?", en: "Slow API, low CPU. What do you measure first? · VI" }},
         {{ url: "https://dub.sh/database-udemy",
            thumb: "/assets/thumb-udemy-db-internals.svg",
-           title: "Database Internals", vi: "Cách lưu dữ liệu và chạy truy vấn", en: "Storage and query execution · VI" }},
+           title: "Database Internals", vi: "Một câu SQL đi từ truy vấn đến dữ liệu thế nào?", en: "How does SQL reach the stored data? · VI" }},
         {{ url: "https://dub.sh/db-design-udemy",
            thumb: "/assets/thumb-udemy-db-design.svg",
-           title: "Production Database Design", vi: "Thiết kế dữ liệu cho ứng dụng", en: "Model application data · VI" }},
+           title: "Production Database Design", vi: "Hai khách cùng đặt ghế cuối. Làm sao tránh bán trùng?", en: "How do you prevent a double booking? · VI" }},
         {{ get url() {{ return lang === "en" ? "{PAYMENT_EN}" : "{PAYMENT_URL}"; }},
            thumb: "/assets/thumb-udemy-payment.svg",
-           title: "Payment System", vi: "Thiết kế hệ thống thanh toán chuẩn Senior", en: "From Checkout to Reconciliation · English" }},
+           title: "Payment System", vi: "Giao dịch timeout. Thử lại có trừ tiền hai lần?", en: "Can a retry charge a buyer twice? · English" }},
       ];
 
       const CHANNELS = [
@@ -1034,8 +1047,8 @@ def build_index_html(locale: str = "") -> str:
            en: "Open-source roadmaps, Mermaid diagrams, incident playbooks & curated directory.",
            vi: "Kho mã nguồn mở: lộ trình học, sơ đồ kiến trúc, playbook sự cố & danh bạ 101 repo." }},
         {{ name: "Patreon · Dev Insider", handle: "techcraft_official", url: "{DI_HOME_URL}", color: "#f78166",
-           en: "20–41 part deep-dive series with diagrams, audio/video & worked production labs (free P01–P05).",
-           vi: "Chuỗi bài chuyên sâu 20–41 phần kèm sơ đồ, Audio/Video & bài thực hành Production (miễn phí P01–P05)." }},
+           en: "Explore 18 collections in Vietnamese, from backend internals to payment systems. Start with a free lesson.",
+           vi: "18 bộ bài từ cách server xử lý request đến thiết kế thanh toán. Bắt đầu với bài miễn phí." }},
         {{ name: "YouTube", handle: "@TechCraftOfficial", url: "https://www.youtube.com/@TechCraftOfficial?source=github", color: "#ff4e45",
            en: "Long-form visual explanations and concise Shorts on backend, databases & system design.",
            vi: "Video giải thích trực quan chuyên sâu & Shorts ngắn về Backend, Database và System Design." }},
@@ -1091,7 +1104,7 @@ def build_index_html(locale: str = "") -> str:
           udBadge: "Udemy · VI / EN",
           udOfferBadge: "4 courses",
           udOfferTag: "View",
-          udD: "Compare the syllabus, preview lessons and current price on Udemy.",
+          udD: "Open a course for its syllabus, current price and available previews on Udemy.",
           chH: "Official Channels — Follow TechCraft Everywhere",
           ftOverview: "Overview",
           ftDir: "Directory",
@@ -1132,7 +1145,7 @@ def build_index_html(locale: str = "") -> str:
           udBadge: "Udemy · Tiếng Việt",
           udOfferBadge: "4 khóa học",
           udOfferTag: "Xem khóa",
-          udD: "Chọn khóa để xem giáo trình, bài học thử và học phí hiện tại trên Udemy.",
+          udD: "Chọn khóa để xem giáo trình, học phí và bài học thử nếu có trên Udemy.",
           chH: "Hệ sinh thái 8 kênh chính thức của TechCraft",
           ftOverview: "Tổng quan",
           ftDir: "Danh bạ",
@@ -1174,6 +1187,11 @@ def build_index_html(locale: str = "") -> str:
         return "";
       }}
       function placement(a) {{
+        if (a.closest(".insight-preview")) return "preview";
+        if (a.closest(".spot-next-step")) return "guide_end";
+        if (a.closest("#di-items")) return "collection_list";
+        if (a.closest("#udemy-list")) return "course_list";
+        if (a.closest("#dev-insider")) return "hub_insider";
         return a.closest(".study-bar") ? "bar" : a.closest(".spotlight") ? "guide" :
           a.closest(".gh-tabs") ? "nav" : a.closest(".hero-actions") ? "hero" :
           a.closest("aside") ? "sidebar" : a.closest("footer") ? "footer" : "content";
@@ -1183,6 +1201,7 @@ def build_index_html(locale: str = "") -> str:
           if (entry.intersectionRatio < 0.5 || seen.has(entry.target)) continue;
           seen.add(entry.target);
           const a = entry.target;
+          trackOfferView(a);
           emit("cta_impression", {{repo: currentRepo(), product:product(a), placement:placement(a)}});
           visible.unobserve(a);
         }}
@@ -1226,6 +1245,9 @@ def build_index_html(locale: str = "") -> str:
         el("di-d").textContent = choose("Một request đi qua server như thế nào?", "How does a request travel through a server?");
         el("di-preview").textContent = choose("Đọc miễn phí bài đầu ↗", "Read free lesson (VI) ↗");
         el("di-cta").textContent = choose("Quyền lợi hội viên ↗","Membership ↗");
+        el("di-compare-h").textContent=choose("Hội viên học thêm được gì?", "What does membership add?");
+        el("di-public").textContent=choose("Miễn phí trên Hub · Giải tình huống và thử mô phỏng. Ví dụ, thay đổi thời hạn lưu khóa để tránh trừ tiền hai lần.","Free on the Hub · Solve a case and simulate how long to keep a key to avoid a second charge.");
+        el("di-paid").textContent=choose("Dev Insider · Theo dõi cả chuỗi bài về thiết kế API và thanh toán, từ retry đến đối soát. Xem quyền truy cập từng bài và từng gói trên Patreon.","Dev Insider · Follow the API and payment collections in Vietnamese, from retries to reconciliation. Check post access and tier details on Patreon.");
         el("di-select").textContent = choose("Bạn muốn tìm hiểu gì?", "What do you want to learn?");
         el("di-all").textContent = choose("Xem cả "+insiderCount+" bộ trên Patreon ↗","View all "+insiderCount+" collections on Patreon ↗");
         const paths = ["M7 6l-5 6 5 6M17 6l5 6-5 6M14 4l-4 16","M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0","M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4","M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14"];
@@ -1234,12 +1256,13 @@ def build_index_html(locale: str = "") -> str:
           `<button type="button" aria-controls="di-items" aria-pressed="${{activeGroup===i}}"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${{paths[i]}}"/></svg>${{esc(choose(vn,en))}}<small>${{items.length}}</small></button>`
         ).join("");
         function draw() {{
+          requestAnimationFrame(observeLinks);
           Array.from(groupBox.children).forEach((btn,i)=>btn.setAttribute("aria-pressed", String(i===activeGroup)));
           el("di-items").innerHTML = insiderGroups[activeGroup][2].map(([id,title,vn,en]) =>
             `<a href="https://www.patreon.com/collection/${{id}}" target="_blank" rel="noopener noreferrer"><span><b>${{esc(title)}}</b><small>${{esc(choose(vn,en))}}</small></span><span aria-hidden="true">↗</span></a>`
           ).join("");
         }}
-        Array.from(groupBox.children).forEach((btn,i)=>btn.onclick=()=>{{activeGroup=i; draw()}});
+        Array.from(groupBox.children).forEach((btn,i)=>btn.onclick=()=>{{activeGroup=i; draw();report("tc_collection_group",currentRepo(),{{group_index:i+1}})}});
         draw();
       }}
 
@@ -1350,6 +1373,10 @@ def build_index_html(locale: str = "") -> str:
           `<a class="btn btn-sm" href="${{esc(u.url)}}" target="_blank" rel="noopener noreferrer"><span class="ud-btn-left"><img class="ud-thumb" src="${{esc(u.thumb)}}" alt="" loading="lazy" /><span><strong>${{esc(u.title)}}</strong><small>${{esc(u[lang])}}</small></span></span><span>↗</span></a>`
         ).join("");
 
+        el("about-h").textContent = lang==="vi" ? "TechCraft biên soạn những gì?" : "About TechCraft";
+        el("about-copy").textContent = lang==="vi" ? "TechCraft chọn tài liệu nguồn và viết bài tập Backend, Database và System Design. Mỗi bài có tình huống, gợi ý và giới hạn của cách giải." : "TechCraft selects open-source references and writes backend, database and system design exercises. Each case includes a hint and the limits of the solution.";
+        el("about-review").textContent = lang==="vi" ? "Cách chọn tài liệu và 7 mẫu miễn phí ↗" : "Review method and 7 free templates ↗";
+        el("about-review").href = "{GH_AWESOME_REPO_URL}/blob/main/" + (lang==="vi" ? "REVIEW.md" : "REVIEW.en.md");
         el("ch-h").textContent = t.chH;
         el("ch-grid").innerHTML = CHANNELS.map(ch => `
           <a class="ch-card" href="${{esc(ch.url)}}" target="_blank" rel="noopener noreferrer">
@@ -1395,6 +1422,9 @@ def build_index_html(locale: str = "") -> str:
       el("btn-theme").addEventListener("click", () => {{ theme = theme === "dark" ? "light" : "dark"; try {{ localStorage.setItem("tc_theme", theme); }} catch (_) {{}} applyTheme(); }});
       el("btn-en").addEventListener("click", () => setLang("en"));
       el("btn-vi").addEventListener("click", () => setLang("vi"));
+      for(const id of ["dev-insider","di-compare","udemy"]) el(id).addEventListener("toggle",()=>{{
+        if(el(id).open) report("tc_hub_expand",currentRepo(),{{lesson_part:id}});
+      }});
       el("tab-udemy").addEventListener("click",()=>{{el("udemy").open=true;}});
       window.addEventListener("hashchange", () => {{
         if (window.location.hash.length > 1) {{
