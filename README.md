@@ -12,7 +12,7 @@ This repository powers the root GitHub Pages site for **TechCraft** at **[https:
   - [`production-incident-handbook`](https://github.com/techcraft-official/production-incident-handbook)
   - [`distributed-systems-patterns`](https://github.com/techcraft-official/distributed-systems-patterns)
   - [`engineering-cheatsheets`](https://github.com/techcraft-official/engineering-cheatsheets)
-- **Deep-Dive Learning:** [TechCraft Dev Insider (Patreon)](https://dub.sh/cta-insider) and structured Vietnamese video courses on Udemy: [Backend Engineering](https://dub.sh/backend-udemy) · [Database Internals](https://dub.sh/database-udemy) · [Production Database Design](https://dub.sh/db-design-udemy).
+- **Deep-Dive Learning:** [TechCraft Dev Insider (Patreon)](https://dub.sh/cta-insider) and Udemy courses in Vietnamese: [Backend Engineering](https://dub.sh/backend-udemy) · [Database Internals](https://dub.sh/database-udemy) · [Production Database Design](https://dub.sh/db-design-udemy) · [Payment System](https://dub.sh/payment-udemy). Also in English: [Payment System Design · From Checkout to Reconciliation](https://dub.sh/payment-udemy-en).
 - **Official Channels:** [View all 8 official channels](https://techcraft-official.github.io/#channels) — GitHub, Patreon, YouTube, Facebook Page, TikTok, Instagram, Threads, and LinkedIn.
 
 ## Rebuild

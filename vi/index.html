@@ -476,7 +476,9 @@
     .learn-banner-link { display: block; border-radius: 7px; overflow: hidden; border: 1px solid var(--border-default); transition: border-color 0.15s ease; }
     .learn-banner-link:hover { border-color: var(--accent-fg); }
     .learn-banner { width: 100%; height: auto; display: block; }
-    .udemy-list { display: grid; gap: 9px; }
+    .udemy-list { display: grid; grid-template-columns:minmax(0,1fr); gap: 9px; }
+    .ud-btn-left, .ud-btn-left > span { min-width:0; overflow-wrap:anywhere }
+    #udemy-list a { min-height:48px }
     .udemy-list .btn { display: flex; justify-content: space-between; align-items: center; gap: 10px; height: auto; padding: 7px 12px 7px 7px; white-space: normal; text-align: left; border-left: 3px solid var(--udemy-hl-border); }
     .ud-btn-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .ud-thumb { width: 84px; height: 48px; border-radius: 5px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-default); display: block; }
@@ -706,7 +708,7 @@
       <a class="gh-tab gh-tab-ud" id="tab-udemy" href="#udemy">
         <svg class="ico" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg>
         <span id="tab-udemy-lbl">Udemy Courses</span>
-        <span class="counter">3</span>
+        <span class="counter">4</span>
       </a>
     </div>
   </nav>
@@ -750,8 +752,8 @@
             <path d="M130 128l4 5 4-5" stroke="var(--attention-fg)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="0" y="134" width="268" height="40" rx="7" fill="var(--udemy-hl-bg)" stroke="var(--attention-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
             <rect x="10" y="144" width="6" height="20" rx="3" fill="var(--attention-fg)"/>
-            <text x="24" y="152" fill="var(--udemy-hl-fg)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">3. Udemy Video Courses (VI)</text>
-            <text x="24" y="166" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">3 courses in Vietnamese</text>
+            <text x="24" y="152" fill="var(--udemy-hl-fg)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">3. Udemy Video Courses</text>
+            <text x="24" y="166" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">4 courses · VI / EN</text>
           </svg>
         </div>
       </div>
@@ -784,9 +786,9 @@
           </div>
         </details>
         <details class="learn-card learn-ud" id="udemy">
-          <summary><strong>Udemy</strong><span id="hero-watch">3 video courses</span></summary>
+          <summary><strong>Udemy</strong><span id="hero-watch">4 video courses</span></summary>
           <div class="learn-content">
-          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · Vietnamese</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">3 courses</span></h3>
+          <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · VI / EN</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">4 courses</span></h3>
           <p id="ud-d">Compare the syllabus, preview lessons and current price on Udemy.</p>
           <div class="udemy-list" id="udemy-list"></div>
           </div>
@@ -966,6 +968,7 @@
             { kind: "gh", url: "https://github.com/techcraft-official/distributed-systems-patterns", en: "Distributed Patterns ↗", vi: "Distributed Patterns ↗" },
             { kind: "dir", cat: "system-design", en: "12 System Design Repos →", vi: "12 Repo System Design →" },
             { kind: "di", url: "https://www.patreon.com/collection/2451327", en: "Dev Insider: Data Arch ↗", vi: "Dev Insider: Data Arch ↗" },
+            { kind: "ud", get url() { return lang === "en" ? "https://dub.sh/payment-udemy-en" : "https://dub.sh/payment-udemy"; }, en: "Udemy: Payment System (EN) ↗", vi: "Udemy: Payment System ↗" },
           ],
         },
         {
@@ -986,13 +989,16 @@
       const UDEMY = [
         { url: "https://dub.sh/backend-udemy",
            thumb: "/assets/thumb-udemy-backend.svg",
-           title: "Backend Engineering", vi: "Vận hành API và xử lý sự cố", en: "Operate APIs and diagnose incidents" },
+           title: "Backend Engineering", vi: "Vận hành API và xử lý sự cố", en: "Operate APIs and diagnose incidents · VI" },
         { url: "https://dub.sh/database-udemy",
            thumb: "/assets/thumb-udemy-db-internals.svg",
-           title: "Database Internals", vi: "Cách lưu dữ liệu và chạy truy vấn", en: "Storage and query execution" },
+           title: "Database Internals", vi: "Cách lưu dữ liệu và chạy truy vấn", en: "Storage and query execution · VI" },
         { url: "https://dub.sh/db-design-udemy",
            thumb: "/assets/thumb-udemy-db-design.svg",
-           title: "Production Database Design", vi: "Thiết kế dữ liệu cho ứng dụng", en: "Model application data" },
+           title: "Production Database Design", vi: "Thiết kế dữ liệu cho ứng dụng", en: "Model application data · VI" },
+        { get url() { return lang === "en" ? "https://dub.sh/payment-udemy-en" : "https://dub.sh/payment-udemy"; },
+           thumb: "/assets/thumb-udemy-payment.svg",
+           title: "Payment System", vi: "Thiết kế hệ thống thanh toán chuẩn Senior", en: "From Checkout to Reconciliation · English" },
       ];
 
       const CHANNELS = [
@@ -1057,8 +1063,8 @@
           diD: "What happens between sending an HTTP request and getting a response? Start with a free Backend Internals lesson in Vietnamese.",
           diCta: "View membership benefits ↗",
           udH: "Structured Video Courses",
-          udBadge: "Udemy · Vietnamese",
-          udOfferBadge: "3 courses",
+          udBadge: "Udemy · VI / EN",
+          udOfferBadge: "4 courses",
           udOfferTag: "View",
           udD: "Compare the syllabus, preview lessons and current price on Udemy.",
           chH: "Official Channels — Follow TechCraft Everywhere",
@@ -1102,7 +1108,7 @@
           diCta: "Xem quyền lợi hội viên ↗",
           udH: "Khóa học Video trọn bộ",
           udBadge: "Udemy · Tiếng Việt",
-          udOfferBadge: "3 khóa học",
+          udOfferBadge: "4 khóa học",
           udOfferTag: "Xem khóa",
           udD: "Chọn khóa để xem giáo trình, bài học thử và học phí hiện tại trên Udemy.",
           chH: "Hệ sinh thái 8 kênh chính thức của TechCraft",
@@ -1244,7 +1250,10 @@ function trackClick(a) {
     const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
     const post = a.hostname === "www.patreon.com" && a.pathname.match(/^[/]posts[/]([0-9]+)/);
     fields.click_target = browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
-      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace("-udemy","");
+      kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
+    if (kind === "udemy" && fields.click_target === "payment" && a.hostname === "dub.sh") {
+      fields.course_lang = a.pathname.endsWith("-en") ? "en" : "vi";
+    }
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
   }
 }
@@ -1261,7 +1270,7 @@ document.addEventListener("auxclick", e => {
         if (a.matches(".spot-actions a:nth-child(2)")) return "reading_guide";
         if (a.matches(".spot-actions a:first-child") || a.hostname === "github.com") return "github_repo";
         if ((a.origin === location.origin && a.hash === "#udemy") ||
-            (a.hostname === "dub.sh" && a.pathname.endsWith("-udemy")) ||
+            (a.hostname === "dub.sh" && (a.pathname.endsWith("-udemy") || a.pathname === "/payment-udemy-en")) ||
             a.hostname === "www.udemy.com") return "udemy";
         if (a.hostname === "www.patreon.com" || /cta-insider|#dev-insider/.test(a.href)) return "dev_insider";
         return "";
@@ -1409,10 +1418,10 @@ window.addEventListener("storage",renderLearning);
         renderLearning();
         el("hero-cta-aw").href = `${awUrl()}#directory-section`;
         el("hero-read").textContent = lang === "vi" ? "Bài chuyên sâu và sơ đồ · Đọc thử miễn phí" : "Articles and diagrams · Free preview (VI)";
-        el("hero-watch").textContent = lang === "vi" ? "Học qua video · Xem giáo trình và học phí" : "Video courses · Syllabus and price (VI)";
+        el("hero-watch").textContent = lang === "vi" ? "4 khóa học · Xem giáo trình và học phí" : "4 courses · Payment in English";
         const labels = lang === "vi"
-          ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "3 khóa học bằng tiếng Việt"]
-          : ["LEARN WITH TECHCRAFT", "1. Free GitHub resources", "6 guides · 101 curated repos", "2. Dev Insider on Patreon", "Diagrams · Labs · Free previews", "3. Udemy video courses", "3 courses in Vietnamese"];
+          ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "4 khóa học bằng tiếng Việt"]
+          : ["LEARN WITH TECHCRAFT", "1. Free GitHub resources", "6 guides · 101 curated repos", "2. Dev Insider on Patreon", "Diagrams · Labs · Free previews", "3. Udemy video courses", "4 courses · VI / EN"];
         document.querySelectorAll(".hero-visual text").forEach((node,i) => node.textContent = labels[i]);
         el("st-1").textContent = t.st1;
         el("st-2").textContent = t.st2;
