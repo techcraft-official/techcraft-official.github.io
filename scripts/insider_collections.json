@@ -1,0 +1,134 @@
+[
+  [
+    "Backend & API",
+    "Backend & API",
+    [
+      [
+        2114789,
+        "Backend Internals",
+        "Request chờ ở đâu khi API chậm?",
+        "Where does a slow request wait?"
+      ],
+      [
+        2291707,
+        "API Design Patterns",
+        "Client gửi lại request, làm sao tránh tạo đơn trùng?",
+        "Can a retry create a second order?"
+      ],
+      [
+        2116484,
+        "Redis & In-Memory Caching",
+        "Redis đầy bộ nhớ sẽ loại key nào trước?",
+        "Which key goes first when Redis fills up?"
+      ],
+      [
+        2116449,
+        "Caching Strategies & Patterns",
+        "Dữ liệu vừa đổi, khi nào cần xóa cache?",
+        "When should a write invalidate the cache?"
+      ]
+    ]
+  ],
+  [
+    "Database",
+    "Databases",
+    [
+      [
+        2555584,
+        "Database Optimization",
+        "Có index rồi, vì sao truy vấn vẫn chậm?",
+        "Why is the query still slow with an index?"
+      ],
+      [
+        2115129,
+        "Database Internals",
+        "Xóa nửa bảng, vì sao ổ đĩa vẫn đầy?",
+        "Why is the disk still full after deleting half a table?"
+      ],
+      [
+        2489303,
+        "Database Design",
+        "Hai người đặt ghế cuối cùng, ai được giữ chỗ?",
+        "Can two buyers book the last seat?"
+      ],
+      [
+        2221997,
+        "Data Modeling Patterns",
+        "Giá thay đổi, đơn cũ lưu giá nào?",
+        "What price belongs on an old order?"
+      ],
+      [
+        2451327,
+        "Data Architecture",
+        "Khi nào nên tách dữ liệu báo cáo khỏi hệ thống giao dịch?",
+        "When should reporting run on a separate store?"
+      ]
+    ]
+  ],
+  [
+    "Hệ phân tán",
+    "Distributed systems",
+    [
+      [
+        2186651,
+        "Payment System",
+        "Thanh toán bị timeout, có nên thử lại?",
+        "A payment timed out. Is it safe to retry?"
+      ],
+      [
+        2256242,
+        "Transaction & Consistency",
+        "Hai giao dịch cùng trừ tiền, làm sao giữ đúng số dư?",
+        "How do concurrent debits preserve the balance?"
+      ],
+      [
+        2351128,
+        "Replication & Scaling",
+        "Vừa lưu xong, vì sao đọc lại vẫn thấy bản cũ?",
+        "Why can a read return stale data after a write?"
+      ],
+      [
+        2318606,
+        "Distributed Systems Explained",
+        "Mạng bị chia cắt, dịch vụ nào còn nhận ghi?",
+        "Who can accept writes during a partition?"
+      ],
+      [
+        2388709,
+        "Event Sourcing & CQRS",
+        "Làm sao dựng lại trạng thái đơn từ sự kiện?",
+        "How do you rebuild an order from its events?"
+      ]
+    ]
+  ],
+  [
+    "Lộ trình & kỹ năng",
+    "Study & career",
+    [
+      [
+        2116574,
+        "Free Mini-Lessons & System Foundations",
+        "Bắt đầu học System Design miễn phí từ đâu?",
+        "Where can I start learning system design for free?"
+      ],
+      [
+        2220113,
+        "TechCraft Dev Insider",
+        "Chọn lộ trình và lưu tiến độ học thế nào?",
+        "How do I choose a path and save my progress?"
+      ],
+      [
+        2126081,
+        "System Design Interview",
+        "Nên hỏi gì trước khi vẽ kiến trúc?",
+        "What should I ask before sketching the design?"
+      ],
+      [
+        2160616,
+        "AI-Proof Engineer",
+        "Khi AI viết code, kỹ sư cần rèn kỹ năng nào?",
+        "Which skills matter when AI writes code?"
+      ]
+    ]
+  ]
+]

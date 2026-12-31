@@ -19,6 +19,7 @@ ANALYTICS = (SCRIPT_DIR / "analytics.js").read_text(encoding="utf8").strip()
 GTM_FRAME = ('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMX5Q8W" '
              'height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>')
 LEARNING = json.loads((SCRIPT_DIR / "learning.json").read_text(encoding="utf8"))
+INSIDER = json.loads((SCRIPT_DIR / "insider_collections.json").read_text(encoding="utf8"))
 INDEX_PATH = REPO_ROOT / "index.html"
 NOTFOUND_PATH = REPO_ROOT / "404.html"
 NOJEKYLL_PATH = REPO_ROOT / ".nojekyll"
@@ -37,6 +38,7 @@ def build_index_html(locale: str = "") -> str:
     language = locale or "en"
     lab_links = [f'<a href="/playgrounds/{lab["id"]}/{language}/">{escape(lab[language])}</a>' for lab in LEARNING["labs"]]
     repo_readme = "README.md" if language=="vi" else "README.en.md"
+    insider_json = json.dumps(INSIDER, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     learning_json = json.dumps(LEARNING, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     page_url = HUB_URL + (locale + "/" if locale else "")
     page_title = "TechCraft · Học Backend và Database qua sự cố thực tế" if language == "vi" else "TechCraft · Engineering Hub"
@@ -298,38 +300,6 @@ def build_index_html(locale: str = "") -> str:
     @media (max-width: 960px) {{
       .gh-header-inner, .gh-tabs-inner {{ padding-left: 16px; padding-right: 16px; }}
     }}
-    @media (max-width: 760px) {{
-      .gh-tabs::after {{ display: none; }}
-      .gh-tabs-inner {{
-        height: auto; flex-wrap: wrap; overflow-x: visible;
-        padding: 6px 10px; gap: 5px;
-      }}
-      .gh-tab {{
-        height: 31px; padding: 0 7px; font-size: 11.5px; gap: 4px;
-        border: 1px solid var(--border-default); border-radius: 6px;
-        background: var(--canvas-default);
-      }}
-      .gh-tab .ico {{ width: 13px; height: 13px; }}
-      .gh-tab .counter {{ font-size: 10px; line-height: 14px; padding: 0 4px; }}
-      .gh-tab.active {{
-        border-color: var(--done-underline); background: var(--canvas-subtle);
-        border-bottom-width: 2px; border-radius: 6px;
-      }}
-      .gh-tab-di {{
-        order: 4; border-color: var(--insider-border); background: var(--insider-bg);
-        color: var(--insider-fg); font-weight: 600;
-      }}
-      .gh-tab-di .ico {{ color: var(--insider-fg); }}
-      .gh-tab-ud {{
-        order: 5; border-color: var(--udemy-hl-border); background: var(--udemy-hl-bg);
-        color: var(--udemy-hl-fg); font-weight: 600;
-      }}
-      .gh-tab-ud .ico {{ color: var(--udemy-hl-fg); }}
-      .gh-tab-org {{ order: 6; }}
-      #tab-overview {{ order: 1; }}
-      #tab-dir {{ order: 2; }}
-      #tab-pillars {{ order: 3; }}
-    }}
     @media (max-width: 640px) {{
       .gh-header-inner {{ padding: 8px 12px; min-height: 0; gap: 6px; flex-wrap: nowrap; }}
       .gh-crumb {{ flex: 1; min-width: 0; flex-wrap: nowrap; font-size: 13px; gap: 6px; }}
@@ -575,32 +545,40 @@ def build_index_html(locale: str = "") -> str:
       .gh-theme-btn, .gh-star-btn {{ width: 32px; height: 32px; min-width: 32px; padding: 0 7px; }}
       .seg-control {{ height: 32px; }}
       .seg-control button {{ padding: 0 7px; font-size: 11.5px; }}
-      .gh-tabs-inner {{ padding: 6px 8px; gap: 4px; }}
-      .gh-tab {{ height: 30px; padding: 0 6px; font-size: 11px; gap: 3px; }}
-      .gh-tab .counter {{ font-size: 9.5px; line-height: 14px; padding: 0 4px; }}
       .hero-info h1 {{ font-size: 17.5px; }}
       .hero-actions .btn, .learn-foot .btn {{ font-size: 12.5px; padding: 8px 10px; }}
     }}
 
     :focus-visible {{ outline: 3px solid var(--accent-fg); outline-offset: 2px; }}
     .btn-insider-solid:hover {{ background: #125bc4; }}
-    @media (max-width: 960px) {{
-      .gh-tabs-inner {{ display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; padding: 6px 12px; overflow: visible; height: auto; }}
-      .gh-tabs-inner .gh-tab {{ grid-column:span 2; min-width:0; padding:0 3px; height:38px; font-size:13px; justify-content:center; gap:4px; border-radius:7px; }}
-      .gh-tabs-inner .gh-tab-org {{ display:none; }}
-      .gh-tabs-inner .gh-tab-di,.gh-tabs-inner .gh-tab-ud {{ grid-column:span 3; height:42px; font-weight:600; }}
-      .gh-tabs-inner .gh-tab-di {{ background:var(--insider-bg); color:var(--insider-fg); border:1px solid var(--insider-border); }}
-      .gh-tabs-inner .gh-tab-ud {{ background:var(--udemy-hl-bg); color:var(--udemy-hl-fg); border:1px solid var(--udemy-hl-border); }}
-      .gh-tab .ico {{ color:inherit; }}
-      .gh-tabs-inner .gh-tab-ud .cnt {{ display:none; }}
+    @media (max-width:960px) {{
+      .gh-tabs-inner {{
+        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch;
+        gap:0 4px; height:auto; padding:0 8px; overflow:visible;
+      }}
+      .gh-tabs-inner .gh-tab {{
+        min-width:0; height:auto; min-height:44px; justify-content:center; gap:5px;
+        padding:4px 2px; font-size:13px; line-height:1.25; text-align:center; white-space:normal;
+        overflow-wrap:anywhere; border-radius:0;
+      }}
+      .gh-tabs-inner .gh-tab.active {{color:var(--accent-fg); background:var(--canvas-subtle)}}
+      .gh-tab .counter {{font-size:11px; line-height:16px; padding:0 5px; flex:none}}
+      .gh-tab .ico {{width:14px; height:14px; flex:none}}
+      .gh-tab-di, .gh-tab-ud {{font-weight:600}}
+      .gh-tab-di,.gh-tab-di .ico {{color:var(--insider-fg)}}
+      .gh-tab-ud,.gh-tab-ud .ico {{color:var(--udemy-hl-fg)}}
     }}
-    @media (max-width:420px) {{
-      .gh-tabs-inner .gh-tab {{ font-size:12.5px; }}
-      .gh-tabs-inner .gh-tab:not(.gh-tab-ud):not(.gh-tab-di) .ico {{ display:none; }}
+    @media (min-width:760px) and (max-width:960px) {{
+      .gh-tabs-inner {{grid-template-columns:repeat(6,minmax(0,1fr))}}
     }}
-    @media (max-width:360px) {{
-      .gh-tabs-inner .gh-tab .ico, .gh-tabs-inner .gh-tab-ud > :last-child:not(#tab-udemy-lbl) {{ display:none; }}
-      .gh-tabs-inner .gh-tab {{ font-size:12px; }}
+    @media (max-width:399px) {{
+      .gh-tabs-inner {{padding:0 4px;gap:0 2px}}
+      .gh-tabs-inner .gh-tab {{gap:3px;font-size:12px}}
+      .gh-tab .counter {{font-size:10px;padding:0 4px}}
+      .gh-tab .ico {{width:12px;height:12px}}
+    }}
+    @media (max-width:359px) {{
+      .gh-tabs-inner .gh-tab .ico {{display:none}}
     }}
     @media (prefers-reduced-motion:reduce) {{ html {{ scroll-behavior:auto; }} * {{ transition:none !important; }} }}
 
@@ -655,8 +633,33 @@ def build_index_html(locale: str = "") -> str:
     .learn-content{{display:grid;padding:0 16px 16px;gap:12px}}
     .learn-content h3{{display:none}}
     .learn-content a{{white-space:normal;min-height:44px;height:auto}}
-    #learning .series-picker summary{{padding:8px 0;min-height:44px;align-items:center;display:flex;justify-content:space-between;color:var(--accent-fg)}}
-    #learning .series-picker:not([open]) summary:after{{content:"+"}}
+    #dev-insider .learn-content {{gap:0}}
+    #dev-insider .di-kicker {{font-size:11px;letter-spacing:.08em;font-weight:650;color:var(--insider-fg);text-transform:uppercase}}
+    #dev-insider #di-d {{font-size:17px;font-weight:650;line-height:1.35;color:var(--fg-default);margin:4px 0 12px}}
+    .di-actions {{display:grid;grid-template-columns:1.15fr 1fr;gap:8px}}
+    #di-select {{font-size:14px;font-weight:600;margin:18px 0 9px}}
+    #di-groups {{display:grid;grid-template-columns:1fr 1fr;gap:6px}}
+    #di-groups button {{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;background:var(--canvas-subtle);color:var(--fg-default);border:1px solid var(--border-default);border-radius:7px;padding:7px 10px;font:600 13px/1.3 var(--sans);text-align:left}}
+    #di-groups svg {{flex:none;color:var(--fg-muted)}}
+    #di-groups small {{margin-left:auto;font-size:12px;font-weight:500;color:var(--fg-muted)}}
+    #di-groups button:hover {{border-color:var(--insider-border)}}
+    #di-groups button[aria-pressed=true] {{border-color:var(--accent-fg);color:var(--insider-fg);background:var(--insider-bg)}}
+    #di-groups button[aria-pressed=true] :is(svg,small) {{color:inherit}}
+    #di-items {{margin-top:6px}}
+    #di-items a {{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 3px;border-bottom:1px solid var(--border-muted);color:var(--insider-fg);line-height:1.4}}
+    #di-items b {{font-size:14px;color:var(--fg-default);font-weight:600}}
+    #di-items small {{display:block;color:var(--fg-muted);font-size:13px;margin-top:2px}}
+    #di-items a:hover {{background:var(--canvas-subtle);text-decoration:none}}
+    #di-items a:hover b {{color:var(--insider-fg)}}
+    #di-all {{display:flex;align-items:center;justify-content:center;font-weight:550;font-size:13px;margin-top:4px}}
+    @media(max-width:460px){{
+      #dev-insider .learn-content {{padding:0 12px 4px}}
+      #di-groups button {{font-size:12px;padding:6px;gap:4px}}
+      .di-actions {{grid-template-columns:1fr;gap:4px}}
+      #dev-insider #di-cta {{background:transparent;box-shadow:none;border:0;color:var(--insider-fg)}}
+      #di-select {{margin-top:6px}}
+    }}
+    @media(max-width:360px){{#di-groups svg{{display:none}}}}
     #di-preview,#di-cta{{height:auto;min-height:44px;text-align:center;white-space:normal;padding:10px;line-height:1.4}}
     #learning .ud-btn-left small{{display:block;font-size:13px;color:var(--fg-muted);font-weight:400;line-height:1.4}}
     #learning .ud-btn-left strong{{font-size:14px;line-height:1.4}}
@@ -673,9 +676,7 @@ def build_index_html(locale: str = "") -> str:
     #labs a b{{margin-left:auto}}
     #lab-intro{{color:var(--fg-muted);font-size:14px;margin:6px 0}}
     @media(max-width:960px){{
-      #tab-overview,.gh-tabs-inner .gh-tab .ico,.gh-tabs-inner .gh-tab .counter,.hero-eyebrow,.hero-stats{{display:none}}
-      .gh-tabs .gh-tabs-inner{{display:flex;justify-content:space-evenly;padding:0 6px;gap:0}}
-      .gh-tabs .gh-tabs-inner .gh-tab{{background:none;border:none;color:var(--fg-default);font-size:13px;height:44px}}
+      .hero-eyebrow,.hero-stats{{display:none}}
       .gh-header-inner .seg-control,.gh-header-inner .gh-theme-btn{{height:38px}}
       #labs .hub-lessons{{grid-template-columns:1fr}}
       .hero-info #hero-h{{font-size:24px;line-height:1.25}}
@@ -686,7 +687,6 @@ def build_index_html(locale: str = "") -> str:
       .hub-main .hub-section{{margin-bottom:20px}}
       .hero-info .first-steps a{{font-size:13px}}
     }}
-    @media(max-width:360px){{.gh-tabs .gh-tabs-inner .gh-tab{{font-size:12px}}}}
   </style>
 </head>
 <body id="top">
@@ -801,24 +801,19 @@ def build_index_html(locale: str = "") -> str:
         <details class="learn-card learn-di" id="dev-insider">
           <summary><strong>Dev Insider</strong><span id="hero-read">Preview articles</span></summary>
           <div class="learn-content">
-          <h3><span id="di-h">TechCraft Dev Insider</span> <span class="label-pill label-pill-accent">Patreon</span></h3>
-          <p id="di-d">What happens between sending an HTTP request and getting a response? Start with a free Backend Internals lesson in Vietnamese.</p>
-          <a class="btn btn-insider-solid" id="di-preview" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read P01 · Request lifecycle (VI) ↗</a>
-          <details class="series-picker"><summary id="series-toggle">Browse 6 series</summary>
-          <div class="learn-pills">
-            <a class="topic-pill" href="https://www.patreon.com/collection/2114789" target="_blank" rel="noopener noreferrer">Backend Internals ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2115129" target="_blank" rel="noopener noreferrer">Database Internals ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2555584" target="_blank" rel="noopener noreferrer">Database Optimization ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2489303" target="_blank" rel="noopener noreferrer">Production DB Design ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2451327" target="_blank" rel="noopener noreferrer">Data Architecture ↗</a>
-            <a class="topic-pill" href="https://www.patreon.com/collection/2388709" target="_blank" rel="noopener noreferrer">Event Sourcing &amp; CQRS ↗</a>
-          </div></details>
-          <div class="learn-foot">
-            <a class="btn" id="di-cta" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">View membership benefits ↗</a>
+          <span class="di-kicker">Backend Internals · P01</span>
+          <p id="di-d">How does a request travel through a server?</p>
+          <div class="di-actions">
+            <a class="btn btn-insider-solid" id="di-preview" href="https://www.patreon.com/posts/155821288?collection=2114789" target="_blank" rel="noopener noreferrer">Read free lesson (VI) ↗</a>
+            <a class="btn" id="di-cta" href="{DI_HOME_URL}" target="_blank" rel="noopener noreferrer">Membership ↗</a>
           </div>
-          </div>
-        </details>
-        <details class="learn-card learn-ud" id="udemy">
+          <div id="di-select">What do you want to learn?</div>
+          <div id="di-groups" role="group" aria-labelledby="di-select"></div>
+          <div id="di-items" aria-live="polite" aria-atomic="true"></div>
+          <a id="di-all" href="https://www.patreon.com/c/techcraft_official/collections" target="_blank" rel="noopener noreferrer">View all collections on Patreon ↗</a>
+        </div>
+      </details>
+      <details class="learn-card learn-ud" id="udemy">
           <summary><strong>Udemy</strong><span id="hero-watch">4 video courses</span></summary>
           <div class="learn-content">
           <h3><span id="ud-h">Structured Video Courses</span> <span class="label-pill label-pill-planned" id="ud-badge">Udemy · VI / EN</span> <span class="label-pill label-pill-offer" id="ud-offer-badge">4 courses</span></h3>
@@ -1092,9 +1087,6 @@ def build_index_html(locale: str = "") -> str:
           rm2: "Index cost",
           rm3: "Load balancing",
           learnH: "Deep-Dive Learning Ecosystem",
-          diH: "TechCraft Dev Insider",
-          diD: "What happens between sending an HTTP request and getting a response? Start with a free Backend Internals lesson in Vietnamese.",
-          diCta: "View membership benefits ↗",
           udH: "Structured Video Courses",
           udBadge: "Udemy · VI / EN",
           udOfferBadge: "4 courses",
@@ -1136,9 +1128,6 @@ def build_index_html(locale: str = "") -> str:
           rm2: "Chi phí index",
           rm3: "Cân bằng tải",
           learnH: "Hệ sinh thái học chuyên sâu",
-          diH: "TechCraft Dev Insider",
-          diD: "Từ lúc gửi HTTP request đến khi nhận phản hồi, server làm gì? Đọc bài đầu tiên của Backend Internals.",
-          diCta: "Xem quyền lợi hội viên ↗",
           udH: "Khóa học Video trọn bộ",
           udBadge: "Udemy · Tiếng Việt",
           udOfferBadge: "4 khóa học",
@@ -1227,6 +1216,33 @@ def build_index_html(locale: str = "") -> str:
 
       const learning={learning_json};
       {(SCRIPT_DIR / "learning.js").read_text(encoding="utf8")}
+      const insiderGroups = {insider_json};
+      const insiderCount = insiderGroups.reduce((sum,g)=>sum+g[2].length,0);
+      let activeGroup = 0;
+      function renderInsider() {{
+        const vi = lang==="vi";
+        const choose = (a,b) => vi ? a : b;
+        el("hero-read").textContent = choose(insiderCount+" bộ bài · Đọc thử miễn phí",insiderCount+" collections in Vietnamese · Free preview");
+        el("di-d").textContent = choose("Một request đi qua server như thế nào?", "How does a request travel through a server?");
+        el("di-preview").textContent = choose("Đọc miễn phí bài đầu ↗", "Read free lesson (VI) ↗");
+        el("di-cta").textContent = choose("Quyền lợi hội viên ↗","Membership ↗");
+        el("di-select").textContent = choose("Bạn muốn tìm hiểu gì?", "What do you want to learn?");
+        el("di-all").textContent = choose("Xem cả "+insiderCount+" bộ trên Patreon ↗","View all "+insiderCount+" collections on Patreon ↗");
+        const paths = ["M7 6l-5 6 5 6M17 6l5 6-5 6M14 4l-4 16","M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0","M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4","M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14"];
+        const groupBox = el("di-groups");
+        groupBox.innerHTML = insiderGroups.map(([vn,en,items],i) =>
+          `<button type="button" aria-controls="di-items" aria-pressed="${{activeGroup===i}}"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${{paths[i]}}"/></svg>${{esc(choose(vn,en))}}<small>${{items.length}}</small></button>`
+        ).join("");
+        function draw() {{
+          Array.from(groupBox.children).forEach((btn,i)=>btn.setAttribute("aria-pressed", String(i===activeGroup)));
+          el("di-items").innerHTML = insiderGroups[activeGroup][2].map(([id,title,vn,en]) =>
+            `<a href="https://www.patreon.com/collection/${{id}}" target="_blank" rel="noopener noreferrer"><span><b>${{esc(title)}}</b><small>${{esc(choose(vn,en))}}</small></span><span aria-hidden="true">↗</span></a>`
+          ).join("");
+        }}
+        Array.from(groupBox.children).forEach((btn,i)=>btn.onclick=()=>{{activeGroup=i; draw()}});
+        draw();
+      }}
+
       function render() {{
         const t = UI[lang];
         document.documentElement.lang = lang;
@@ -1267,7 +1283,6 @@ def build_index_html(locale: str = "") -> str:
         el("hero-cta-aw").textContent = isVi ? "101 repo miễn phí →" : "101 free guides →";
         renderLearning();
         el("hero-cta-aw").href = `${{awUrl()}}#directory-section`;
-        el("hero-read").textContent = lang === "vi" ? "Bài chuyên sâu và sơ đồ · Đọc thử miễn phí" : "Articles and diagrams · Free preview (VI)";
         el("hero-watch").textContent = lang === "vi" ? "4 khóa học · Xem giáo trình và học phí" : "4 courses · Payment in English";
         const labels = lang === "vi"
           ? ["CÁCH HỌC CÙNG TECHCRAFT", "1. GitHub miễn phí", "6 bộ tài liệu · 101 repo tuyển chọn", "2. Dev Insider trên Patreon", "Sơ đồ · Bài thực hành · Đọc thử", "3. Video trên Udemy", "4 khóa học bằng tiếng Việt"]
@@ -1326,11 +1341,7 @@ def build_index_html(locale: str = "") -> str:
         ).join("");
 
         el("learn-h").textContent = t.learnH;
-        el("di-h").textContent = t.diH;
-        el("di-d").textContent = t.diD;
-        el("series-toggle").textContent = lang==="vi" ? "Xem 6 series" : "Browse 6 series";
-        el("di-preview").textContent = lang==="vi" ? "Đọc thử P01 · Đường đi của request ↗" : "Read P01 · Request lifecycle (VI) ↗";
-        el("di-cta").textContent = t.diCta;
+        renderInsider();
         el("ud-h").textContent = t.udH;
         el("ud-badge").textContent = t.udBadge;
         el("ud-offer-badge").textContent = t.udOfferBadge;

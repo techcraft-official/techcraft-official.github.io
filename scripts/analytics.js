@@ -107,7 +107,7 @@ function trackClick(a) {
   } else if (kind === "dev_insider" || kind === "udemy") {
     const target = a.pathname.match(/^\/collection\/(\d+)\/?$/);
     const post = a.hostname === "www.patreon.com" && a.pathname.match(/^[/]posts[/]([0-9]+)/);
-    fields.click_target = browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
+    fields.click_target = a.pathname.endsWith("/collections") ? "collections" : browse ? "catalog" : post ? "post_" + post[1] : target ? "series_" + target[1] :
       kind === "dev_insider" ? "membership" : a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
     if (kind === "udemy" && fields.click_target === "payment" && a.hostname === "dub.sh") {
       fields.course_lang = a.pathname.endsWith("-en") ? "en" : "vi";
