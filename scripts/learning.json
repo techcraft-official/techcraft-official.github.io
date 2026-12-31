@@ -268,24 +268,24 @@
       "en": "Adding Redis to a diagram is easy — what breaks when you remove it?"
     },
     "ui-ux-pro-max-skill": {
-      "vi": "AI dựng giao diện đẹp, sao gặp tên sản phẩm dài là vỡ?",
-      "en": "Why does one long product name break an AI-built checkout?"
+      "vi": "AI dựng UI đẹp, sao tên sản phẩm dài là vỡ?",
+      "en": "Why does one long name break an AI-built checkout?"
     },
     "system-design-101": {
       "vi": "Đơn đã thanh toán, màn hình vẫn quay",
       "en": "Visual mental models when payment succeeds but the UI keeps spinning"
     },
     "tech-interview-handbook": {
-      "vi": "Kể chuyện dự án sao cho rõ phần mình làm?",
-      "en": "Your team cut API latency in half. What did you do?"
+      "vi": "Team giảm 50% latency. Bạn đã làm gì?",
+      "en": "Your team halved API latency. What did you do?"
     },
     "build-your-own-x": {
       "vi": "Tắt chương trình rồi mở lại, dữ liệu còn không?",
       "en": "Stop treating databases and runtimes like opaque black boxes"
     },
     "prompt-engineering-guide": {
-      "vi": "Demo AI chạy đẹp, khách viết khác một chút là sai",
-      "en": "The AI demo worked. Why did a reworded request break it?"
+      "vi": "AI demo đúng, sao khách hỏi lại sai?",
+      "en": "The AI demo worked. Why did a paraphrase break it?"
     },
     "papers-we-love": {
       "vi": "AI bảo nhanh gấp 10 lần. Nhanh hơn cái gì?",
@@ -296,16 +296,16 @@
       "en": "Production Node.js habits that matter during deploys and spikes"
     },
     "computer-science": {
-      "vi": "Học lại Computer Science khi chỉ còn vài giờ mỗi tuần",
-      "en": "How do you study computer science with just a few hours a week?"
+      "vi": "Mỗi tối có một tiếng, học lại CS thế nào?",
+      "en": "One hour a night. How do you get back into CS?"
     },
     "devops-exercises": {
       "vi": "Dashboard xanh, sao khách vẫn kêu chậm?",
       "en": "Scenario drills for Linux, Kubernetes, cloud, and observability"
     },
     "spec-kit": {
-      "vi": "AI viết xong tính năng trước khi cả nhóm thống nhất có cần nó",
-      "en": "AI built the feature before your team agreed it was needed"
+      "vi": "AI viết xong rồi. Đơn đã đóng gói có được hủy?",
+      "en": "AI wrote the code. Can a packed order be canceled?"
     },
     "developer-roadmap": {
       "vi": "Lưu 10 lộ trình học rồi vẫn không biết tuần này mở tab nào?",
