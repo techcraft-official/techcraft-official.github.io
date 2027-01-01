@@ -699,6 +699,245 @@
     "public-apis": 2291707,
     "awesome-scalability": 2351128,
     "awesome-distributed-systems": 2318606,
-    "awesome-microservices": 2318606
+    "awesome-microservices": 2318606,
+    "nodebestpractices": 2114789,
+    "devops-exercises": 2114789,
+    "developer-roadmap": 2114789,
+    "system-design": 2114789,
+    "eng-practices": 2291707,
+    "kubernetes-the-hard-way": 2318606,
+    "microservices-demo": 2318606,
+    "talent-plan": 2351128,
+    "realworld": 2291707,
+    "fastapi-best-practices": 2114789,
+    "bulletproof-react": 2291707,
+    "awesome-kubernetes": 2114789,
+    "what-happens-when": 2114789,
+    "javascript-testing-best-practices": 2291707,
+    "awesome-system-design": 2114789,
+    "awesome-software-architecture": 2318606,
+    "12factor": 2114789,
+    "awesome-go": 2318606,
+    "awesome-compose": 2114789,
+    "opentelemetry-demo": 2318606,
+    "llm-course": 2160616,
+    "rag-techniques": 2160616,
+    "llms-from-scratch": 2160616,
+    "awesome-llm-apps": 2160616,
+    "ml-for-beginners": 2160616
+  },
+  "topicGuide": {
+    "2114789": "developer-roadmap",
+    "2291707": "api-guidelines",
+    "2116484": "awesome-redis",
+    "2116449": "system-design-primer",
+    "2555584": "awesome-postgres",
+    "2115129": "bustub",
+    "2489303": "awesome-database-learning",
+    "2221997": "awesome-database-learning",
+    "2451327": "awesome-distributed-systems",
+    "2186651": "system-design-101",
+    "2256242": "bustub",
+    "2351128": "awesome-postgres",
+    "2318606": "awesome-distributed-systems",
+    "2388709": "modular-monolith-with-ddd",
+    "2116574": "computer-science",
+    "2220113": "developer-roadmap",
+    "2126081": "tech-interview-handbook",
+    "2160616": "prompt-engineering-guide"
+  },
+  "labGuide": {
+    "cache": "system-design-primer",
+    "connection-pool": "developer-roadmap",
+    "retry": "public-apis",
+    "stampede": "awesome-redis",
+    "index-scan": "awesome-database-learning",
+    "replica-lag": "talent-plan",
+    "rate-limit": "api-guidelines",
+    "queue": "awesome-scalability",
+    "load-balancer": "system-design",
+    "idempotency": "system-design-101"
+  },
+  "samples": {
+    "system-design-primer": {
+      "vi": [
+        "Khóa link lúc 09:00, cache còn 59 phút. Lúc 09:00:11 có được chuyển hướng?",
+        "Tách địa chỉ đích khỏi quyền chuyển hướng. Chỉ dùng bằng chứng quyền còn hiệu lực trong ngân sách 10 giây, kể cả sai số đồng hồ. Nếu hết hạn mà nguồn quyền gặp lỗi, dừng chuyển hướng. Đổi lại, link hợp lệ cũng có thể tạm ngừng."
+      ],
+      "en": [
+        "A link is blocked at 09:00 with 59 minutes of cache left. Can it redirect at 09:00:11?",
+        "Cache the destination separately from permission. Accept proof of permission only within ten seconds, including clock uncertainty. If proof expires and the authority is down, stop redirecting. Some valid links may also pause."
+      ]
+    },
+    "system-design-101": {
+      "vi": [
+        "Đã thu tiền nhưng mất phản hồi. Người mua bấm lại thì sao?",
+        "Đặt khóa cho lần thanh toán trước khi gửi. Khi thử lại, giữ nguyên khóa và nội dung. Nếu nhà cung cấp chưa xác nhận kết quả, hiển thị trạng thái đang đối soát và tra giao dịch cũ trước khi thu tiếp."
+      ],
+      "en": [
+        "Payment succeeded but the reply was lost. What if the buyer taps again?",
+        "Assign a key to the payment before sending it. Retry with the same key and payload. If the provider has not confirmed the outcome, show a pending state and reconcile the original transaction before charging again."
+      ]
+    },
+    "tech-interview-handbook": {
+      "vi": [
+        "Bạn đã quyết định gì trong dự án?",
+        "Thử thay câu “nhóm em thêm cache” bằng một quyết định cụ thể. Ví dụ, bạn chỉ cache danh mục, giữ tồn kho đọc từ nguồn và đo lại số lượt truy vấn. Khi phỏng vấn, nêu rõ điều bạn đã đo và điều còn chưa biết."
+      ],
+      "en": [
+        "Which decision was yours?",
+        "Replace “we added caching” with one decision. For example, cache the catalog, read stock from the source, and measure query volume again. Separate what you measured from what remains unknown."
+      ]
+    },
+    "prompt-engineering-guide": {
+      "vi": [
+        "Đổi cách hỏi, kết quả còn đúng không?",
+        "Giữ riêng một nhóm câu hỏi chưa dùng để chỉnh prompt. Thêm lỗi gõ, cách nói tắt và câu thiếu dữ kiện. Chấm riêng câu trả lời đúng và trường hợp cần hỏi lại."
+      ],
+      "en": [
+        "Does the answer survive a paraphrase?",
+        "Hold out queries you never use for tuning. Include typos, abbreviations and missing context. Score correct answers and appropriate requests for clarification separately."
+      ]
+    },
+    "papers-we-love": {
+      "vi": [
+        "Nhanh gấp 10 lần trên tải nào?",
+        "Giữ cùng tập dữ liệu, phần cứng và mức đồng thời. Ghi cả độ trễ p95 và tỷ lệ lỗi. Nếu kết quả chỉ đúng khi dữ liệu nằm hết trong RAM, hãy nêu điều kiện ấy khi đề xuất áp dụng."
+      ],
+      "en": [
+        "Ten times faster under which workload?",
+        "Match the dataset, hardware and concurrency. Record p95 latency and error rate. If the gain only holds when the data fits in RAM, say so in your recommendation."
+      ]
+    },
+    "spec-kit": {
+      "vi": [
+        "Nếu bỏ tính năng này, ai gặp khó khăn?",
+        "Trước khi nhờ AI viết code, mô tả một người dùng, thao tác đang bị cản trở và điều kiện để coi là đã giải quyết. Đưa thêm một trường hợp nằm ngoài phạm vi để cả nhóm thống nhất lúc nào nên dừng."
+      ],
+      "en": [
+        "Who would miss this feature?",
+        "Before asking AI for code, name one user, the blocked action and a test for success. Include one out-of-scope case so the team knows when to stop."
+      ]
+    },
+    "developer-roadmap": {
+      "vi": [
+        "Có 4 tiến trình, mỗi pool cho phép 30 kết nối. Database cấp 100 chỗ. Có an toàn?",
+        "Bốn pool có thể đòi 120 kết nối. Nếu giữ lại 20 chỗ cho việc khác, mỗi tiến trình chỉ còn 20 khi chia đều. Đo thời gian chờ lấy kết nối và nhớ tính cả tiến trình mới lúc deploy."
+      ],
+      "en": [
+        "Four workers each allow 30 connections. Is a budget of 100 enough?",
+        "The pools can request 120 connections. Reserving 20 for other work leaves 20 per worker with an even split. Measure acquisition wait and include overlapping workers during a rollout."
+      ]
+    },
+    "system-design": {
+      "vi": [
+        "Request chậm trước hay sau khi vào ứng dụng?",
+        "Ghi thời gian tại proxy và lúc handler bắt đầu với cùng request ID. So sánh trên các đồng hồ đã đồng bộ trước khi kết luận ứng dụng chậm."
+      ],
+      "en": [
+        "Did the delay start before the handler?",
+        "Correlate the proxy and handler timestamps with a request ID. Check clock alignment before blaming application code."
+      ]
+    },
+    "awesome-scalability": {
+      "vi": [
+        "Mỗi giây đến 120 việc, xử lý được 100. Nghỉ nhận việc sau một phút thì mất bao lâu để dọn hết?",
+        "Bắt đầu từ hàng rỗng, sau một phút tồn 1.200 việc. Khi ngừng nhận, cần thêm 12 giây ở tốc độ cũ. Nếu vẫn nhận 100 việc mỗi giây thì hàng chờ không giảm."
+      ],
+      "en": [
+        "120 jobs arrive per second and 100 finish. After a minute, how long to drain if arrivals stop?",
+        "Starting empty, the backlog grows to 1,200 jobs. At the same service rate, draining takes 12 more seconds with no arrivals. If 100 jobs still arrive each second, the backlog stays flat."
+      ]
+    },
+    "api-guidelines": {
+      "vi": [
+        "Đổi thuộc tính bắt buộc từ số sang chuỗi. Chỉ cần cập nhật tài liệu?",
+        "Chạy lại client cũ với phản hồi mới. Nếu bộ giải mã từ chối chuỗi, thêm trường mới, duy trì trường cũ rồi đo mức sử dụng trước khi gỡ. Viết ca kiểm thử cho cả hai phiên bản."
+      ],
+      "en": [
+        "A required number becomes a string. Is a documentation update enough?",
+        "Run an old client against the new response. If decoding fails, add a separate field and preserve the old one until consumers migrate. Keep a contract test for both versions."
+      ]
+    },
+    "bustub": {
+      "vi": [
+        "Trang 8 KiB có chứa được đúng 64 dòng dài 128 byte?",
+        "64 dòng chiếm hết 8.192 byte. Chỉ cần thêm 24 byte tiêu đề và 4 byte cho mỗi vị trí, giới hạn trong mô hình này là 61 dòng. Đo cả phần quản lý trước khi ước lượng số trang."
+      ],
+      "en": [
+        "Can an 8 KiB page hold exactly 64 rows of 128 bytes?",
+        "The rows alone fill 8,192 bytes. With a 24-byte header and four bytes per slot, this model fits only 61 rows. Include bookkeeping before estimating page count."
+      ]
+    },
+    "talent-plan": {
+      "vi": [
+        "Vừa đổi tên xong, tải lại lại thấy tên cũ. Cần đọc ở đâu?",
+        "Giữ mốc ghi thành công trong phiên. Nếu replica chưa áp dụng tới mốc đó, chờ có giới hạn rồi đọc từ primary. Theo dõi tỷ lệ phải quay về primary khi độ trễ nhân bản tăng."
+      ],
+      "en": [
+        "The old name reappears after a successful edit. Where should the next read go?",
+        "Keep a write position in the session. If the replica has not applied it, wait within a small budget and fall back to the primary. Monitor how often that happens as replication lag rises."
+      ]
+    },
+    "public-apis": {
+      "vi": [
+        "Còn 350 ms. Có nên đợi 150 ms rồi thử lại với timeout 300 ms?",
+        "Lịch này cần tối đa 450 ms. Sau khi chờ, chỉ còn 200 ms kể cả thời gian trả lời. Đặt deadline chung và chỉ thử lại khi thao tác an toàn, còn đủ thời gian và lỗi có khả năng tự hết."
+      ],
+      "en": [
+        "350 ms remain. Can you wait 150 ms and retry with a 300 ms timeout?",
+        "That plan can take 450 ms. After waiting, only 200 ms remain including reply overhead. Use one deadline and retry only safe operations when the error looks transient and time remains."
+      ]
+    },
+    "awesome-distributed-systems": {
+      "vi": [
+        "Leader cũ trở lại thì sao?",
+        "Gắn nhiệm kỳ vào lệnh ghi và kiểm tra tại nơi nhận. Mô phỏng một lệnh bị trễ từ nhiệm kỳ cũ sau khi leader mới đã ghi thành công."
+      ],
+      "en": [
+        "What if the old leader comes back?",
+        "Fence writes at the receiver with a monotonically increasing term. Delay an old write until the new leader has already written."
+      ]
+    },
+    "modular-monolith-with-ddd": {
+      "vi": [
+        "Hai module có thể tự cập nhật cùng một đơn?",
+        "Chỉ định module sở hữu trạng thái đơn. Module khác gửi yêu cầu thay đổi qua giao diện công khai và phản ứng với sự kiện đã xác nhận."
+      ],
+      "en": [
+        "Should two modules update one order?",
+        "Assign ownership of order state. Other modules request changes through the public interface and react to confirmed events."
+      ]
+    },
+    "awesome-postgres": {
+      "vi": [
+        "Đã có backup, có cần WAL?",
+        "Thử khôi phục tới một thời điểm sau bản sao nền. Kiểm tra chuỗi WAL có liên tục đến mốc đó và xác minh dữ liệu bằng một giao dịch mẫu."
+      ],
+      "en": [
+        "Is a base backup enough?",
+        "Restore to a time after the base backup. Check WAL continuity through the target time and verify a known transaction."
+      ]
+    },
+    "awesome-redis": {
+      "vi": [
+        "10.000 lượt cùng trượt cache cho một khóa trên 8 máy. Gộp trong từng máy giảm còn bao nhiêu?",
+        "Nếu mọi lượt chồng nhau và mỗi máy chỉ chạy một lần nạp, tối đa 8 lần đọc nguồn trong đợt này. Khi nguồn lỗi, cần giới hạn thời gian chờ để các lượt thử lại không đồng loạt quay về."
+      ],
+      "en": [
+        "10,000 overlapping misses for one key hit eight hosts. What does local coalescing buy?",
+        "If each host runs at most one fill and all requests overlap, the burst triggers at most eight origin reads. Bound waiter time and spread retries if the origin fails."
+      ]
+    },
+    "awesome-database-learning": {
+      "vi": [
+        "Có index nhưng truy vấn lấy 90% bảng. Ép dùng index có nhanh hơn?",
+        "So sánh số dòng ước lượng và thực tế trên bản dữ liệu thử. Khi cần lấy nhiều cột ngoài index, đọc tuần tự có thể rẻ hơn hàng loạt lần tìm lại dòng. Đo số trang đọc ở cả hai kế hoạch."
+      ],
+      "en": [
+        "A query returns 90% of the table. Would forcing an index help?",
+        "Compare estimated and actual row counts on test data. When many columns live outside the index, a sequential scan can cost less than repeated row lookups. Compare page reads for both plans."
+      ]
+    }
   }
 }
