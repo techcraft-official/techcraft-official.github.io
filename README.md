@@ -2,17 +2,23 @@
 
 [Học bằng tiếng Việt](https://techcraft-official.github.io/vi/?utm_source=github) · [Learn in English](https://techcraft-official.github.io/en/?utm_source=github)
 
-[API timeout dù CPU thấp](https://techcraft-official.github.io/vi/?utm_source=github#case-pool) · [Trace a slow API request](https://techcraft-official.github.io/en/?utm_source=github#case-pool)
+[API timeout dù CPU thấp](https://techcraft-official.github.io/cases/connection-pool/vi/?utm_source=github) · [Trace a slow API request](https://techcraft-official.github.io/cases/connection-pool/en/?utm_source=github)
 
 This repository powers the root GitHub Pages site for **TechCraft** at **[https://techcraft-official.github.io/](https://techcraft-official.github.io/)**.
 
 [Cách chọn tài liệu và 7 mẫu miễn phí](https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW.md) · [Review method and 7 free templates](https://github.com/techcraft-official/awesome-engineering/blob/main/REVIEW.en.md)
+
+[Thanh toán Pending](https://techcraft-official.github.io/cases/payment-pending/vi/?utm_source=github) · [Payment Pending](https://techcraft-official.github.io/cases/payment-pending/en/?utm_source=github)
+
+[Xóa nửa bảng](https://techcraft-official.github.io/cases/postgresql-vacuum/vi/?utm_source=github) · [PostgreSQL VACUUM](https://techcraft-official.github.io/cases/postgresql-vacuum/en/?utm_source=github)
 
 ## Engineering Playgrounds
 
 [Thử 10 bài tương tác](https://techcraft-official.github.io/vi/?utm_source=github#labs) · [Explore 10 interactive challenges](https://techcraft-official.github.io/en/?utm_source=github#labs)
 
 Can a retry charge a customer twice? [Try the payment simulation](https://techcraft-official.github.io/playgrounds/idempotency/en/?utm_source=github) · [Thử mô phỏng thanh toán](https://techcraft-official.github.io/playgrounds/idempotency/vi/?utm_source=github)
+
+[Chạy 6 lab bằng Python](https://github.com/techcraft-official/production-incident-handbook/tree/main/production-failure-labs) · [Run the six labs](https://github.com/techcraft-official/production-incident-handbook/blob/main/production-failure-labs/README.en.md) · Cache stampede · 8 → 1 lượt đọc nguồn trong mô hình thử nghiệm / origin reads in the simulation.
 
 ## What lives here
 

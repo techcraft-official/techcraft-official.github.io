@@ -22,4 +22,10 @@
 <url><loc>https://techcraft-official.github.io/playgrounds/load-balancer/en/</loc></url>
 <url><loc>https://techcraft-official.github.io/playgrounds/idempotency/vi/</loc></url>
 <url><loc>https://techcraft-official.github.io/playgrounds/idempotency/en/</loc></url>
+<url><loc>https://techcraft-official.github.io/cases/connection-pool/vi/</loc></url>
+<url><loc>https://techcraft-official.github.io/cases/connection-pool/en/</loc></url>
+<url><loc>https://techcraft-official.github.io/cases/postgresql-vacuum/vi/</loc></url>
+<url><loc>https://techcraft-official.github.io/cases/postgresql-vacuum/en/</loc></url>
+<url><loc>https://techcraft-official.github.io/cases/payment-pending/vi/</loc></url>
+<url><loc>https://techcraft-official.github.io/cases/payment-pending/en/</loc></url>
 </urlset>

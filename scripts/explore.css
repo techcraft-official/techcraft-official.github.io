@@ -36,3 +36,43 @@
 .case-route .incident-flow{color:var(--accent-fg);background:var(--canvas-subtle);padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.55}
 .case-route div>p{margin-top:2px}
 @media(min-width:681px){.case-route[open]{grid-column:1/-1}.case-route[open]>div{max-width:72ch}}
+
+.case-page{width:min(100% - 24px,760px);margin:18px auto 56px}
+.case-page article{margin-top:12px;background:var(--canvas-default)}
+.case-page h1{font-size:clamp(21px,4vw,30px);line-height:1.28;margin:20px 16px 14px;letter-spacing:-.02em}
+.case-route .case-content{padding:0 16px 16px;font-size:16px;line-height:1.55}
+.case-route .case-content .incident-flow{margin-bottom:12px}
+.case-model,.case-learning{border-top:1px solid var(--border-default);margin-top:14px;padding-top:6px}
+.case-content .case-model h3,.case-content h3{font-size:16px}
+.case-model output{display:block;margin:12px 0;padding:12px;background:var(--canvas-subtle);border-radius:8px;border-left:3px solid var(--accent-fg);font-size:15px}
+.case-model output strong{color:var(--accent-fg)}
+.case-kpi,.case-actions,.case-controls{display:flex;flex-wrap:wrap;gap:8px}
+.case-kpi{margin-bottom:8px;font-size:13px;justify-content:space-between}
+.case-actions{margin:14px 0}
+.case-actions>*{flex:1 1 auto;justify-content:center}
+.case-content button,.case-content .case-origin{font:inherit;font-size:14px;cursor:pointer;border-radius:7px;min-height:44px;padding:8px 12px;font-weight:600}
+.case-content button{background:var(--canvas-subtle);color:var(--fg-default);border:1px solid var(--border-default)}
+.case-content button:disabled{opacity:.48;cursor:default}
+.case-content button:enabled:hover,.case-content button:focus-visible{border-color:var(--accent-fg)}
+.case-controls button{flex:1 1 130px}
+.case-controls button[value=reset]{flex-basis:100%;font-weight:400}
+.case-content .case-actions a.case-origin{display:flex;background:var(--success-emphasis);color:white}
+.case-content .case-learning .case-video{color:var(--attention-fg)}
+.case-content .case-learning .case-read{color:var(--accent-fg);font-weight:650}
+.case-method summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent-fg);gap:8px}
+.case-method summary:before{content:"+"}
+.case-method[open] summary:before{content:"−"}
+.case-content input{width:100%;min-height:44px;accent-color:var(--accent-fg)}
+.case-model [type=range]{display:block;margin:0}
+.case-content [hidden]{display:none}
+.case-model p{font-size:14px}
+@media(max-width:480px){.case-route .case-content{padding:0 12px 12px}.case-page h1{margin:14px 12px}.case-controls button{flex-basis:104px}}
+
+.case-route .case-method summary:after{content:none}
+.case-route .case-method[open] summary:before{content:"−"}
+#proof{margin:16px 0;padding:14px 16px;border:1px solid var(--border-default);background:var(--canvas-subtle);border-radius:8px;line-height:1.5;overflow-wrap:anywhere}
+#proof h3{font-size:16px}
+#proof p{margin:6px 0;font-size:14px}
+#proof code{display:block;margin:12px 0}
+#proof a,#proof summary{font-weight:600;cursor:pointer;min-height:44px;padding:11px 0;color:var(--accent-fg)}
+#proof a{display:inline-block;margin-right:14px}

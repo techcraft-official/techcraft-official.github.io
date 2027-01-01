@@ -34,7 +34,10 @@ GH_AWESOME_REPO_URL = "https://github.com/techcraft-official/awesome-engineering
 DI_HOME_URL = "https://www.patreon.com/cw/techcraft_official/membership"
 
 
-def build_index_html(locale: str = "") -> str:
+from case_pages import CASES, WIDGET, content, build_case_pages, path as case_path
+
+
+def build_index_html(locale: str = "", case_key: str = "") -> str:
     language = locale or "en"
     if not LEARNING["labs"]:
         raise ValueError("No playgrounds in learning.json")
@@ -46,6 +49,14 @@ def build_index_html(locale: str = "") -> str:
     page_title = "TechCraft · Học Backend và Database qua sự cố thực tế" if language == "vi" else "TechCraft · Engineering Hub"
     description = "Thử mô phỏng, giải tình huống và chọn lộ trình học Backend, Database và System Design cùng TechCraft." if language == "vi" else "Run simulations, work through production incidents and explore backend, database and system design learning paths."
     card = HUB_URL + "assets/social/hub-" + language + ".jpg"
+    alternates = {code: HUB_URL + (case_path(case_key,code).lstrip("/") if case_key else code+"/") for code in ("vi","en")}
+    if case_key:
+        note = CASES[case_key]
+        page_url = alternates[language]
+        page_title = note[language][0] + " · TechCraft"
+        description = note[language][2]
+        card = HUB_URL+"assets/social/"+note["slug"]+"-"+language+".jpg"
+    case_blocks = {k:{loc:content(k, loc) for loc in ("vi","en")}for k in CASES}
     return f"""<!DOCTYPE html>
 <html lang="{language}">
 <head>
@@ -55,10 +66,10 @@ def build_index_html(locale: str = "") -> str:
   <title>{page_title}</title>
   <meta name="description" content="{description}" />
   <link rel="canonical" href="{page_url}" />
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"CollectionPage","name":{json.dumps(page_title)},"url":"{page_url}","inLanguage":"{language}","publisher":{{"@type":"Organization","name":"TechCraft"}}}}</script>
-  <link rel="alternate" hreflang="vi" href="{HUB_URL}vi/" />
-  <link rel="alternate" hreflang="en" href="{HUB_URL}en/" />
-  <link rel="alternate" hreflang="x-default" href="{HUB_URL}" />
+  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"{'Article' if case_key else 'CollectionPage'}","name":{json.dumps(page_title)},"url":"{page_url}","inLanguage":"{language}","publisher":{{"@type":"Organization","name":"TechCraft"}}}}</script>
+  <link rel="alternate" hreflang="vi" href="{alternates['vi']}" />
+  <link rel="alternate" hreflang="en" href="{alternates['en']}" />
+  <link rel="alternate" hreflang="x-default" href="{alternates['en'] if case_key else HUB_URL}" />
   <meta property="og:title" content="{page_title}" />
   <meta property="og:description" content="{description}" />
   <meta property="og:image" content="{card}" />
@@ -66,7 +77,7 @@ def build_index_html(locale: str = "") -> str:
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="{"vi_VN" if language == "vi" else "en_US"}" />
   <meta property="og:url" content="{page_url}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{'article' if case_key else 'website'}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="{card}" />
   <link rel="icon" type="image/png" href="/assets/techcraft-logo.png" />
@@ -800,7 +811,7 @@ def build_index_html(locale: str = "") -> str:
             <rect x="0" y="79" width="268" height="40" rx="7" fill="var(--insider-bg)" stroke="var(--accent-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
             <rect x="10" y="89" width="6" height="20" rx="3" fill="var(--accent-fg)"/>
             <text x="24" y="97" fill="var(--insider-fg)" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">2. Dev Insider (Patreon)</text>
-            <text x="24" y="111" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">18 collections · Free sample</text>
+            <text x="24" y="111" fill="var(--fg-muted)" font-family="-apple-system, Segoe UI, sans-serif" font-size="9.5">18 topics · Free sample</text>
             <path d="M134 119v13" stroke="var(--attention-fg)" stroke-width="1.6" stroke-linecap="round"/>
             <path d="M130 128l4 5 4-5" stroke="var(--attention-fg)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="0" y="134" width="268" height="40" rx="7" fill="var(--udemy-hl-bg)" stroke="var(--attention-fg)" stroke-opacity="0.8" stroke-width="1.2"/>
@@ -875,6 +886,15 @@ def build_index_html(locale: str = "") -> str:
         <a class="section-lnk" id="paths-org-lnk" href="{GH_ORG_URL}" target="_blank" rel="noopener noreferrer">Browse all 6 Open-Source repos on GitHub Org ↗</a>
       </div>
       <div id="case-routes"></div>
+      <aside id="proof">
+        <h3 id="proof-title"></h3><p id="proof-facts"></p>
+        <details><summary id="proof-toggle"></summary>
+          <p id="proof-result"></p>
+          <code>python -X utf8 labs.py all --lang {language}</code>
+          <a id="proof-code" href="https://github.com/techcraft-official/production-incident-handbook/tree/main/production-failure-labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a id="proof-review" href="{GH_AWESOME_REPO_URL}/blob/main/REVIEW.md" target="_blank" rel="noopener noreferrer">Review ↗</a>
+        </details>
+      </aside>
       <details><summary id="all-topics">More resources by discipline</summary>
       <div class="grid-2" id="paths-grid"></div></details>
     </section>
@@ -1065,8 +1085,8 @@ def build_index_html(locale: str = "") -> str:
            en: "Open-source roadmaps, Mermaid diagrams, incident playbooks & curated directory.",
            vi: "Kho mã nguồn mở: lộ trình học, sơ đồ kiến trúc, playbook sự cố & danh bạ 101 repo." }},
         {{ name: "Patreon · Dev Insider", handle: "techcraft_official", url: "{DI_HOME_URL}", color: "#f78166",
-           en: "Explore 18 collections in Vietnamese, from backend internals to payment systems. Start with a free lesson.",
-           vi: "18 bộ bài từ cách server xử lý request đến thiết kế thanh toán. Bắt đầu với bài miễn phí." }},
+           en: "Explore 18 topics in Vietnamese, from backend internals to payment systems. Start with a free lesson.",
+           vi: "18 chủ đề từ cách server xử lý request đến thiết kế thanh toán. Bắt đầu với bài miễn phí." }},
         {{ name: "YouTube", handle: "@TechCraftOfficial", url: "https://www.youtube.com/@TechCraftOfficial?source=github", color: "#ff4e45",
            en: "Long-form visual explanations and concise Shorts on backend, databases & system design.",
            vi: "Video giải thích trực quan chuyên sâu & Shorts ngắn về Backend, Database và System Design." }},
@@ -1254,6 +1274,9 @@ def build_index_html(locale: str = "") -> str:
 
       const learning={learning_json};
       {(SCRIPT_DIR / "learning.js").read_text(encoding="utf8")}
+      const incidentNotes = {json.dumps(CASES,ensure_ascii=False)};
+      const caseBlocks = {json.dumps(case_blocks,ensure_ascii=False)};
+      {WIDGET}
       {(SCRIPT_DIR / "explore.js").read_text(encoding="utf8")}
       const insiderGroups = {insider_json};
       window.addEventListener("pageshow",e=>{{if(e.persisted)renderInsider()}});
@@ -1263,7 +1286,7 @@ def build_index_html(locale: str = "") -> str:
       function renderInsider() {{
         const vi = lang==="vi";
         const choose = (a,b) => vi ? a : b;
-        el("hero-read").textContent = choose(insiderCount+" bộ bài · Đọc thử miễn phí",insiderCount+" collections in Vietnamese · Free preview");
+        el("hero-read").textContent = choose(insiderCount+" chủ đề · Đọc thử miễn phí",insiderCount+" topics in Vietnamese · Free preview");
         el("di-d").textContent = choose("Một request đi qua server như thế nào?", "How does a request travel through a server?");
         el("di-preview").textContent = choose("Đọc miễn phí bài đầu ↗", "Read free lesson (VI) ↗");
         const pick=el("reading-pick");
@@ -1280,7 +1303,7 @@ def build_index_html(locale: str = "") -> str:
             lastSuggestion=id;
             const [,title,vn,en]=insiderGroups[index][2].find(item=>item[0]===id);
             pick.hidden=false;
-            pick.innerHTML='<small>'+basedOn+'</small><a target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/collection/'+id+'"><span>'+esc(choose(vn,en))+'</span><b>'+choose("Xem ","Explore ")+esc(title)+choose(" ↗"," · VI ↗")+'</b></a>';
+            pick.innerHTML='<small>'+basedOn+'</small><a target="_blank" rel="noopener noreferrer" href="'+insiderUrl(id)+'"><span>'+esc(choose(vn,en))+'</span><b>'+choose("Xem ","Explore ")+esc(title)+choose(" ↗"," · VI ↗")+'</b></a>';
             el("hero-read").textContent=choose("Học tiếp · ","Up next · ")+title;
           }}
         }} catch {{}}
@@ -1290,7 +1313,7 @@ def build_index_html(locale: str = "") -> str:
         el("di-public").textContent=choose("Miễn phí · Làm bài trên Hub, thử 10 mô phỏng và đọc bài mẫu. Trên Patreon, hội viên miễn phí cũng đọc được bộ AI-Proof Engineer.","Free · Try 10 simulations, work through cases and read samples. Free Patreon members can also read AI-Proof Engineer in Vietnamese.");
         el("di-paid").textContent=choose("Trả phí · Đọc thêm các bài thuộc gói đã chọn, ví dụ bài 6–15 của System Design Interview. Một số bài có tài liệu đính kèm. Xem phạm vi từng gói trên Patreon trước khi đăng ký.","Paid · Unlock posts in your tier, including eligible lessons such as System Design Interview 6–15. Some posts include attachments. Check tier access on Patreon before joining. Lessons are in Vietnamese.");
         el("di-select").textContent = choose("Bạn muốn tìm hiểu gì?", "What do you want to learn?");
-        el("di-all").textContent = choose("Xem cả "+insiderCount+" bộ trên Patreon ↗","View all "+insiderCount+" collections on Patreon ↗");
+        el("di-all").textContent = choose("Xem danh mục công khai trên Patreon ↗","Public collections on Patreon ↗");
         const paths = ["M7 6l-5 6 5 6M17 6l5 6-5 6M14 4l-4 16","M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0","M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4","M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14"];
         const groupBox = el("di-groups");
         groupBox.innerHTML = insiderGroups.map(([vn,en,items],i) =>
@@ -1300,7 +1323,7 @@ def build_index_html(locale: str = "") -> str:
           requestAnimationFrame(observeLinks);
           Array.from(groupBox.children).forEach((btn,i)=>btn.setAttribute("aria-pressed", String(i===activeGroup)));
           el("di-items").innerHTML = insiderGroups[activeGroup][2].map(([id,title,vn,en]) =>
-            `<a href="https://www.patreon.com/collection/${{id}}" target="_blank" rel="noopener noreferrer"><span><b>${{esc(title)}}</b><small>${{esc(choose(vn,en))}}</small></span><span aria-hidden="true">↗</span></a>`
+            `<a href="${{insiderUrl(id)}}" target="_blank" rel="noopener noreferrer"><span><b>${{esc(title)}}</b><small>${{esc(choose(vn,en))}}</small></span><span aria-hidden="true">↗</span></a>`
           ).join("");
         }}
         Array.from(groupBox.children).forEach((btn,i)=>btn.onclick=()=>{{activeGroup=i; draw();report("tc_collection_group",currentRepo(),{{group_index:i+1}})}});
@@ -1362,6 +1385,15 @@ def build_index_html(locale: str = "") -> str:
         el("paths-h").textContent = t.pathsH;
         el("paths-org-lnk").textContent = t.pathsOrgLnk;
         renderCases();
+        const proofVI=lang==="vi";
+        el("proof-title").textContent=proofVI?"TechCraft kiểm chứng thế nào?":"How does TechCraft check its examples?";
+        el("proof-facts").textContent=proofVI?"101 bài tập · 18 lộ trình · 10 mô phỏng · 3 tình huống chuyên sâu":"101 exercises · 18 learning paths · 10 simulations · 3 in-depth cases";
+        el("proof-toggle").textContent=proofVI?"Chạy 6 lab bằng Python và đối chiếu kết quả":"Reproduce six labs with Python";
+        el("proof-result").textContent=proofVI?"Trong mô hình thử nghiệm, gộp yêu cầu giảm lượt đọc nguồn từ 8 xuống 1. Chống trùng giảm số đơn vị bị trừ từ 200 xuống 100. Chạy trong thư mục production-failure-labs.":"In these simulations, coalescing reduced origin reads from 8 to 1. Deduplication reduced debited units from 200 to 100. Run from production-failure-labs.";
+        el("proof").querySelector("code").textContent="python -X utf8 labs.py all --lang "+lang;
+        el("proof-code").textContent=proofVI?"Xem mã và chạy lab ↗":"View code and run labs ↗";
+        el("proof-review").href="{GH_AWESOME_REPO_URL}/blob/main/REVIEW"+(proofVI?"":".en")+".md";
+        el("proof-review").textContent=proofVI?"Cách chọn nguồn ↗":"Source review policy ↗";
         el("paths-grid").innerHTML = GOAL_PATHS.map(gp => {{
           const chips = gp.links.map(lk => {{
             const href = lk.kind === "dir" ? `${{awUrl("cat=" + lk.cat)}}#directory-section` : lk.url;
@@ -1483,6 +1515,10 @@ def build_index_html(locale: str = "") -> str:
         }}
       }}
 
+      if(!location.hash && source==="facebook" && params.get("utm_campaign")==="production-cases"){{
+        const target=new Map([["page_01","pool"],["page_02","vacuum"],["page_03","pending"]]).get(params.get("utm_content"));
+        if(target)history.replaceState(history.state,"","#case-"+target);
+      }}
       render();
       requestAnimationFrame(jumpToHash);
       window.addEventListener("load", () => requestAnimationFrame(jumpToHash));
@@ -1610,6 +1646,7 @@ def main() -> None:
     items = "".join(f"<url><loc>{HUB_URL}{suffix}</loc></url>\n" for suffix in ("", "vi/", "en/"))
     items += "".join(f"<url><loc>{HUB_URL}playgrounds/{lab}/{lang}/</loc></url>\n"
                      for lab in (item["id"] for item in LEARNING["labs"]) for lang in ("vi", "en"))
+    items += "".join(f"<url><loc>{url}</loc></url>\n" for url in build_case_pages(REPO_ROOT,HUB_URL,build_index_html,ANALYTICS))
     namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
     (REPO_ROOT / "hub-sitemap.xml").write_text(f"<urlset {namespace}>\n{items}</urlset>\n", encoding="utf8", newline="\n")
     maps = "".join(f"<sitemap><loc>{HUB_URL}{name}</loc></sitemap>\n" for name in ("hub-sitemap.xml","awesome-engineering/sitemap.xml"))

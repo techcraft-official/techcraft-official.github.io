@@ -27,22 +27,43 @@ try {
         [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
   }
 } catch {}
+if((tagged||params.has("utm_campaign")) && !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type))prior=null;
 const source = tagged ? (sources.get(tagged) || "other") : prior?.source || (facebook ? "facebook" : instagram ? "instagram" : "other");
 const sourceKind = prior?.source === source ? prior.kind : tagged ?
   (params.has("utm_source") ? "utm" : "alias") : (facebook || instagram) ? "referrer" : "other";
 const isHubPath = path => ["/", "/index.html", "/vi/", "/en/"].includes(path);
 const onHub = isHubPath(location.pathname);
 // Restrict attribution to campaign placements. Never forward raw query text.
-const placementTag = value => /^(page|group|broadcast)_[0-9]{1,3}$/.test(value||"") ? value : "none";
+const campaigns = new Set(["engineering-playgrounds","production-cases","awesome-engineering"]);
+const campaignValue = params.get("utm_campaign");
+const campaignName = campaigns.has(campaignValue) ? campaignValue : campaigns.has(prior?.campaign) ? prior.campaign : "none";
+const labCodes=["cache","pool","retry","stampede","index-scan","replica-lag","rate-limit","queue","load-balancer","idempotency"];
+function placementTag(value){
+  if(/^(page|group|broadcast)_[0-9]{1,3}$/.test(value||""))return value;
+  if(campaignName!=="engineering-playgrounds")return "none";
+  const match=/^(?:(group|broadcast|page)_)?([a-z-]+)$/.exec(value||"");
+  if(!match)return "none";
+  const i=labCodes.indexOf(match[2]);
+  return i<0 ? "none" : (match[1]||"page")+"_"+String(i+1).padStart(2,"0");
+}
 const campaignSlot = source==="facebook" ? placementTag(params.get("utm_content") || prior?.slot) : "none";
+const casePage=document.querySelector("article.case-route");
+const validCase = id => /^case-(pending|pool|vacuum|index-scan|stampede)$/.test(id||"")?id:"none";
+const carriedCase=validCase(casePage?.id || prior?.incident);
+function insiderUrl(id){
+  const tag=new Map([[2186651,"PaymentSystem"],[2116449,"Caching101"],[2116484,"Redis101"]]).get(Number(id));
+  if(tag)return "https://www.patreon.com/techcraft_official/posts?filters%5Btag%5D=%23"+tag;
+  if(Number(id)===2116574)return "https://www.patreon.com/posts/155821288";
+  return "https://www.patreon.com/collection/"+id;
+}
 let entryRepo = prior?.entry || null;
 function visitState(repo) {
-  return {tcVisit:{source,kind:sourceKind,slot:campaignSlot,repo:repo||null,entry:entryRepo}};
+  return {tcVisit:{source,kind:sourceKind,slot:campaignSlot,campaign:campaignName,incident:carriedCase,repo:repo||null,entry:entryRepo}};
 }
 function rememberVisit(repo) {
   try { history.replaceState({...history.state,...visitState(repo)},""); } catch {}
 }
-if(onHub) rememberVisit(prior?.repo);
+if(onHub||casePage) rememberVisit(casePage ? currentRepo() : prior?.repo);
 let lastView;
 const seen = new WeakSet();
 function report(name, repo, fields = {}) {
@@ -52,8 +73,8 @@ function report(name, repo, fields = {}) {
   if (typeof window.gtag !== "function") return;
   window.gtag("event", name, {
     send_to: "G-8VWCJG1F0N",
-    tc_source: source, source_kind: sourceKind, campaign_slot: campaignSlot, repo_slug: repo || "none",
-    entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : location.pathname.includes("/topics/") ? "path" : repo ? "guide" : "directory",
+    tc_source: source, source_kind: sourceKind, campaign_slot: campaignSlot, tc_campaign:campaignName, case_id:carriedCase, repo_slug: repo || "none",
+    entry_repo: entryRepo || "none", page_kind: casePage ? "case" : lab ? "playground" : onHub ? "hub" : location.pathname.includes("/topics/") ? "path" : repo ? "guide" : "directory",
     guide_lang: lang, ...context, ...fields
   });
 }
@@ -77,7 +98,7 @@ document.addEventListener("submit", e=>{
   if(dest.origin!==location.origin)return;
   try {
     sessionStorage.setItem(handoffKey,JSON.stringify({time:Date.now(),path:dest.pathname,
-      source,kind:sourceKind,slot:campaignSlot,entry:entryRepo,repo:null}));
+      source,kind:sourceKind,slot:campaignSlot,campaign:campaignName,incident:carriedCase,entry:entryRepo,repo:null}));
   } catch {}
 },true);
 document.addEventListener("click", e => {
@@ -88,7 +109,7 @@ document.addEventListener("click", e => {
   if (a.matches("[data-guide]")) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
-      source,kind:sourceKind,slot:campaignSlot,entry:entryRepo,repo:currentRepo(),
+      source,kind:sourceKind,slot:campaignSlot,campaign:campaignName,incident:validCase(a.closest('.case-route')?.id||carriedCase),entry:entryRepo,repo:currentRepo(),
       catalog:a.hash === "#udemy" ? placement(a) : null}));
   } catch {}
 }, true);
@@ -113,9 +134,11 @@ function offerFields(a, kind, browse) {
     const course = a.pathname.slice(1).replace(/-udemy(?:-en)?$/, "");
     return {click_target:course, offer_kind:"course", course_lang:course==="payment" && a.pathname.endsWith("-en") ? "en":"vi"};
   }
+  const tag=new URL(a.href).searchParams.get("filters[tag]");
+  if(["#PaymentSystem","#Redis101","#Caching101"].includes(tag))return {click_target:"tag_"+tag.slice(1),offer_kind:"topic"};
   const series = a.pathname.match(/^\/collection\/(\d+)\/?$/);
   const post = a.pathname.match(/^\/posts\/(\d+)/);
-  if (post) return {click_target:"post_"+post[1],offer_kind:post[1]==="155821288" ? "free_sample":"article"};
+  if (post) return {click_target:"post_"+post[1],offer_kind:["155821288","160402749"].includes(post[1]) ? "free_sample":"article"};
   if (series) return {click_target:"series_"+series[1],offer_kind:"collection"};
   if (a.pathname.endsWith("/collections")) return {click_target:"collections",offer_kind:"catalog"};
   return {click_target:"membership",offer_kind:"membership"};
@@ -125,7 +148,7 @@ function trackOfferView(a) {
   if (kind!=="dev_insider" && kind!=="udemy") return;
   const browse = a.origin===location.origin && ["#udemy","#dev-insider"].includes(a.hash);
   report("tc_offer_view",currentRepo(),{
-    offer_product:kind, case_id:a.closest(".case-route")?.id || "none", cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
+    offer_product:kind, case_id:a.closest(".case-route")?.id || carriedCase, cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
   });
 }
 function trackClick(a) {

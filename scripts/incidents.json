@@ -1,0 +1,68 @@
+{
+  "pool": {
+    "vi": [
+      "API timeout dù CPU database chỉ 20%",
+      "Proxy → Chờ pool → SQL → Phản hồi",
+      "Ngân sách 1.000 ms. Một request mất 40 ms ở proxy, 950 ms chờ kết nối và 20 ms chạy SQL. Tổng 1.010 ms, dù truy vấn rất nhanh.",
+      "Giữ nguyên tải. Tách thời gian đợi pool khỏi thời gian giữ kết nối. Kiểm tra xem ứng dụng có giữ kết nối trong lúc gọi dịch vụ ngoài hay không.",
+      "Nếu có thể tách lời gọi mạng khỏi giao dịch mà vẫn giữ đúng nghiệp vụ, hãy đo lại ở cùng tải. Với thời gian chờ còn 300 ms và các phần khác giữ nguyên, tổng sẽ là 360 ms. Theo dõi cả lỗi và p95.",
+      "Nếu bản thân database đã quá tải, tăng số kết nối có thể kéo dài thời gian chạy SQL."
+    ],
+    "en": [
+      "API timeout at 20% database CPU",
+      "Proxy → Pool wait → SQL → Response",
+      "With a 1,000 ms budget, one request spends 40 ms at the proxy, 950 ms waiting for a connection and 20 ms on SQL. Even fast SQL leaves a total of 1,010 ms.",
+      "Keep the load fixed. Measure pool wait and connection hold time separately. Check for connections held during external calls.",
+      "If business rules allow moving network calls outside the transaction, retest at the same load. Cutting the wait to 300 ms with everything else fixed gives 360 ms total. Check error rate and p95 too.",
+      "If the database is already saturated, adding connections can slow down queries."
+    ],
+    "source": "production-incident-handbook/blob/main/playbooks/01-api-timeout-low-db-cpu.md",
+    "slug": "connection-pool",
+    "lab": "connection-pool",
+    "repo": "developer-roadmap"
+  },
+  "vacuum": {
+    "vi": [
+      "Xóa nửa bảng, vì sao ổ đĩa vẫn đầy?",
+      "Snapshot cũ → DELETE → VACUUM → Tái sử dụng",
+      "Một bảng thử nghiệm có một triệu dòng. Phiên A giữ snapshot trước khi phiên B xóa 500.000 dòng và commit. Phiên đọc mới thấy nửa triệu dòng, còn kích thước tệp gần như cũ.",
+      "Trên dữ liệu thử, giữ một snapshot REPEATABLE READ bằng cách đọc bảng ở A. So số dòng A thấy với một phiên mới. Kiểm tra tuổi giao dịch, n_dead_tup ước tính và pg_relation_size của bảng.",
+      "Kết thúc phiên thử A. Khi không còn snapshot cần các dòng cũ, chạy VACUUM thường trên bảng thử và ghi thêm dữ liệu tương tự. Quan sát khả năng dùng lại chỗ trống và tốc độ tăng tệp.",
+      "VACUUM thường không đảm bảo trả dung lượng về hệ điều hành. Đừng chọn VACUUM FULL chỉ từ biểu đồ ổ đĩa. Viết lại bảng cần khóa mạnh và thêm dung lượng."
+    ],
+    "en": [
+      "Half the rows are gone. Why is the disk still full?",
+      "Old snapshot → DELETE → VACUUM → Reuse",
+      "A test table has a million rows. A holds an earlier snapshot while B deletes 500,000 rows and commits. A fresh reader sees half a million rows, but the file barely shrinks.",
+      "In a sandbox, read the table in a REPEATABLE READ transaction in A. Compare its count with a fresh session. Inspect transaction age, estimated n_dead_tup and the table’s pg_relation_size.",
+      "End A. Once no snapshot needs those versions, run ordinary VACUUM on the test table and insert similar data. Check space reuse and file growth.",
+      "Ordinary VACUUM does not guarantee returning space to the OS. A disk chart alone cannot justify VACUUM FULL. Rewriting a table takes a strong lock and extra space."
+    ],
+    "source": "database-internals/blob/main/02-mvcc-and-autovacuum/README.md",
+    "slug": "postgresql-vacuum",
+    "lab": null,
+    "repo": "build-your-own-x"
+  },
+  "pending": {
+    "vi": [
+      "Đã trừ tiền, đơn vẫn Pending",
+      "Yêu cầu → Timeout → Đối soát → Cập nhật",
+      "Cổng ghi nhận thành công sau 2 giây. API timeout ở giây thứ 3. Webhook đến ở giây thứ 12. Trong 9 giây chờ, khách bấm thanh toán lại.",
+      "Tra mã giao dịch trên cổng và mã đơn nội bộ. Khi trạng thái chưa rõ, hiển thị đang xác minh. Không tạo giao dịch mới chỉ vì client mất phản hồi.",
+      "Mô phỏng mất phản hồi, sau đó phát cùng webhook hai lần. Xác thực sự kiện, ghi mã sự kiện cùng thay đổi trạng thái trong một giao dịch và chặn chuyển trạng thái lặp theo mã thanh toán. Kiểm tra một lần thu tiền và một lần giao hàng.",
+      "Nếu webhook không đến, cần tác vụ đối soát. Khóa chống trùng hết hạn không chứng minh giao dịch cũ thất bại."
+    ],
+    "en": [
+      "Payment succeeded but the order is pending",
+      "Request → Timeout → Reconcile → Update",
+      "The gateway records success at 2 s. The API times out at 3 s. A webhook arrives at 12 s. During that nine-second gap the customer taps Pay again.",
+      "Look up the gateway transaction and internal order. Show a verification state while the outcome is unknown. A lost response alone cannot justify a new charge.",
+      "Drop the response and replay the same webhook twice. Authenticate it, record its event ID atomically with the state update and guard against duplicate transitions for that payment. Verify one charge and one fulfillment.",
+      "Reconcile separately if the webhook never arrives. An expired idempotency key does not establish that the previous charge failed."
+    ],
+    "source": "distributed-systems-patterns/blob/main/patterns/01-idempotency-key.md",
+    "slug": "payment-pending",
+    "lab": "idempotency",
+    "repo": "system-design-101"
+  }
+}
