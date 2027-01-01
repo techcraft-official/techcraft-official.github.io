@@ -1208,6 +1208,7 @@ def build_index_html(locale: str = "") -> str:
         if (a.closest("#open-example")) return "hub_preview";
         if (a.closest("#reading-pick")) return "recent_guide";
         if (a.closest("#di-items")) return "collection_list";
+        if (a.closest(".case-route")) return "case_study";
         if (a.closest("#udemy-list")) return "course_list";
         if (a.closest("#dev-insider")) return "hub_insider";
         return a.closest(".study-bar") ? "bar" : a.closest(".spotlight") ? "guide" :

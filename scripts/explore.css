@@ -30,3 +30,9 @@
 #learning .course-info summary{font-size:13px;font-weight:400;color:var(--fg-default);border-top:1px solid var(--border-muted);padding:8px 12px}
 .course-inner p:last-child{margin-bottom:0}
 #dev-insider #open-example[hidden]{display:none}
+
+.case-route{scroll-margin-top:12px}
+.case-route h3{font-size:14px;margin:12px 0 2px;font-weight:650}
+.case-route .incident-flow{color:var(--accent-fg);background:var(--canvas-subtle);padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.55}
+.case-route div>p{margin-top:2px}
+@media(min-width:681px){.case-route[open]{grid-column:1/-1}.case-route[open]>div{max-width:72ch}}

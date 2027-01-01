@@ -1,4 +1,8 @@
-# TechCraft Official Engineering Hub
+# TechCraft Engineering Hub
+
+[Học bằng tiếng Việt](https://techcraft-official.github.io/vi/?utm_source=github) · [Learn in English](https://techcraft-official.github.io/en/?utm_source=github)
+
+[API timeout dù CPU thấp](https://techcraft-official.github.io/vi/?utm_source=github#case-pool) · [Trace a slow API request](https://techcraft-official.github.io/en/?utm_source=github#case-pool)
 
 This repository powers the root GitHub Pages site for **TechCraft** at **[https://techcraft-official.github.io/](https://techcraft-official.github.io/)**.
 

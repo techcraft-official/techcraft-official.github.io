@@ -32,9 +32,12 @@ const sourceKind = prior?.source === source ? prior.kind : tagged ?
   (params.has("utm_source") ? "utm" : "alias") : (facebook || instagram) ? "referrer" : "other";
 const isHubPath = path => ["/", "/index.html", "/vi/", "/en/"].includes(path);
 const onHub = isHubPath(location.pathname);
+// Restrict attribution to campaign placements. Never forward raw query text.
+const placementTag = value => /^(page|group|broadcast)_[0-9]{1,3}$/.test(value||"") ? value : "none";
+const campaignSlot = source==="facebook" ? placementTag(params.get("utm_content") || prior?.slot) : "none";
 let entryRepo = prior?.entry || null;
 function visitState(repo) {
-  return {tcVisit:{source,kind:sourceKind,repo:repo||null,entry:entryRepo}};
+  return {tcVisit:{source,kind:sourceKind,slot:campaignSlot,repo:repo||null,entry:entryRepo}};
 }
 function rememberVisit(repo) {
   try { history.replaceState({...history.state,...visitState(repo)},""); } catch {}
@@ -49,7 +52,7 @@ function report(name, repo, fields = {}) {
   if (typeof window.gtag !== "function") return;
   window.gtag("event", name, {
     send_to: "G-8VWCJG1F0N",
-    tc_source: source, source_kind: sourceKind, repo_slug: repo || "none",
+    tc_source: source, source_kind: sourceKind, campaign_slot: campaignSlot, repo_slug: repo || "none",
     entry_repo: entryRepo || "none", page_kind: lab ? "playground" : onHub ? "hub" : location.pathname.includes("/topics/") ? "path" : repo ? "guide" : "directory",
     guide_lang: lang, ...context, ...fields
   });
@@ -74,7 +77,7 @@ document.addEventListener("submit", e=>{
   if(dest.origin!==location.origin)return;
   try {
     sessionStorage.setItem(handoffKey,JSON.stringify({time:Date.now(),path:dest.pathname,
-      source,kind:sourceKind,entry:entryRepo,repo:null}));
+      source,kind:sourceKind,slot:campaignSlot,entry:entryRepo,repo:null}));
   } catch {}
 },true);
 document.addEventListener("click", e => {
@@ -85,7 +88,7 @@ document.addEventListener("click", e => {
   if (a.matches("[data-guide]")) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
-      source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
+      source,kind:sourceKind,slot:campaignSlot,entry:entryRepo,repo:currentRepo(),
       catalog:a.hash === "#udemy" ? placement(a) : null}));
   } catch {}
 }, true);
@@ -122,7 +125,7 @@ function trackOfferView(a) {
   if (kind!=="dev_insider" && kind!=="udemy") return;
   const browse = a.origin===location.origin && ["#udemy","#dev-insider"].includes(a.hash);
   report("tc_offer_view",currentRepo(),{
-    offer_product:kind, cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
+    offer_product:kind, case_id:a.closest(".case-route")?.id || "none", cta_position:placement(a),link_step:browse?"browse":"outbound",...offerFields(a,kind,browse)
   });
 }
 function trackClick(a) {
@@ -135,6 +138,8 @@ function trackClick(a) {
   emit(kind + "_click", {repo:a.dataset.lesson || repo, placement:position, step});
   if (browse && !onHub) return; // Report on arrival instead of racing page unload.
   const fields = {cta_position:position,link_step:step};
+  const incident=a.closest(".case-route");
+  if(incident)fields.case_id=incident.id;
   if (kind === "reading_guide" || kind === "github_repo") {
     report("tc_" + kind + "_click",repo,fields);
   } else if (kind === "dev_insider" || kind === "udemy") {
