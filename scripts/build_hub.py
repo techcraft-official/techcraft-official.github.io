@@ -668,6 +668,14 @@ def build_index_html(locale: str = "") -> str:
       #di-select {{margin-top:6px}}
     }}
     @media(max-width:360px){{#di-groups svg{{display:none}}}}
+    #reading-pick:not([hidden]) {{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--border-muted)}}
+    #reading-pick a {{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 0;gap:4px;line-height:1.45}}
+    #reading-pick span {{color:var(--fg-default);font-size:15px}}
+    #reading-pick small {{color:var(--fg-muted);font-size:13px}}
+    #reading-pick b {{color:white;background:#165fc8;display:block;padding:12px;border-radius:6px;text-align:center}}
+    #reading-pick a:hover b {{background:#124fa8}}
+    #reading-pick:not([hidden]) ~ .di-actions #di-preview {{color:var(--insider-fg);background:transparent;border-color:var(--border-default);box-shadow:none}}
+    #reading-pick:not([hidden]) ~ #di-d,#reading-pick:not([hidden]) ~ .di-kicker {{display:none}}
     #di-preview,#di-cta{{height:auto;min-height:44px;text-align:center;white-space:normal;padding:10px;line-height:1.4}}
     #learning .ud-btn-left small{{display:block;font-size:13px;color:var(--fg-muted);font-weight:400;line-height:1.4}}
     #learning .ud-btn-left strong{{font-size:14px;line-height:1.4}}
@@ -809,6 +817,7 @@ def build_index_html(locale: str = "") -> str:
         <details class="learn-card learn-di" id="dev-insider">
           <summary><strong>Dev Insider</strong><span id="hero-read">Preview articles</span></summary>
           <div class="learn-content">
+          <div id="reading-pick" hidden></div>
           <span class="di-kicker">Backend Internals · P01</span>
           <p id="di-d">How does a request travel through a server?</p>
           <div class="di-actions">
@@ -1189,6 +1198,7 @@ def build_index_html(locale: str = "") -> str:
       function placement(a) {{
         if (a.closest(".insight-preview")) return "preview";
         if (a.closest(".spot-next-step")) return "guide_end";
+        if (a.closest("#reading-pick")) return "recent_guide";
         if (a.closest("#di-items")) return "collection_list";
         if (a.closest("#udemy-list")) return "course_list";
         if (a.closest("#dev-insider")) return "hub_insider";
@@ -1236,6 +1246,8 @@ def build_index_html(locale: str = "") -> str:
       const learning={learning_json};
       {(SCRIPT_DIR / "learning.js").read_text(encoding="utf8")}
       const insiderGroups = {insider_json};
+      window.addEventListener("pageshow",e=>{{if(e.persisted)renderInsider()}});
+      window.addEventListener("storage",e=>{{if(e.key==="tc_recent" || !e.key)renderInsider()}});
       const insiderCount = insiderGroups.reduce((sum,g)=>sum+g[2].length,0);
       let activeGroup = 0;
       function renderInsider() {{
@@ -1244,6 +1256,23 @@ def build_index_html(locale: str = "") -> str:
         el("hero-read").textContent = choose(insiderCount+" bộ bài · Đọc thử miễn phí",insiderCount+" collections in Vietnamese · Free preview");
         el("di-d").textContent = choose("Một request đi qua server như thế nào?", "How does a request travel through a server?");
         el("di-preview").textContent = choose("Đọc miễn phí bài đầu ↗", "Read free lesson (VI) ↗");
+        const pick=el("reading-pick");
+        pick.hidden=true;
+        pick.replaceChildren();
+        try {{
+          const historyList=JSON.parse(localStorage.getItem("tc_recent")||"[]");
+          const slug=Array.isArray(historyList) ? historyList[0] : null;
+          const id=learning.recommendations[slug];
+          const index=insiderGroups.findIndex(g=>g[2].some(item=>item[0]===id));
+          if(index>=0 && id!==2114789 && id!==2220113) {{
+            activeGroup=index;
+            const [,title,vn,en]=insiderGroups[index][2].find(item=>item[0]===id);
+            pick.hidden=false;
+            pick.innerHTML='<small>'+choose("Gợi ý từ bài vừa đọc","Based on your last guide")+'</small><a target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/collection/'+id+'"><span>'+esc(choose(vn,en))+'</span><b>'+choose("Xem ","Explore ")+esc(title)+choose(" ↗"," · VI ↗")+'</b></a>';
+            el("hero-read").textContent=choose("Học tiếp · ","Up next · ")+title;
+            el("di-preview").textContent=choose("Đọc miễn phí Backend P01 ↗","Free Backend P01 (VI) ↗");
+          }}
+        }} catch {{}}
         el("di-cta").textContent = choose("Quyền lợi hội viên ↗","Membership ↗");
         el("di-compare-h").textContent=choose("Hội viên học thêm được gì?", "What does membership add?");
         el("di-public").textContent=choose("Miễn phí trên Hub · Giải tình huống và thử mô phỏng. Ví dụ, thay đổi thời hạn lưu khóa để tránh trừ tiền hai lần.","Free on the Hub · Solve a case and simulate how long to keep a key to avoid a second charge.");
@@ -1414,7 +1443,7 @@ def build_index_html(locale: str = "") -> str:
         p.delete("lang");
         const qs = p.toString();
         const hash = window.location.hash || "";
-        history.replaceState(null, "", "/" + lang + "/" + (qs ? "?" + qs : "") + hash);
+        history.replaceState(history.state, "", "/" + lang + "/" + (qs ? "?" + qs : "") + hash);
         document.querySelector('link[rel="canonical"]').href = location.origin + "/" + lang + "/";
         render();
       }}

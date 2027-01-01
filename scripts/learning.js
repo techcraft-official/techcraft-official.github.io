@@ -23,7 +23,11 @@ function renderLearning(){
    const title=document.createElement("h2");title.className="section-h";
    title.textContent=L("Học tiếp","Continue learning")+" · "+path[lang]+" · "+count+"/"+path.slugs.length;
    const bar=document.createElement("progress");bar.max=path.slugs.length;bar.value=count;bar.setAttribute("aria-label",path[lang]);
-   root.append(title,bar,next?a(guide(next),titles[next][lang]+" →"):a(el("all-paths").href,L("Đã hoàn thành · Chọn lộ trình khác","Finished · Pick another path")));
+   let part;
+   try{part=localStorage.getItem("tc_read_part")}catch{}
+   const resume=next===last && [last+"/discussion",last+"/insider_preview"].includes(part);
+   const prefix=resume ? (part.endsWith("/discussion") ? L("Đọc tiếp lời giải","Resume solution") : L("Đọc tiếp ví dụ","Resume example"))+" · " : "";
+   root.append(title,bar,next?a(guide(next)+(resume?"#continue":""),prefix+titles[next][lang]+" →"):a(el("all-paths").href,L("Đã hoàn thành · Chọn lộ trình khác","Finished · Pick another path")));
  }
  if(saved.length){
    const panel=document.createElement("details"),summary=document.createElement("summary");

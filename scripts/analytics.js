@@ -1,5 +1,5 @@
 // Inline at build time so that blocked tags never block navigation.
-// Only hand off a short-lived, non-identifying context on internal navigation.
+// Keep attribution on this history entry only. A fresh visit starts a new journey.
 const params = new URLSearchParams(location.search);
 const sources = new Map([
   ["fb","facebook"], ["facebook","facebook"], ["youtube","youtube"], ["ytb","youtube"],
@@ -18,9 +18,10 @@ let prior;
 try {
   const item = sessionStorage.getItem(handoffKey);
   sessionStorage.removeItem(handoffKey);
-  if (internal && item) {
-    const v = JSON.parse(item);
-    if (v.path === location.pathname && Date.now() - v.time < 120000 &&
+  const revisit = ["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+  const v = revisit ? history.state?.tcVisit : internal && item ? JSON.parse(item) : null;
+  if (v) {
+    if ((revisit || (v.path === location.pathname && Date.now() - v.time < 120000)) &&
         (v.source === "other" || sources.get(v.source) === v.source) &&
         ["utm","alias","referrer","other"].includes(v.kind) &&
         [v.repo,v.entry].every(s => s === null || (typeof s === "string" && /^[a-z0-9-]{1,80}$/.test(s)))) prior = v;
@@ -32,6 +33,13 @@ const sourceKind = prior?.source === source ? prior.kind : tagged ?
 const isHubPath = path => ["/", "/index.html", "/vi/", "/en/"].includes(path);
 const onHub = isHubPath(location.pathname);
 let entryRepo = prior?.entry || null;
+function visitState(repo) {
+  return {tcVisit:{source,kind:sourceKind,repo:repo||null,entry:entryRepo}};
+}
+function rememberVisit(repo) {
+  try { history.replaceState({...history.state,...visitState(repo)},""); } catch {}
+}
+if(onHub) rememberVisit(prior?.repo);
 let lastView;
 const seen = new WeakSet();
 function report(name, repo, fields = {}) {
@@ -54,8 +62,9 @@ function trackView() {
   const landing = lastView === undefined && !internal && !prior &&
     !["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
   lastView = view;
+  if (landing && repo) entryRepo = repo;
+  rememberVisit(repo);
   if (!repo) return;
-  if (landing) entryRepo = repo;
   report("tc_repo_view", repo, {view_type:landing ? "landing" : "internal"});
   if(lab) report("tc_lab_view",repo);
 }
@@ -72,9 +81,8 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || a.origin !== location.origin || a.target === "_blank" || e.defaultPrevented ||
       e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
-  const toHub = isHubPath(a.pathname);
-  const topicBase = "/awesome-engineering/topics/";
-  if (toHub === onHub && !a.closest(".search-match") && !location.pathname.startsWith(topicBase) && !a.pathname.startsWith(topicBase)) return;
+  if (a.pathname === location.pathname && a.search === location.search) return;
+  if (a.matches("[data-guide]")) return;
   try {
     sessionStorage.setItem(handoffKey, JSON.stringify({time:Date.now(),path:a.pathname,
       source,kind:sourceKind,entry:entryRepo,repo:currentRepo(),
@@ -89,7 +97,11 @@ const emit = (event, fields = {}) => {
   if (window.dataLayer) window.dataLayer.push(record);
   window.dispatchEvent(new CustomEvent("techcraft:event", {detail:record}));
   if(event==="directory_search") report("tc_search_results",null,{result_count:fields.results});
-  if (event === "lesson_expand") report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
+  if (event === "lesson_expand") {
+    report("tc_lesson_expand", fields.repo, {lesson_part:fields.part});
+    if(fields.part==="insider_preview")report("tc_preview_open",fields.repo,{cta_position:"guide"});
+  }
+  if(event==="lesson_share" && fields.method==="copy")report("tc_guide_copy",fields.repo);
   if (event === "lesson_open") report("tc_lesson_open", fields.repo, {next_repo:fields.destination});
 };
 function offerFields(a, kind, browse) {
@@ -128,6 +140,8 @@ function trackClick(a) {
   } else if (kind === "dev_insider" || kind === "udemy") {
     Object.assign(fields, offerFields(a, kind, browse));
     report("tc_" + kind + (browse ? "_browse" : "_click"), repo, fields);
+    if (fields.offer_kind==="membership") report("tc_membership_click",repo,fields);
+    if (fields.offer_kind==="free_sample") report("tc_sample_click",repo,fields);
   }
 }
 document.addEventListener("click", e => {
